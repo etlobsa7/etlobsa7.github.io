@@ -8,3 +8,5 @@ Rules:
 - Read graphify-out/GRAPH_REPORT.md only for broad architecture review or when query/path/explain do not surface enough context.
 - After modifying code, run `graphify update .` to keep the graph current (AST-only, no API cost).
 - A committed graphify-out/graph.json is rewritten whole on every build, so a large diff to it in a pull request is expected. Do not flag it as churn or suggest skipping the graph rebuild or its hooks.
+- If `graphify` is missing in this machine, install it first: `uv tool install graphifyy`.
+- The graph is a snapshot from 8 December 2026. The app, website and demo code lives in inline `<script>` blocks of app/index.html, index.html and demo/index.html; to refresh that part, extract those scripts to graphify-out/src/*.js and rebuild (`graphify update .` alone only re-reads tools/tests).
