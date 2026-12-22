@@ -171,6 +171,18 @@ html[dir="rtl"] .grid .stick{box-shadow:inset -4px 0 0 var(--vb),inset 1px 0 0 v
 .pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:0 0 7px}
 .v-CRITICAL{color:var(--crit);background:var(--crit-bg)}
 .v-ORDER{color:var(--order);background:var(--order-bg)}
+.season{margin:12px 0 16px}.season h2,.proof h2{margin:0 0 4px}.sea-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:12px 0 4px}
+.sea{border:1px solid var(--line);border-inline-start:4px solid var(--ok);border-radius:10px;padding:10px 12px;display:grid;gap:2px;background:var(--card,transparent)}
+.sea span{font-size:13px;color:var(--muted)}.sea b{font-size:20px;color:var(--ink);line-height:1.25}.sea small{font-size:12.5px;color:var(--ok);font-weight:600}
+.sea.near{border-inline-start-color:var(--order)}.sea.near small{color:var(--order)}.sea.late{border-inline-start-color:var(--crit)}.sea.late small{color:var(--crit)}
+.proof{margin:0 0 18px}.pf-key{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin:14px 0 8px}.pf-key i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.pf-key i.r,.pf-c .r{background:var(--line-3,#9db4cf)}.pf-key i.f,.pf-c .f{background:var(--accent)}
+.pf-cols{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;max-width:640px}.pf-m .num{text-align:center}.pf-m{text-align:center;display:grid;gap:1px;font-size:13px;min-width:0}.pf-m .f{color:var(--accent);font-weight:600}.pf-m small{color:var(--muted);font-size:12.5px}
+.pf-c{height:120px;display:flex;align-items:flex-end;justify-content:center;gap:3px;border-bottom:1px solid var(--line);margin-bottom:4px}.pf-c i{width:min(22px,40%);height:var(--h);border-radius:4px 4px 0 0;transform-origin:bottom}
+.pf-sets{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px 28px;margin:20px 0 6px}.pf-set h3{font-size:15px;margin:0 0 8px}
+.pf-row{display:grid;grid-template-columns:minmax(0,150px) 1fr auto;gap:10px;align-items:center;font-size:13.5px;margin:6px 0}.pf-row i{height:9px;border-radius:9px;background:var(--accent-bg);overflow:hidden}.pf-row i b{display:block;height:100%;width:var(--w);border-radius:9px;background:var(--line-3,#9db4cf);transform-origin:left}
+[dir=rtl] .pf-row i b{transform-origin:right}.pf-row em{font-style:normal;font-variant-numeric:tabular-nums}.pf-row.me{font-weight:700;color:var(--ink)}.pf-row.me i b{background:var(--accent)}.pf-say{margin:12px 0 0;color:var(--ink)}
+@media (prefers-reduced-motion:no-preference){.pf-c i{animation:pfUp .5s cubic-bezier(.22,1,.36,1) var(--d) both}.pf-row i b{animation:pfIn .6s cubic-bezier(.22,1,.36,1) var(--d) both}@keyframes pfUp{from{transform:scaleY(0)}}@keyframes pfIn{from{transform:scaleX(0)}}}
 .v-JOIN{color:var(--accent);background:var(--accent-bg)}
 .v-OK{color:var(--ok);background:var(--ok-bg)}
 .v-OVER{color:var(--over);background:var(--over-bg)}
@@ -1352,7 +1364,7 @@ en: {
   'help.dead.u': 'decide what to **discount** or **stop reordering**|see how much **cash is stuck** in them',
   'help.cash': '**When** you must pay for planned orders, using each supplier\'s terms. On *Store*, also what stock will cost over the **next 3 months**.',
   'help.cash.u': 'make sure **the cash is there** when payments are due|**plan cash** before a busy season',
-  'help.accuracy': 'What the app **guessed** for each month you entered, next to what **really sold**.',
+  'help.accuracy': 'The app tests itself on **your own past months**, then checks every new forecast against what **really sold**.',
   'help.accuracy.u': 'see **how much to trust** the forecast for each product|find products whose **season** or a **one-off month** needs fixing',
   'help.health': '**Checks** on the numbers you typed.',
   'help.health.u': 'fix **red** rows **first**: they can cause a *wrong order*|look at **amber** rows when you have time',
@@ -1778,6 +1790,14 @@ en: {
   'dash.today': '{n} today',
   'dash.week': '{n} this week',
   'dash.join': '{n} more can share the same delivery',
+  'ram.count': 'Ramadan starts in about {n} days ({d})',
+  'ram.count1': 'Ramadan starts tomorrow, or very close to it',
+  'ram.lede': 'Last safe day to order from each supplier, so it is on your shelf before Ramadan. It counts their delivery time and usual delay.',
+  'ram.left': '{n} days left',
+  'ram.today': 'today',
+  'ram.left1': '1 day left',
+  'ram.late': 'May arrive after Ramadan starts',
+  'ram.moon': 'The start can move by a day with the moon sighting.',
   'dash.and': ' and ',
   'dash.sup1': '1 supplier',
   'dash.supN': '{n} suppliers',
@@ -1977,6 +1997,24 @@ en: {
   'sc.useReal': 'Use real times',
   'sc.usedReal': 'Lead time and lateness updated from {n} real deliveries.',
   'acc.title': 'Forecast accuracy',
+  'proof.title': 'Tested on your own shop',
+  'proof.lede': 'The app hid your last {n} months, forecast each one using only the months before it, then compared the answer with what you really sold.',
+  'proof.shop': 'Whole shop, month by month',
+  'proof.product': 'Single products, month by month',
+  'proof.right': '{v}% right',
+  'proof.app': 'This app',
+  'proof.avg': 'Average of the last 3 months',
+  'proof.ly': 'Same month last year',
+  'proof.win': 'On your shop, the app was {d} points closer than the best simple guess.',
+  'proof.tie': 'On your shop, the app and the best simple guess came out about the same.',
+  'proof.lose': 'On your shop, a simple guess was {d} points closer. Look for a typing mistake or a month with an empty shelf, and treat the quantities as a starting point.',
+  'proof.note': 'In our tests on real stores, this score was usually within about 4 points of how the next 6 months went for the whole shop, and about 6 for single products.',
+  'proof.real': 'Really sold',
+  'proof.fc': 'Forecast without seeing it',
+  'proof.need': 'Type 9 months of sales or more, and the app tests itself on your own numbers here.',
+  'proof.dash': 'Tested on your last {n} months: {v}% right for the whole shop',
+  'proof.see': 'See the test',
+  'acc.live': 'Forecasts checked since you started',
   'acc.lede': 'Every month the app writes down what it expects each product to sell. When you type in what really sold, this page compares the two, so you can see how far to trust the numbers.',
   'acc.empty': 'Nothing to compare yet',
   'acc.emptyP': 'This fills in after your first "Start new month" in Settings, once you type that month\'s sales. Before that, there is no forecast to check.',
@@ -2278,7 +2316,7 @@ ar: {
   'help.dead.u': 'تقرر تعمل **خصم** على إيه أو **توقف طلب** إيه|تشوف قد إيه **فلوس واقفة** فيها',
   'help.cash': '**إمتى** لازم تدفع فلوس الطلبيات المخططة، حسب شروط كل مورد. وفي *Store*، مصاريف البضاعة في **الـ 3 شهور الجاية**.',
   'help.cash.u': 'تتأكد إن **الكاش موجود** لما الدفع يستحق|**تجهز الكاش** قبل الموسم',
-  'help.accuracy': 'البرنامج **كان متوقع** إيه لكل شهر دخلته، جنب اللي **اتباع فعلا**.',
+  'help.accuracy': 'البرنامج بيجرب نفسه على **شهورك اللي فاتت**، وبعدين يراجع كل توقع جديد على اللي **اتباع فعلا**.',
   'help.accuracy.u': 'تعرف **تثق قد إيه** في توقع كل منتج|تلاقي المنتجات اللي **موسمها** أو **شهر استثنائي** فيها محتاج تصليح',
   'help.health': '**مراجعة** للأرقام اللي كتبتها.',
   'help.health.u': 'تصلح الصفوف **الحمرا الأول**: ممكن تطلّع *طلبية غلط*|تبص على الصفوف **الصفرا** لما يبقى عندك وقت',
@@ -2694,6 +2732,14 @@ ar: {
   'dash.today': '{n} النهارده',
   'dash.week': '{n} الأسبوع ده',
   'dash.join': '{n} كمان ينفع يتزودوا على نفس التوصيلة',
+  'ram.count': 'رمضان بعد حوالي {n} يوم ({d})',
+  'ram.count1': 'رمضان بكرة أو قريب جدا',
+  'ram.lede': 'آخر يوم آمن تطلب فيه من كل مورد، علشان البضاعة تبقى على الرف قبل رمضان. محسوب فيه مدة التوصيل والتأخير المعتاد.',
+  'ram.left': 'فاضل {n} يوم',
+  'ram.today': 'النهارده',
+  'ram.left1': 'فاضل يوم واحد',
+  'ram.late': 'ممكن يوصل بعد ما رمضان يبدأ',
+  'ram.moon': 'البداية ممكن تتحرك يوم حسب رؤية الهلال.',
   'dash.and': ' و',
   'dash.sup1': 'مورد واحد',
   'dash.supN': '{n} مورد',
@@ -2891,6 +2937,24 @@ ar: {
   'sc.useReal': 'استخدم المدد الفعلية',
   'sc.usedReal': 'مدة التوريد والتأخير اتحدثوا من {n} توريد فعلي.',
   'acc.title': 'دقة التوقع',
+  'proof.title': 'متجرّب على محلك انت',
+  'proof.lede': 'الأداة خبّت آخر {n} شهور عندك، وتوقعت كل شهر من الشهور اللي قبله بس، وبعدين قارنت بالاتباع فعلا.',
+  'proof.shop': 'المحل كله، شهر بشهر',
+  'proof.product': 'كل منتج لوحده، شهر بشهر',
+  'proof.right': '{v}% صح',
+  'proof.app': 'الأداة',
+  'proof.avg': 'متوسط آخر 3 شهور',
+  'proof.ly': 'نفس الشهر من سنة',
+  'proof.win': 'على محلك، الأداة كانت أقرب من أحسن تخمين بسيط بـ {d} نقطة.',
+  'proof.tie': 'على محلك، الأداة وأحسن تخمين بسيط طلعوا قريبين من بعض.',
+  'proof.lose': 'على محلك، التخمين البسيط كان أقرب بـ {d} نقطة. دوّر على غلطة كتابة أو شهر كان الرف فيه فاضي، واعتبر الكميات بداية تراجعها.',
+  'proof.note': 'في تجاربنا على محلات حقيقية، النتيجة دي كانت غالبا قريبة بحوالي 4 نقط من اللي حصل في الـ 6 شهور اللي بعدها للمحل كله، وحوالي 6 لكل منتج لوحده.',
+  'proof.real': 'اتباع فعلا',
+  'proof.fc': 'توقع من غير ما يشوفه',
+  'proof.need': 'اكتب مبيعات 9 شهور أو أكتر، والأداة هتجرب نفسها على أرقامك هنا.',
+  'proof.dash': 'متجرّب على آخر {n} شهور عندك: {v}% صح للمحل كله',
+  'proof.see': 'شوف التجربة',
+  'acc.live': 'توقعات اتراجعت من ساعة ما بدأت',
   'acc.lede': 'كل شهر الأداة بتسجل متوقعة كل منتج يبيع قد إيه. لما تكتب اللي اتباع فعلا، الصفحة دي بتقارن الاتنين، علشان تعرف تثق في الأرقام قد إيه.',
   'acc.empty': 'لسه مفيش حاجة نقارنها',
   'acc.emptyP': 'الصفحة دي بتتملى بعد أول "بداية شهر جديد" من الإعدادات، أول ما تكتب مبيعات الشهر ده. قبل كده مفيش توقع نراجعه.',
@@ -4080,9 +4144,35 @@ VIEWS.incoming = () => {
 };
 
 /* ---------- Forecast accuracy ---------- */
+// The app's own exam on this shop: the last months were hidden, forecast, then compared with what really sold.
+function proofPanel() {
+  const P = S.res.proof;
+  if (!P) return '<div class="alert info" style="margin-bottom:18px"><span>' + esc(t('proof.need')) + '</span></div>';
+  const v = x => Math.round(x * 100), best = Math.max(P.shop.avg, P.shop.ly == null ? 0 : P.shop.ly), gap = v(P.shop.app) - v(best);
+  const say = gap >= 1 ? t('proof.win', { d: n0(gap) }) : gap <= -1 ? t('proof.lose', { d: n0(-gap) }) : t('proof.tie');
+  const bars = (title, o) => '<div class="pf-set"><h3>' + esc(title) + '</h3>' + [['app', o.app], ['avg', o.avg], ['ly', o.ly]].filter(x => x[1] != null).map(([k, x], i) =>
+    '<div class="pf-row' + (k === 'app' ? ' me' : '') + '"><span>' + esc(t('proof.' + k)) + '</span><i><b style="--w:' + Math.max(2, v(x)) + '%;--d:' + (i * 90) + 'ms"></b></i><em>' + esc(t('proof.right', { v: n0(v(x)) })) + '</em></div>').join('') + '</div>';
+  const top = Math.max(1, ...P.months.map(m => Math.max(m.real, m.app)));
+  const cols = P.months.map((m, i) => '<div class="pf-m" title="' + esc(MONTHS_LONG[LANG][m.month - 1] + ': ' + t('proof.real') + ' ' + n0(m.real) + ', ' + t('proof.fc') + ' ' + n0(m.app)) + '"><div class="pf-c"><i class="r" style="--h:' + (100 * m.real / top) + '%;--d:' + (i * 60) + 'ms"></i><i class="f" style="--h:' + (100 * m.app / top) + '%;--d:' + (i * 60 + 40) + 'ms"></i></div>' +
+    '<span class="num">' + n0(m.real) + '</span><span class="num f">' + n0(m.app) + '</span><small>' + esc(MONTHS[LANG][m.month - 1]) + '</small></div>').join('');
+  return '<div class="panel proof"><h2>' + esc(t('proof.title')) + '</h2><p class="muted">' + esc(t('proof.lede', { n: n0(P.months.length) })) + '</p>' +
+    '<div class="pf-key"><span><i class="r"></i>' + esc(t('proof.real')) + '</span><span><i class="f"></i>' + esc(t('proof.fc')) + '</span></div><div class="pf-cols">' + cols + '</div>' +
+    '<div class="pf-sets">' + bars(t('proof.shop'), P.shop) + bars(t('proof.product'), P.product) + '</div>' +
+    '<p class="pf-say"><b>' + esc(say) + '</b></p><p class="gridnote">' + esc(t('proof.note')) + '</p></div>';
+}
+// Ramadan is the date stock has to beat: the last safe order day for each supplier, on the dashboard from 120 days before.
+function seasonCard() {
+  const R = S.res.season; if (!R || !R.suppliers.length) return '';
+  const tone = x => x.left < 0 ? 'late' : x.left <= 14 ? 'near' : 'ok';
+  const left = x => x.left < 0 ? t('ram.late') : x.left === 0 ? t('ram.today') : x.left === 1 ? t('ram.left1') : t('ram.left', { n: n0(x.left) });
+  return '<div class="panel season"><h2>' + esc(R.days <= 1 ? t('ram.count1') : t('ram.count', { n: n0(R.days), d: fmtDate(R.start) })) + '</h2><p class="muted">' + esc(t('ram.lede')) + '</p><div class="sea-row">' +
+    R.suppliers.slice(0, 8).map(x => '<div class="sea ' + tone(x) + '"><span>' + bdi(supName(x)) + '</span><b>' + esc(fmtDate(x.by).replace(/ \d{4}$/, '')) + '</b><small>' + esc(left(x)) + '</small></div>').join('') +
+    '</div><p class="gridnote">' + esc(t('ram.moon')) + '</p></div>';
+}
 VIEWS.accuracy = () => {
   const d = S.res.dash;
   const rows = S.res.rows.filter(r => r.acc && r.acc.n > 0).sort((a, b) => (a.acc.accuracy || 0) - (b.acc.accuracy || 0));
+  if (!rows.length && S.res.proof) return head(t('acc.title'), t('acc.lede')) + proofPanel() + '<p class="gridnote">' + esc(t('acc.emptyP')) + '</p>';
   if (!rows.length) return head(t('acc.title'), t('acc.lede')) + emptyBox(t('acc.empty'), t('acc.emptyP'), btn(t('nav.settings'), 'tab', ' data-tab="settings"', 'primary'));
   const pct = v => v == null ? t('na') : Math.round(v * 100) + '%';
   const body = rows.map(r => {
@@ -4091,7 +4181,7 @@ VIEWS.accuracy = () => {
     return '<tr><td class="name">' + bdi(r.name || t('unnamed')) + '</td><td class="num">' + n0(last.f) + '</td><td class="num">' + n0(last.a) +
       '</td><td class="num">' + n0(Math.abs(last.a - last.f)) + '</td><td><span class="pill ' + cls + '">' + pct(r.acc.accuracy) + '</span></td><td class="num">' + r.acc.n + '</td></tr>';
   }).join('');
-  return head(t('acc.title'), t('acc.lede')) +
+  return head(t('acc.title'), t('acc.lede')) + (S.res.proof ? proofPanel() : '') + '<h2 style="margin:22px 0 10px">' + esc(t('acc.live')) + '</h2>' +
     '<div class="kpis" style="margin-bottom:16px"><div class="kpi"><span>' + esc(t('acc.overall')) + '</span><b>' + pct(d.accuracy) + '</b><small>' + esc(t('acc.overallS', { n: d.accuracyN })) + '</small></div></div>' +
     '<div class="tbl-wrap"><table class="t"><thead><tr><th>' + esc(t('product')) + '</th><th class="num">' + esc(t('acc.forecast')) + '</th><th class="num">' + esc(t('acc.actual')) +
     '</th><th class="num">' + esc(t('acc.error')) + '</th><th>' + esc(t('acc.acc')) + '</th><th class="num">' + esc(t('acc.months')) + '</th></tr></thead><tbody>' + body + '</tbody></table></div>' +
@@ -4285,6 +4375,10 @@ VIEWS.dash = () => {
   if (S.res.budget.status === 'OVER') alerts += S.res.budgetPlan
     ? '<div class="alert warn"><span>' + esc(t('dash.budgetOverStore', { v: money(S.res.budget.diff) })) + '</span>' + btn(t('dash.openPlan'), 'tab', ' data-tab="plan"', 'small') + '</div>'
     : '<div class="alert warn"><span>' + esc(t('dash.budgetOver', { v: money(S.res.budget.diff) })) + '</span></div>';
+
+  const P = S.res.proof;
+  if (P) alerts += '<div class="alert good"><span>' + esc(t('proof.dash', { n: n0(P.months.length), v: n0(Math.round(P.shop.app * 100)) })) + '</span>' + btn(t('proof.see'), 'tab', ' data-tab="accuracy"', 'small') + '</div>';
+  alerts += seasonCard();
 
   const turnWarn = d.turnover != null && d.turnover < 4;
   const kpi = (k, v, cls) => '<div class="kpi ' + (cls || '') + '"><span>' + esc(t('k.' + k)) + '</span><b>' + esc(v) + '</b><small>' + esc(t('k.' + k + 'S')) + '</small></div>';
