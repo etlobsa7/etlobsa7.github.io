@@ -1,0 +1,3 @@
+import { demoWorkspace } from './demo_shop.mjs'; const { Engine } = await import(process.env.ENGINE); const L={products:200,suppliers:100,customProfiles:true,altSuppliers:true};
+const ws=demoWorkspace(Engine,new Date()),P=ws.products;ws.products=[...Array(200).keys()].map(i=>({...JSON.parse(JSON.stringify(P[i%P.length])),id:'q'+i,name:'P'+i}));const c=Engine.sanitize(ws,L).ws;
+for(let k=0;k<3;k++){let t=performance.now();const r=Engine.compute(c);const a=performance.now()-t;t=performance.now();Engine.proof(c);const b=performance.now()-t;console.log('200 products: results',a.toFixed(0)+' ms, own-shop proof',b.toFixed(0)+' ms');}

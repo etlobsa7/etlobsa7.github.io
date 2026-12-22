@@ -49,6 +49,24 @@ export const SUPPLIERS = [
 export const trueLead = s => s.lt + 0.5 * s.ltv;
 const drawLead = (s, r) => Math.max(1, Math.round(trueLead(s) + s.ltv * gauss(r)));
 
+// what an order really costs: paid once per supplier order, plus a tenth for each product on it (picking, counting, checking)
+export const LINE = 0.1;
+export const RULES = {
+  // a low-stock alert: a minimum set once (one month of last year's average), then buy a month's worth
+  alert: ({ ip, min }) => (ip <= min ? Math.max(1, min) : 0),
+  // "keep about two months": when less than a month is left, top up to two months of recent sales
+  twomonths: ({ ip, avg }) => (ip < avg ? Math.max(1, 2 * avg - ip) : 0),
+  // "reorder what sold last month", once a month
+  lastmonth: ({ last, firstSunday }) => (firstSunday ? last : 0),
+  // once a month, top every product up to N months of recent sales (this also shares deliveries)
+  topup15: ({ ip, avg, firstSunday }) => (firstSunday && ip < 1.5 * avg ? 1.5 * avg - ip : 0),
+  topup2: ({ ip, avg, firstSunday }) => (firstSunday && ip < 2 * avg ? 2 * avg - ip : 0),
+  topup3: ({ ip, avg, firstSunday }) => (firstSunday && ip < 3 * avg ? 3 * avg - ip : 0),
+  topup4: ({ ip, avg, firstSunday }) => (firstSunday && ip < 4 * avg ? 4 * avg - ip : 0),
+  biweek2: ({ ip, avg, k }) => (Math.floor(k / 7) % 2 === 0 && ip < 1.5 * avg ? 2 * avg - ip : 0),
+  // a shop that knows every future sale: buys just in time, in the app's own order sizes
+  oracle: ({ ip, futur, k, s, r }) => { const L = Math.round(trueLead(s) + 2 * s.ltv) + 7; return ip < futur(k, L) ? Math.max(1, futur(k, L) - ip + futur(k + L, Math.max(7, Math.round(r.eoq / Math.max(0.05, futur(k, 180) / 180))))) : 0; },
+};
 /**
  * opts: { year, run, policy: 'app' | 'plan' | 'urgent' | 'even', cashWeekly (for the three cash policies),
  *         products (from pickProducts), settings (overrides), detail (keep per-check records) }
@@ -59,7 +77,7 @@ export function replay(Engine, d, opts) {
   const mT = (+start.slice(0, 4) - d.y0) * 12 + sm - 1, m0 = mT - learn;
   const dStart = d.idx(start), dEnd = d.idx(`${+start.slice(0, 4) + 1}-${start.slice(5)}`) - 1;
   const ws = Engine.blankWorkspace();
-  Object.assign(ws.settings, { orderCost: 20, holdRate: 25, lastMonth: (sm + 10) % 12 + 1, overstockDays: 120, budget: 0 }, opts.settings || {});
+  Object.assign(ws.settings, { orderCost: 20, holdRate: 25, lastMonth: (sm + 10) % 12 + 1, overstockDays: 120, budget: 0 }, opts.settings || {}, process.env.SETTINGS ? JSON.parse(process.env.SETTINGS) : {});
   ws.suppliers = SUPPLIERS.map(s => ({ ...s }));
   const sup = Object.fromEntries(SUPPLIERS.map(s => [s.id, s]));
   ws.products = items.map((it, i) => {
@@ -68,7 +86,7 @@ export function replay(Engine, d, opts) {
     const kp = typeof opts.keep === 'function' ? opts.keep(i) : opts.keep;
     if (kp) h = h.map((v, k) => (k < 36 - kp ? null : v));  // a young product: only its last months exist
     if (opts.stockout && i % opts.stockout.every === 0) h = h.map((v, k) => (k >= 36 - opts.stockout.months ? 0 : v)); // the shelf was empty in the last months, so nothing sold
-    return { id: 'p' + i, name: it.id, supplierId: SUPPLIERS[i % 3].id, profileId: opts.profile || 'flat', sales: h.slice(24), older: h.slice(0, 24), cost: Math.round(price * 55) / 100, price, onHand: 0, onOrder: 0, sl: 95, altSuppliers: [], fcHist: [] };
+    return { id: 'p' + i, name: it.id, supplierId: opts.supOf ? opts.supOf(i) : SUPPLIERS[i % 3].id, profileId: opts.profile || 'flat', sales: h.slice(24), older: h.slice(0, 24), cost: opts.costOf ? opts.costOf(i, price) : Math.round(price * 55) / 100, price, onHand: 0, onOrder: 0, sl: 95, altSuppliers: opts.altOf ? opts.altOf(i, price) : [], fcHist: [] };
   });
   const N = items.length, st = items.map(() => ({ onHand: 0, pipe: [], served: 0, lost: 0, mServed: 0, stockDays: 0, cycles: 0, badCycles: 0, lostSinceArrival: 0 }));
   const compute = () => { ws.products.forEach((p, i) => { p.onHand = st[i].onHand; p.onOrder = sum(st[i].pipe.map(x => x.qty)); }); const c = Engine.sanitize(ws, LIMITS); return Engine.compute(c.ws); };
@@ -78,7 +96,8 @@ export function replay(Engine, d, opts) {
 
   // Starting stock: the reorder point plus half an order, a neutral place in the cycle.
   let res = compute();
-  st.forEach((s, i) => { const r = row(res, i); s.onHand = Math.max(0, r.rop + Math.ceil(r.oq / 2)); });
+  st.forEach((s, i) => { const r = row(res, i); s.onHand = opts.startStock ? opts.startStock[i] : Math.max(0, r.rop + Math.ceil(r.oq / 2)); });
+  const stock0 = st.map(s => s.onHand);
   if (opts.stockout) st.forEach((s, i) => { if (i % opts.stockout.every === 0) s.onHand = 0; });
   res = compute();
 
@@ -134,7 +153,7 @@ export function replay(Engine, d, opts) {
       res = compute(); lastRes = res; out.weeks++;
       const wk = out.weeks;
       // reorder-week predictions made earlier: did this week turn out to be the one?
-      for (const p of pending) if (!p.done) { const r = row(res, p.i); if (r.decision === 'ORDER' || r.decision === 'CRITICAL') { p.done = true; p.actual = wk - p.made; } }
+      for (const p of pending) if (!p.done) { const r = row(res, p.i); if (r.decision === 'ORDER' || r.decision === 'CRITICAL' || r.decision === 'JOIN') { p.done = true; p.actual = wk - p.made; } }
       let want = [];
       res.rows.forEach((r, i) => {
         const s = sup[r.supplierId], L = drawLead(s, rh);
@@ -142,13 +161,24 @@ export function replay(Engine, d, opts) {
         const safe = forward(i, k, 7 + L);
         out.verdict[r.decision].n++; if (!safe) out.verdict[r.decision].empty++;
         if (r.decision === 'OK' || r.decision === 'OVER') { out.healthy.n++; if (safe) out.healthy.ok++; }
-        if (r.decision === 'OVER') { const a = lastsDays(i, k); if (a != null || d.days - k > 120) { out.over.n++; if (a == null || a > 120) out.over.ok++; } }
+        if (r.decision === 'OVER') { const a = lastsDays(i, k); if (a != null || d.days - k > 120) { out.over.n++; if (a == null || a > 120) out.over.ok++; if (opts.overProbe) opts.overProbe(i, k, r, a, d.items ? items[i].id : ''); } }
         if ((r.decision === 'OK' || r.decision === 'OVER') && r.daysToReorder > 0) { const w = Math.ceil(r.daysToReorder / 7); if (w >= 1 && w <= 4) pending.push({ i, made: wk, w }); }
-        if (r.qty > 0) { want.push({ i, r, qty: r.qty }); out.risk += r.risk.profit; out.riskReal += lostIfSkipped(i, k, 7 + L) * Math.max(0, r.price - r.cost); out.carton.n++; if (r.qty % r.pack === 0 && r.qty >= r.moq) out.carton.ok++; }
+        if (r.qty > 0) { want.push({ i, r, qty: r.qty }); if (opts.probe) opts.probe(k, i, r, lostIfSkipped(i, k, 7 + L)); out.risk += r.risk.profit; out.riskReal += lostIfSkipped(i, k, 7 + L) * Math.max(0, r.price - r.cost); out.carton.n++; if (r.qty % r.pack === 0 && r.qty >= r.moq) out.carton.ok++; }
       });
       const flow = sum(res.cashFlow.lines.map(l => l.total)); if (Math.abs(flow - res.dash.orderValue) > 0.01) out.cashFlowOk = false;
+      // How shops order without the app, and a shop that can see the future (the floor nobody can beat)
+      if (RULES[opts.policy]) {
+        want = [];
+        res.rows.forEach((r, i) => {
+          const s = sup[r.supplierId], ip = st[i].onHand + sum(st[i].pipe.map(x => x.qty)), S3 = ws.products[i].sales.slice(-3).map(v => v || 0), avg = sum(S3) / 3;
+          if (!st[i].min) st[i].min = sum(ws.products[i].sales.map(v => v || 0)) / 12;
+          const futur = (a, n) => { let t = 0; for (let q = a; q < a + n && q < d.days; q++) t += realDay(i, q); return t; };
+          let q = RULES[opts.policy]({ ip, avg, last: S3[2], min: st[i].min, firstSunday: date.getUTCDate() <= 7, r, futur, k, s });
+          if (q > 0) { q = Math.ceil(Math.max(q, s.moq) / s.pack - 1e-9) * s.pack; want.push({ i, r, qty: q }); }
+        });
+      }
       // cash-limited policies
-      if (opts.policy && opts.policy !== 'app') {
+      if (opts.policy && opts.policy !== 'app' && !RULES[opts.policy]) {
         cash += opts.cashWeekly;
         const total = sum(want.map(w => w.qty * w.r.cost));
         if (total > cash + 1e-9) {
@@ -174,7 +204,7 @@ export function replay(Engine, d, opts) {
       Object.keys(bySup).forEach(sid => {
         const s = sup[sid], L = drawLead(s, rr), oid = 'o' + (++orderSeq);
         ws.orders.push({ id: oid, supplierId: sid, supplierName: s.name, status: 'sent', sentAt: iso(d.t0 + k * DAY), receivedAt: '', lines: bySup[sid].map(w => ({ productId: w.r.id, name: w.r.name, qty: w.qty, cost: w.r.cost })) });
-        bySup[sid].forEach(w => { st[w.i].pipe.push({ arrive: k + L, qty: w.qty, oid }); spend += w.qty * w.r.cost; out.lines++; });
+        bySup[sid].forEach(w => { st[w.i].pipe.push({ arrive: k + L, qty: w.qty, oid }); spend += w.qty * w.r.cost; out.lines++; st[w.i].lines = (st[w.i].lines || 0) + 1; });
         out.orders++;
       });
       out.spendWeek.push(spend); out.spendMonth[mIdx] += spend;
@@ -193,12 +223,13 @@ export function replay(Engine, d, opts) {
   const days = dEnd - dStart + 1, P = ws.products;
   const demand = sum(st.map(s => s.served + s.lost)), served = sum(st.map(s => s.served));
   out.fill = served / demand;
-  out.units = demand;
+  out.perProduct = st.map((s, i) => ({ served: s.served, lost: s.lost, stockValue: s.stockDays / days * P[i].cost, lines: s.lines || 0, cost: P[i].cost, price: P[i].price, end: s.onHand }));
+  out.units = demand; out.startStock = stock0;
   out.realMonths = [...Array(12).keys()].map(m => sum(items.map((_, i) => real(i, m))));
   out.revenueReal = sum(items.map((_, i) => sum(items[i].m.slice(mT, mT + 12)) * P[i].price));
   out.lostProfit = sum(st.map((s, i) => s.lost * (P[i].price - P[i].cost)));
   out.avgStockValue = sum(st.map((s, i) => s.stockDays / days * P[i].cost));
-  out.costReal = out.lines * ws.settings.orderCost + out.avgStockValue * ws.settings.holdRate / 100;
+  out.costReal = (out.orders + LINE * out.lines) * ws.settings.orderCost + out.avgStockValue * ws.settings.holdRate / 100;
   out.totalCost = out.costReal + out.lostProfit;
   out.cycles = sum(st.map(s => s.cycles)); out.badCycles = sum(st.map(s => s.badCycles));
   out.leads = (lastRes.dash.learn.leads || []).map(l => ({ id: l.id, learned: l.learned, typed: l.typed, real: trueLead(sup[l.id]), n: l.n }));

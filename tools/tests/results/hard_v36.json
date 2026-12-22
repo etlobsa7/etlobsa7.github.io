@@ -1,0 +1,574 @@
+{
+ "engine": "",
+ "sets": {
+  "UK one year of history": {
+   "jobs": 4,
+   "avg": {
+    "yearForecast": 0.67407,
+    "yearF": 294225.32276,
+    "units": 225750.5,
+    "monthStore": 0.75466,
+    "monthStoreLastYear": 0.63578,
+    "monthProd": 0.32137,
+    "monthProdAvg3": 0.25511,
+    "fill": 0.93617,
+    "healthy": 0.98264,
+    "reorderNear": 0.83996,
+    "reorderFar": 0.46417,
+    "reorderNear2": 0.91025,
+    "cost": 0.97497,
+    "costF": 10527.0869,
+    "costReal": 10431.92549,
+    "risk": 0.38175,
+    "riskF": 10173.10736,
+    "riskReal": 7493.36208,
+    "lostProfit": 2536.19273,
+    "leads": 0.95598,
+    "deadFlags": 0,
+    "deadRight": 0,
+    "revenue": 0.66543,
+    "revenueF": 401537.62603,
+    "revenueReal": 315229.26358,
+    "cycles": 0.95194,
+    "carton": 1,
+    "abc": 0.6625,
+    "xyzExact": 0.64375,
+    "xyzNear": 0.96875,
+    "cover": 0.54762,
+    "direction": 0.51875,
+    "inside": 10,
+    "overRight": 0.88136,
+    "overN": 127.08333,
+    "avgStockValue": 33059.03529,
+    "orders": 61.91667,
+    "lines": 464.41667,
+    "totalCost": 12968.11822
+   },
+   "dead": {
+    "flags": 0,
+    "right": 0
+   },
+   "verdict": {
+    "ORDER": {
+     "n": 1248,
+     "empty": 161
+    },
+    "JOIN": {
+     "n": 4143,
+     "empty": 100
+    },
+    "OK": {
+     "n": 17211,
+     "empty": 347
+    },
+    "OVER": {
+     "n": 2176,
+     "empty": 0
+    },
+    "CRITICAL": {
+     "n": 182,
+     "empty": 118
+    }
+   }
+  },
+  "Walmart slow sellers": {
+   "jobs": 10,
+   "avg": {
+    "yearForecast": 0.90033,
+    "yearF": 2536.02078,
+    "units": 2785.1,
+    "monthStore": 0.90827,
+    "monthStoreLastYear": 0.84705,
+    "monthProd": 0.54961,
+    "monthProdAvg3": 0.52267,
+    "fill": 0.99924,
+    "healthy": 0.99872,
+    "reorderNear": 0.8768,
+    "reorderFar": 0.50817,
+    "reorderNear2": 0.91982,
+    "cost": 0.91671,
+    "costF": 1412.06926,
+    "costReal": 1532.87485,
+    "risk": 0.37901,
+    "riskF": 25.22989,
+    "riskReal": 15.32691,
+    "lostProfit": 3.88637,
+    "leads": 0.94135,
+    "deadFlags": 1.1,
+    "deadRight": 0.4,
+    "revenue": 0.90679,
+    "revenueF": 14747.01948,
+    "revenueReal": 16302.09627,
+    "cycles": 0.99576,
+    "carton": 1,
+    "abc": 0.72,
+    "xyzExact": 0.5725,
+    "xyzNear": 0.9825,
+    "cover": 0.59802,
+    "direction": 0.555,
+    "inside": 10.4,
+    "overRight": 0.95722,
+    "overN": 38.43333,
+    "avgStockValue": 3267.49939,
+    "orders": 20.43333,
+    "lines": 153.66667,
+    "totalCost": 1536.76122
+   },
+   "dead": {
+    "flags": 33,
+    "right": 12
+   },
+   "verdict": {
+    "OK": {
+     "n": 56586,
+     "empty": 74
+    },
+    "JOIN": {
+     "n": 3862,
+     "empty": 7
+    },
+    "ORDER": {
+     "n": 692,
+     "empty": 51
+    },
+    "OVER": {
+     "n": 1153,
+     "empty": 0
+    },
+    "CRITICAL": {
+     "n": 56,
+     "empty": 16
+    },
+    "NOHIST": {
+     "n": 51,
+     "empty": 0
+    }
+   }
+  },
+  "Walmart products with gaps": {
+   "jobs": 10,
+   "avg": {
+    "yearForecast": 0.75639,
+    "yearF": 8254.65333,
+    "units": 10934.2,
+    "monthStore": 0.87371,
+    "monthStoreLastYear": 0.7949,
+    "monthProd": 0.61977,
+    "monthProdAvg3": 0.62109,
+    "fill": 0.99347,
+    "healthy": 0.99257,
+    "reorderNear": 0.9051,
+    "reorderFar": 0.53495,
+    "reorderNear2": 0.92504,
+    "cost": 0.83197,
+    "costF": 2110.53042,
+    "costReal": 2534.68848,
+    "risk": 0.52295,
+    "riskF": 213.92987,
+    "riskReal": 350.92556,
+    "lostProfit": 138.92799,
+    "leads": 0.95797,
+    "deadFlags": 3.5,
+    "deadRight": 1.1,
+    "revenue": 0.84321,
+    "revenueF": 35278.11003,
+    "revenueReal": 42071.99233,
+    "cycles": 0.97901,
+    "carton": 1,
+    "abc": 0.64,
+    "xyzExact": 0.5125,
+    "xyzNear": 0.9775,
+    "cover": 0.49092,
+    "direction": 0.4925,
+    "inside": 7.3,
+    "overRight": 0.83232,
+    "overN": 51.63333,
+    "avgStockValue": 5588.08726,
+    "orders": 33.43333,
+    "lines": 234.5,
+    "totalCost": 2673.61647
+   },
+   "dead": {
+    "flags": 105,
+    "right": 33
+   },
+   "verdict": {
+    "OK": {
+     "n": 53801,
+     "empty": 409
+    },
+    "CRITICAL": {
+     "n": 149,
+     "empty": 79
+    },
+    "JOIN": {
+     "n": 5726,
+     "empty": 42
+    },
+    "ORDER": {
+     "n": 1160,
+     "empty": 226
+    },
+    "OVER": {
+     "n": 1549,
+     "empty": 0
+    },
+    "NOHIST": {
+     "n": 15,
+     "empty": 2
+    }
+   }
+  },
+  "Walmart new products, 6 months": {
+   "jobs": 10,
+   "avg": {
+    "yearForecast": 0.93204,
+    "yearF": 15522.64721,
+    "units": 15120.8,
+    "monthStore": 0.92933,
+    "monthStoreLastYear": 0.87872,
+    "monthProd": 0.72864,
+    "monthProdAvg3": 0.71166,
+    "fill": 0.99676,
+    "healthy": 0.99574,
+    "reorderNear": 0.95235,
+    "reorderFar": 0.71396,
+    "reorderNear2": 0.9643,
+    "cost": 0.97269,
+    "costF": 2560.9328,
+    "costReal": 2560.56584,
+    "risk": 0.57685,
+    "riskF": 205.35987,
+    "riskReal": 343.42693,
+    "lostProfit": 70.80984,
+    "leads": 0.95419,
+    "deadFlags": 1.3,
+    "deadRight": 0.5,
+    "revenue": 0.91922,
+    "revenueF": 56162.75854,
+    "revenueReal": 52698.19153,
+    "cycles": 0.99156,
+    "carton": 1,
+    "abc": 0.8,
+    "xyzExact": 0.5375,
+    "xyzNear": 0.955,
+    "cover": 0.71642,
+    "direction": 0.57,
+    "inside": 10.7,
+    "overRight": 0.75089,
+    "overN": 24.36667,
+    "avgStockValue": 5799.86335,
+    "orders": 29.26667,
+    "lines": 262.63333,
+    "totalCost": 2631.37568
+   },
+   "dead": {
+    "flags": 39,
+    "right": 15
+   },
+   "verdict": {
+    "OK": {
+     "n": 53790,
+     "empty": 231
+    },
+    "ORDER": {
+     "n": 1233,
+     "empty": 203
+    },
+    "JOIN": {
+     "n": 6622,
+     "empty": 39
+    },
+    "OVER": {
+     "n": 731,
+     "empty": 0
+    },
+    "CRITICAL": {
+     "n": 24,
+     "empty": 11
+    }
+   }
+  },
+  "Walmart new products, 9 months": {
+   "jobs": 10,
+   "avg": {
+    "yearForecast": 0.93428,
+    "yearF": 15684.08119,
+    "units": 15120.8,
+    "monthStore": 0.92988,
+    "monthStoreLastYear": 0.87872,
+    "monthProd": 0.72929,
+    "monthProdAvg3": 0.71166,
+    "fill": 0.99705,
+    "healthy": 0.99601,
+    "reorderNear": 0.9639,
+    "reorderFar": 0.6812,
+    "reorderNear2": 0.96745,
+    "cost": 0.96681,
+    "costF": 2574.39007,
+    "costReal": 2583.03843,
+    "risk": 0.49224,
+    "riskF": 209.78369,
+    "riskReal": 336.54441,
+    "lostProfit": 75.51741,
+    "leads": 0.95207,
+    "deadFlags": 1.5,
+    "deadRight": 0.9,
+    "revenue": 0.91711,
+    "revenueF": 56940.62285,
+    "revenueReal": 52698.19153,
+    "cycles": 0.99245,
+    "carton": 1,
+    "abc": 0.805,
+    "xyzExact": 0.5825,
+    "xyzNear": 0.9525,
+    "cover": 0.71702,
+    "direction": 0.57,
+    "inside": 10,
+    "overRight": 0.83248,
+    "overN": 29.16667,
+    "avgStockValue": 5850.82038,
+    "orders": 29.43333,
+    "lines": 265.83333,
+    "totalCost": 2658.55584
+   },
+   "dead": {
+    "flags": 45,
+    "right": 27
+   },
+   "verdict": {
+    "OK": {
+     "n": 53550,
+     "empty": 216
+    },
+    "ORDER": {
+     "n": 1210,
+     "empty": 177
+    },
+    "JOIN": {
+     "n": 6740,
+     "empty": 32
+    },
+    "OVER": {
+     "n": 875,
+     "empty": 0
+    },
+    "CRITICAL": {
+     "n": 25,
+     "empty": 14
+    }
+   }
+  },
+  "Walmart half the products are 8 months old": {
+   "jobs": 10,
+   "avg": {
+    "yearForecast": 0.94179,
+    "yearF": 15419.71931,
+    "units": 15120.8,
+    "monthStore": 0.9247,
+    "monthStoreLastYear": 0.87872,
+    "monthProd": 0.72975,
+    "monthProdAvg3": 0.71166,
+    "fill": 0.99625,
+    "healthy": 0.99495,
+    "reorderNear": 0.94687,
+    "reorderFar": 0.67065,
+    "reorderNear2": 0.96396,
+    "cost": 0.97553,
+    "costF": 2552.65131,
+    "costReal": 2555.05652,
+    "risk": 0.58088,
+    "riskF": 201.90298,
+    "riskReal": 373.81076,
+    "lostProfit": 112.13897,
+    "leads": 0.9514,
+    "deadFlags": 1.4,
+    "deadRight": 0.9,
+    "revenue": 0.92412,
+    "revenueF": 56018.34487,
+    "revenueReal": 52698.19153,
+    "cycles": 0.99031,
+    "carton": 1,
+    "abc": 0.785,
+    "xyzExact": 0.5525,
+    "xyzNear": 0.95,
+    "cover": 0.69305,
+    "direction": 0.5775,
+    "inside": 10.7,
+    "overRight": 0.88294,
+    "overN": 19.86667,
+    "avgStockValue": 5786.89274,
+    "orders": 29.26667,
+    "lines": 261.5,
+    "totalCost": 2667.19549
+   },
+   "dead": {
+    "flags": 42,
+    "right": 27
+   },
+   "verdict": {
+    "OK": {
+     "n": 53959,
+     "empty": 275
+    },
+    "ORDER": {
+     "n": 1229,
+     "empty": 198
+    },
+    "JOIN": {
+     "n": 6587,
+     "empty": 38
+    },
+    "OVER": {
+     "n": 596,
+     "empty": 0
+    },
+    "CRITICAL": {
+     "n": 29,
+     "empty": 19
+    }
+   }
+  },
+  "Walmart a quarter of products out of stock for 2 months": {
+   "jobs": 10,
+   "avg": {
+    "yearForecast": 0.94453,
+    "yearF": 15330.36799,
+    "units": 15120.8,
+    "monthStore": 0.91197,
+    "monthStoreLastYear": 0.87872,
+    "monthProd": 0.71358,
+    "monthProdAvg3": 0.71166,
+    "fill": 0.98383,
+    "healthy": 0.98796,
+    "reorderNear": 0.94021,
+    "reorderFar": 0.62919,
+    "reorderNear2": 0.95724,
+    "cost": 0.949,
+    "costF": 2542.79153,
+    "costReal": 2671.82578,
+    "risk": 0.78647,
+    "riskF": 596.81496,
+    "riskReal": 752.12544,
+    "lostProfit": 366.0163,
+    "leads": 0.95628,
+    "deadFlags": 1.4,
+    "deadRight": 0.9,
+    "revenue": 0.92345,
+    "revenueF": 56162.33103,
+    "revenueReal": 52698.19153,
+    "cycles": 0.95397,
+    "carton": 1,
+    "abc": 0.7675,
+    "xyzExact": 0.5675,
+    "xyzNear": 0.96,
+    "cover": 0.6295,
+    "direction": 0.5775,
+    "inside": 10.6,
+    "overRight": 0.95492,
+    "overN": 11.26667,
+    "avgStockValue": 5889.43644,
+    "orders": 32.23333,
+    "lines": 277.4,
+    "totalCost": 3037.84208
+   },
+   "dead": {
+    "flags": 42,
+    "right": 27
+   },
+   "verdict": {
+    "CRITICAL": {
+     "n": 348,
+     "empty": 316
+    },
+    "JOIN": {
+     "n": 6821,
+     "empty": 37
+    },
+    "OK": {
+     "n": 53740,
+     "empty": 650
+    },
+    "ORDER": {
+     "n": 1153,
+     "empty": 203
+    },
+    "OVER": {
+     "n": 338,
+     "empty": 0
+    }
+   }
+  },
+  "Walmart one year of history": {
+   "jobs": 10,
+   "avg": {
+    "yearForecast": 0.92933,
+    "yearF": 15900.52219,
+    "units": 15120.8,
+    "monthStore": 0.92905,
+    "monthStoreLastYear": 0.87872,
+    "monthProd": 0.72981,
+    "monthProdAvg3": 0.71166,
+    "fill": 0.99672,
+    "healthy": 0.9958,
+    "reorderNear": 0.96011,
+    "reorderFar": 0.70967,
+    "reorderNear2": 0.97079,
+    "cost": 0.96854,
+    "costF": 2598.5994,
+    "costReal": 2558.87338,
+    "risk": 0.41326,
+    "riskF": 179.67454,
+    "riskReal": 375.29028,
+    "lostProfit": 85.79711,
+    "leads": 0.94627,
+    "deadFlags": 1.5,
+    "deadRight": 0.9,
+    "revenue": 0.9141,
+    "revenueF": 57600.9951,
+    "revenueReal": 52698.19153,
+    "cycles": 0.99129,
+    "carton": 1,
+    "abc": 0.8,
+    "xyzExact": 0.58,
+    "xyzNear": 0.9625,
+    "cover": 0.70895,
+    "direction": 0.5925,
+    "inside": 11.1,
+    "overRight": 0.91216,
+    "overN": 20.7,
+    "avgStockValue": 5817.09352,
+    "orders": 28.96667,
+    "lines": 262.63333,
+    "totalCost": 2644.67049
+   },
+   "dead": {
+    "flags": 45,
+    "right": 27
+   },
+   "verdict": {
+    "OK": {
+     "n": 53900,
+     "empty": 228
+    },
+    "ORDER": {
+     "n": 1231,
+     "empty": 195
+    },
+    "JOIN": {
+     "n": 6625,
+     "empty": 45
+    },
+    "OVER": {
+     "n": 621,
+     "empty": 0
+    },
+    "CRITICAL": {
+     "n": 23,
+     "empty": 15
+    }
+   }
+  }
+ },
+ "ukEligible": 1505
+}

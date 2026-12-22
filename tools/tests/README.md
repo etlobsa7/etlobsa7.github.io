@@ -36,7 +36,20 @@ Other scripts:
 | `demo_shop.mjs` | The demo shop: 11 products and 4 suppliers chosen so every feature on every plan has something to show; its forecast history is what the engine really forecast over the last 6 months |
 | `demo_copy.mjs` | The demo's own words: the page of every feature by plan, and the explainer under the trial box on every page (English and Egyptian Arabic; every claim must stay true) |
 
-`results/` holds the last full runs for the engine that was live before (v31) and the one live now (v35).
+| `bench.mjs`, `cmp.mjs` | A quick version of the main test (seconds, 4 workers) and a side-by-side print, used while tuning on other products than the published ones |
+| `policy.mjs` | The app against simple habits played on the same shops and days: a low-stock alert, keeping two months, reordering last month's sales, topping up to N months once a month |
+| `cash.mjs` | Cash-short shops: the budget plan against buying the most urgent first and cutting everything evenly |
+| `compare_suppliers.mjs` | Gives every product a second supplier, plays both for the whole year and checks which one was really cheaper |
+| `features.mjs` | Overstock flags with a known truth, the year-ahead range, cash flow totals, learned delivery times |
+| `typing_mistakes.mjs`, `health_test.mjs` | Eight mistakes owners make, put in one at a time: is each one caught? And how many correct products get a mark? |
+| `own_shop_proof.mjs` | Is the score "tested on your own shop" shows from the last 6 months a fair guide to the next 6? |
+| `dead.mjs` | Dead stock flags against what sold in the next 3 months |
+| `models_export.mjs`, `compare_models.py` | The app's forecast against standard forecasting models (Nixtla statsforecast) on the same products and months |
+| `prep_foods.py` | The same Walmart stores with food products, a set never used for tuning |
+| `speed.mjs` | Time to compute a 200-product shop |
+
+`results/` holds the last full runs for the engine that was live before (v35) and the one live now (v36).
+The website's numbers use product seed 2015. Tuning only ever used other seeds.
 
 ## Method
 
@@ -49,4 +62,6 @@ Other scripts:
   1, 6 and 12; deliveries run a little late with random delays) and cost is 55% of shelf price.
 - Customers buy the real quantities sold that day. A sale is lost when the shelf is empty.
 - Accuracy means 100% minus the total gap between predicted and real, as a share of real.
+- Yearly cost = placing orders + holding stock (25% of its value a year) + profit lost to empty shelves. Placing an
+  order costs 20 per delivery plus a tenth of that for every product line on it.
 - Runs differ only in the random delivery delays.
