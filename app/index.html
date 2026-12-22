@@ -152,7 +152,7 @@ table.t{border-collapse:separate;border-spacing:0;width:100%;font-size:14px}
 .grid input.bad{background:var(--crit-bg);color:var(--crit)}
 .grid .stick{--vb:transparent;position:sticky;inset-inline-start:0;z-index:1;background:var(--paper);box-shadow:inset 4px 0 0 var(--vb),inset -1px 0 0 var(--line)}
 html[dir="rtl"] .grid .stick{box-shadow:inset -4px 0 0 var(--vb),inset 1px 0 0 var(--line)}
-.vb-CRITICAL{--vb:var(--crit) !important}.vb-ORDER{--vb:var(--order) !important}.vb-OK{--vb:var(--ok) !important}.vb-OVER{--vb:var(--over) !important}
+.vb-CRITICAL{--vb:var(--crit) !important}.vb-ORDER{--vb:var(--order) !important}.vb-JOIN{--vb:var(--accent) !important}.vb-OK{--vb:var(--ok) !important}.vb-OVER{--vb:var(--over) !important}
 .grid th.stick{z-index:3;background:var(--wash-2)}
 .grid .w-name input{min-width:190px;font-weight:600}
 .grid .w-sel select{min-width:150px}
@@ -171,6 +171,7 @@ html[dir="rtl"] .grid .stick{box-shadow:inset -4px 0 0 var(--vb),inset 1px 0 0 v
 .pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:0 0 7px}
 .v-CRITICAL{color:var(--crit);background:var(--crit-bg)}
 .v-ORDER{color:var(--order);background:var(--order-bg)}
+.v-JOIN{color:var(--accent);background:var(--accent-bg)}
 .v-OK{color:var(--ok);background:var(--ok-bg)}
 .v-OVER{color:var(--over);background:var(--over-bg)}
 .v-NODEMAND,.v-NOHIST{color:var(--none);background:var(--none-bg)}
@@ -560,10 +561,10 @@ html[dir="rtl"] .tl-axis span:last-child{transform:translateX(100%)}
 .tl-dot.near{border-color:var(--order)}
 .tl-dot.later{border-color:var(--line-3);border-style:dashed}
 .tl-dot.crit{border-color:var(--crit)}
-.tl-dot.order{border-color:var(--order)}
+.tl-dot.order{border-color:var(--order)}.tl-dot.join{border-color:var(--accent)}
 .tl-empty{background:repeating-linear-gradient(90deg,var(--line-3) 0 6px,transparent 6px 12px);opacity:.8}
 .tl-when{font-size:13px;font-weight:700;color:var(--accent)}
-.tl-when.crit{color:var(--crit)}.tl-when.order,.tl-when.near{color:var(--order)}
+.tl-when.join{color:var(--accent)}.tl-when.crit{color:var(--crit)}.tl-when.order,.tl-when.near{color:var(--order)}
 .tl-when.later,.tl-when.over,.tl-when.idle{color:var(--muted);font-weight:600}
 @media (max-width:760px){.tl-row{grid-template-columns:1fr;gap:6px}.tl-axisrow{display:none}.tl-track{margin:4px 8px 2px}}
 
@@ -1463,7 +1464,7 @@ en: {
   'k.cashm': 'Cash for stock, next month',
   'cp.lockP': 'The Store plan shows what your orders will cost each month for the next 3 months, by supplier, so you can plan cash before a busy season.',
   'cp.lockT': 'Cash for the next 3 months',
-  'cp.note': 'Tested on real Walmart years: the 3-month total was 86% to 88% right, next month 82% to 87%. Months 2 and 3 on their own are rougher, because the exact week an order falls in moves with real sales.',
+  'cp.note': 'Tested on 20 real Walmart store-years: the 3-month total was 87% right on average, and next month 78%. Months 2 and 3 on their own are rougher, because the exact week an order falls in moves with real sales.',
   'cp.month': 'Month',
   'cp.threeS': '{a} to {b}',
   'cp.three': 'Next 3 months',
@@ -1473,7 +1474,7 @@ en: {
   'cp.title': 'Cash needed for stock, next 3 months',
   'bp.lockP': 'The Store plan works out exactly which units to buy with the cash you have, to protect the most profit.',
   'bp.lockT': 'Short on cash?',
-  'bp.tested': 'Tested on 20 real Walmart store-years the app never saw: with cash for 80% of the suggested orders every week, this plan lost 96% less profit than buying the most urgent orders in full first, and 56% less than cutting every order by the same share.',
+  'bp.tested': 'Tested on 20 real Walmart store-years the app never saw: with cash for 80% of the suggested orders every week, this plan lost 73% less profit than buying the most urgent orders in full first, and 65% less than cutting every order by the same share.',
   'bp.use': 'Use these quantities in the supplier orders below',
   'bp.st.later': 'Next week',
   'bp.st.part': 'Part',
@@ -1649,6 +1650,7 @@ en: {
   'why.title': 'Why',
   'why.CRITICAL': 'You have {ip} in stock and on order. That is at or below the {ss} safety buffer, so you are already exposed. At {rate} a day, {lt} days of supplier waiting plus a week until your next check needs {rop} on the shelf.',
   'why.ORDER': 'You have {ip} in stock and on order, and the reorder point is {rop}. At {rate} a day, stock takes {lt} days to arrive and your next check is a week away, so ordering now means it lands before the {ss} safety buffer is touched.',
+  'why.JOIN': 'You have {ip}, still above the {rop} reorder point, but it would need ordering in about {days} days. You are ordering from {s} now anyway, so adding {q} to the same delivery saves paying for another one.',
   'why.OK': 'You have {ip}, comfortably above the {rop} reorder point. Selling about {rate} a day now, and allowing for your season ahead, you have about {days} days before this needs ordering.',
   'why.OVER': 'You have {cover} days of cover, past the {limit} days this product should ever need. About {excess} units and {value} of cash are sitting still here.',
   'why.stockout1': 'Last month sold almost nothing while your stock was at zero, so the app treats it as an empty shelf, not as lost demand, and forecasts from the months before.',
@@ -1775,6 +1777,7 @@ en: {
   'dash.todayP': '{split}. {v} in total from {s}.',
   'dash.today': '{n} today',
   'dash.week': '{n} this week',
+  'dash.join': '{n} more can share the same delivery',
   'dash.and': ' and ',
   'dash.sup1': '1 supplier',
   'dash.supN': '{n} suppliers',
@@ -1831,6 +1834,8 @@ en: {
   'set.daysH': 'Used to turn monthly sales into daily sales. Leave at 30.',
   'set.season': 'Use season shapes',
   'set.seasonH': 'Removes normal seasonal ups and downs before measuring how unpredictable a product is.',
+  'set.share': 'Share deliveries',
+  'set.shareH': 'Products from the same supplier usually arrive together, so the cost of placing an order is paid once, not once per product. Turn this off only if every product is delivered separately.',
   'set.trend': 'Follow recent sales',
   'set.trendH': 'Leans the forecast on your most recent months, the latest counting most, so it keeps up when a product speeds up or slows down.',
   'set.newMonth': 'Start a new month',
@@ -1883,6 +1888,7 @@ en: {
   'wt.confirm': 'This replaces your current suppliers, products and settings with the practice shop. Continue?',
   'wt.shop': 'The practice shop: Nour Basics, a small Cairo clothing brand with four products and two suppliers. Its newest sales month is August.',
   'wt.expect': 'You should see',
+  'wt.first': 'Load the practice shop to see the numbers to check.',
   'wt.s1': 'Settings',
   'wt.s1p': 'Look at what was filled in for you: one order costs 300 EGP, holding 100 EGP of stock for a year costs 22, and the monthly budget is 25,000 EGP.',
   'wt.s1e': 'Order cost 300, holding 22, budget 25,000.',
@@ -1891,19 +1897,19 @@ en: {
   'wt.s2e': 'Basic Tee, Hooded Jacket, Eid Kaftan, Tote Bag.',
   'wt.s3': 'Health check',
   'wt.s3p': 'Two products are fine. The Eid Kaftan gets two notes: its stock is already below its safety buffer, which is why it says order today, and last year its sales only partly followed the Ramadan shape, so the app applies that shape only partly. The Tote Bag gets one note because it only has six months of history, so season and trend are switched off for it until it has a full year.',
-  'wt.s3e': '2 Good, 2 Review (Eid Kaftan, Tote Bag).',
+  'wt.s3e': '{good} Good, {review} Review (Eid Kaftan, Tote Bag).',
   'wt.s4': 'Order decisions',
-  'wt.s4p': 'Read the reason under each product. The Basic Tee has 40 units but its reorder point is 62, so it is time to order. It is not urgent, because 40 is still well above its safety buffer of 12.',
-  'wt.s4e': 'Basic Tee: buffer 12, reorder point 62, order 220. Hooded Jacket: 9, 39, order 110. Eid Kaftan: 13, 30, order 108 today. Tote Bag: stock is healthy.',
+  'wt.s4p': 'Read the reason under each product. The Basic Tee has {tee_ip} units but its reorder point is {tee_rop}, so it is time to order. The Tote Bag is not due yet, but its supplier is already bringing the Kaftan, so the app adds it to the same delivery and saves you paying for another.',
+  'wt.s4e': 'Basic Tee: buffer {tee_ss}, reorder point {tee_rop}, order {tee_q}. Hooded Jacket: {jac_ss}, {jac_rop}, order {jac_q}. Eid Kaftan: {kaf_ss}, {kaf_rop}, order {kaf_q}. Tote Bag: {tote_v}, {tote_q}.',
   'wt.s5': 'Demand forecast',
-  'wt.s5p': 'The Hooded Jacket looks chaotic raw, 73 in December and 15 in July. With the winter shape removed it is actually steady, class X, which is why its buffer is only 9.',
-  'wt.s5e': 'Hooded Jacket class X, Eid Kaftan class X.',
+  'wt.s5p': 'The Hooded Jacket looks chaotic raw, 73 in December and 15 in July. With the winter shape removed it is actually steady, class {jac_x}, which is why its buffer is only {jac_ss}.',
+  'wt.s5e': 'Hooded Jacket class {jac_x}, Eid Kaftan class {kaf_x}.',
   'wt.s6': 'Dashboard',
-  'wt.s6p': 'All three restocking at once pushes the shop over its budget this month. That is exactly what you want to know before payday.',
-  'wt.s6e': 'Stock 8,550 EGP. To order now 53,600 EGP. Stock turnover 24.6x a year.',
+  'wt.s6p': 'Restocking everything at once pushes the shop over its budget this month. That is exactly what you want to know before payday.',
+  'wt.s6e': 'Stock {stock}. To order now {order}. Stock turnover {turn}.',
   'wt.s7': 'Purchase plan',
   'wt.s7p': 'Two orders, one per supplier, ready to send on WhatsApp.',
-  'wt.s7e': 'Delta Textiles: 330 pieces. Cairo Print Co: 108 pieces. Over budget by 28,600 EGP.',
+  'wt.s7e': '{plan}. Over budget by {over}.',
   'wt.done': 'If every number matched, you understand the whole app. Now clear it and type in your own shop.',
   'nav.incoming': 'Upcoming orders',
   'nav.ordered': 'Ordered stock',
@@ -2070,6 +2076,8 @@ en: {
   /* verdicts */
   'v.CRITICAL': 'Order today',
   'v.ORDER': 'Order this week',
+  'v.JOIN': 'Add to this delivery',
+  'vx.JOIN': 'Not due yet, but this supplier is already delivering to you, so adding it now saves a separate order.',
   'v.OK': 'Stock is healthy',
   'v.OVER': 'Overstocked, do not order',
   'v.NODEMAND': 'No demand forecast',
@@ -2082,7 +2090,8 @@ en: {
 
   /* plan */
   'plan.title': 'Purchase plan',
-  'plan.lede': 'Everything that needs ordering, grouped by supplier. Quantities already respect minimum orders and carton sizes.',
+  'plan.lede': 'Everything that needs ordering, grouped so each supplier makes one delivery. Quantities already respect minimum orders and carton sizes.',
+  'plan.rhythm': 'next order to them in about {d} days',
   'plan.empty': 'Nothing to order this cycle',
   'plan.emptyP': 'Every product is above its reorder point. Check back after you update stock on hand.',
   'plan.lines': '{n} products',
@@ -2373,7 +2382,7 @@ ar: {
   'k.cashm': 'فلوس البضاعة، الشهر الجاي',
   'cp.lockP': 'باقة Store بتوريك طلباتك هتتكلف كام كل شهر في الـ 3 شهور الجاية، مقسمة على الموردين، علشان تجهز الكاش قبل الموسم.',
   'cp.lockT': 'فلوس الـ 3 شهور الجاية',
-  'cp.note': 'اتجربت على سنين حقيقية من وول مارت: إجمالي الـ 3 شهور طلع صح بنسبة 86% لـ 88%، والشهر الجاي 82% لـ 87%. الشهر التاني والتالت لوحدهم أقل دقة، لأن الأسبوع اللي الطلب بيقع فيه بيتغير مع المبيعات الحقيقية.',
+  'cp.note': 'اتجربت على 20 سنة فرع حقيقية من وول مارت: إجمالي الـ 3 شهور طلع صح بنسبة 87% في المتوسط، والشهر الجاي 78%. الشهر التاني والتالت لوحدهم أقل دقة، لأن الأسبوع اللي الطلب بيقع فيه بيتغير مع المبيعات الحقيقية.',
   'cp.month': 'الشهر',
   'cp.threeS': 'من {a} لـ {b}',
   'cp.three': 'الـ 3 شهور الجاية',
@@ -2383,7 +2392,7 @@ ar: {
   'cp.title': 'فلوس البضاعة، الـ 3 شهور الجاية',
   'bp.lockP': 'باقة Store بتحسبلك بالظبط تشتري أنهي قطع بالكاش اللي معاك علشان تحمي أكبر ربح.',
   'bp.lockT': 'الكاش مش مكفي؟',
-  'bp.tested': 'اتجربت على 20 سنة فرع حقيقية من وول مارت الأداة ماشافتهاش: بكاش يكفي 80% من الطلبات المقترحة كل أسبوع، الخطة دي ضيعت ربح أقل بـ 96% من شراء الأكثر استعجالا كامل الأول، وأقل بـ 56% من تقليل كل طلب بنفس النسبة.',
+  'bp.tested': 'اتجربت على 20 سنة فرع حقيقية من وول مارت الأداة ماشافتهاش: بكاش يكفي 80% من الطلبات المقترحة كل أسبوع، الخطة دي ضيعت ربح أقل بـ 73% من شراء الأكثر استعجالا كامل الأول، وأقل بـ 65% من تقليل كل طلب بنفس النسبة.',
   'bp.use': 'استخدم الكميات دي في طلبات الموردين تحت',
   'bp.st.later': 'الأسبوع الجاي',
   'bp.st.part': 'جزء',
@@ -2559,6 +2568,7 @@ ar: {
   'why.title': 'ليه',
   'why.CRITICAL': 'عندك {ip} موجود وفي الطريق. ده عند حد الأمان {ss} أو تحته، يعني انت فعلا مكشوف. بمعدل {rate} في اليوم، انتظار المورد {lt} يوم وأسبوع لحد مراجعتك الجاية محتاجين {rop} على الرف.',
   'why.ORDER': 'عندك {ip} موجود وفي الطريق، ونقطة إعادة الطلب {rop}. بمعدل {rate} في اليوم، البضاعة بتاخد {lt} يوم توصل ومراجعتك الجاية بعد أسبوع، فالطلب دلوقتي معناه إنها هتوصل قبل ما تلمس حد الأمان {ss}.',
+  'why.JOIN': 'عندك {ip}، لسه فوق نقطة إعادة الطلب {rop}، بس كان هيحتاج يتطلب بعد حوالي {days} يوم. انت كده كده بتطلب من {s} دلوقتي، فلو زودت {q} على نفس التوصيلة توفر تمن توصيلة تانية.',
   'why.OK': 'عندك {ip}، أعلى من نقطة إعادة الطلب {rop} براحة. بتبيع حوالي {rate} في اليوم دلوقتي، ومع حساب موسمك الجاي فاضلك حوالي {days} يوم قبل ما ده يحتاج طلب.',
   'why.OVER': 'عندك تغطية {cover} يوم، أكتر من الـ {limit} يوم اللي المنتج ده ممكن يحتاجهم. يعني حوالي {excess} قطعة و{value} فلوس واقفة هنا.',
   'why.stockout1': 'الشهر اللي فات مابعش تقريبا حاجة ومخزونك كان صفر، فالأداة بتعتبره رف فاضي مش طلب قل، وبتتوقع من الشهور اللي قبله.',
@@ -2683,6 +2693,7 @@ ar: {
   'dash.todayP': '{split}. الإجمالي {v} من {s}.',
   'dash.today': '{n} النهارده',
   'dash.week': '{n} الأسبوع ده',
+  'dash.join': '{n} كمان ينفع يتزودوا على نفس التوصيلة',
   'dash.and': ' و',
   'dash.sup1': 'مورد واحد',
   'dash.supN': '{n} مورد',
@@ -2738,6 +2749,8 @@ ar: {
   'set.daysH': 'بيستخدم لتحويل المبيعات الشهرية ليومية. سيبه 30.',
   'set.season': 'استخدم أشكال المواسم',
   'set.seasonH': 'بيشيل التغيرات الموسمية العادية قبل ما يقيس المنتج متقلب قد إيه.',
+  'set.share': 'اجمع الطلبيات في توصيلة واحدة',
+  'set.shareH': 'منتجات نفس المورد غالبا بتوصل مع بعض، فتكلفة الطلبية بتتدفع مرة واحدة مش مرة لكل منتج. اقفلها بس لو كل منتج بيتوصل لوحده.',
   'set.trend': 'امشي مع المبيعات الأخيرة',
   'set.trendH': 'بيخلي التوقع يعتمد أكتر على آخر شهورك، وآخر شهر ليه الوزن الأكبر، فيلحق المنتج لما بيعه يسرع أو يهدى.',
   'set.newMonth': 'ابدأ شهر جديد',
@@ -2789,6 +2802,7 @@ ar: {
   'wt.confirm': 'ده هيستبدل الموردين والمنتجات والإعدادات بتاعتك بالمحل التدريبي. نكمل؟',
   'wt.shop': 'المحل التدريبي: نور بيزكس، ماركة ملابس صغيرة في القاهرة، أربع منتجات ومورّدين اتنين. أحدث شهر مبيعات أغسطس.',
   'wt.expect': 'المفروض تشوف',
+  'wt.first': 'حمّل محل التدريب علشان تظهر الأرقام اللي هتراجعها.',
   'wt.s1': 'الإعدادات',
   'wt.s1p': 'بص على اللي اتملى لك: الطلبية بتكلف 300 جنيه، تخزين 100 جنيه بضاعة سنة بيكلف 22، والميزانية الشهرية 25,000 جنيه.',
   'wt.s1e': 'تكلفة الطلبية 300، التخزين 22، الميزانية 25,000.',
@@ -2797,19 +2811,19 @@ ar: {
   'wt.s2e': 'تيشيرت بيسك، جاكت بكابيشون، قفطان العيد، شنطة قماش.',
   'wt.s3': 'فحص البيانات',
   'wt.s3p': 'منتجين تمام. القفطان عليه ملاحظتين: مخزونه نزل تحت حد الأمان، وعلشان كده بيقولك اطلب النهارده، ومبيعاته السنة اللي فاتت ماشيتش على شكل رمضان غير جزئيا، فالأداة بتطبق الشكل ده جزئيا بس. والشنطة عليها ملاحظة واحدة لأن عندها ست شهور بس من التاريخ، فالموسم والاتجاه مقفولين ليها لحد ما تكمل سنة.',
-  'wt.s3e': '2 تمام، و2 راجعهم (القفطان والشنطة القماش).',
+  'wt.s3e': '{good} تمام، {review} مراجعة (القفطان والشنطة).',
   'wt.s4': 'قرارات الطلب',
-  'wt.s4p': 'اقرا السبب تحت كل منتج. التيشيرت عنده 40 قطعة ونقطة إعادة الطلب 62، فجه وقت الطلب. مش مستعجل، لأن 40 لسه أعلى بكتير من حد الأمان 12.',
-  'wt.s4e': 'التيشيرت: الأمان 12، إعادة الطلب 62، اطلب 220. الجاكت: 9، 39، اطلب 110. القفطان: 13، 30، اطلب 108 النهارده. الشنطة: المخزون كويس.',
+  'wt.s4p': 'اقرا السبب تحت كل منتج. التيشيرت عنده {tee_ip} قطعة ونقطة إعادة الطلب {tee_rop}، فجه وقت الطلب. الشنطة لسه ميعادها مجاش، بس موردها جايلك بالقفطان كده كده، فالأداة بتزودها على نفس التوصيلة وبتوفر عليك تمن توصيلة تانية.',
+  'wt.s4e': 'التيشيرت: الأمان {tee_ss}، إعادة الطلب {tee_rop}، اطلب {tee_q}. الجاكت: {jac_ss}، {jac_rop}، اطلب {jac_q}. القفطان: {kaf_ss}، {kaf_rop}، اطلب {kaf_q}. الشنطة: {tote_v}، {tote_q}.',
   'wt.s5': 'توقع الطلب',
-  'wt.s5p': 'الجاكت شكله عشوائي، 73 في ديسمبر و15 في يوليو. بعد ما تشيل شكل الشتاء بيطلع ثابت فعلا، فئة X، وده سبب إن حد الأمان بتاعه 9 بس.',
-  'wt.s5e': 'الجاكت فئة X، والقفطان فئة X.',
+  'wt.s5p': 'الجاكت شكله عشوائي، 73 في ديسمبر و15 في يوليو. بعد ما تشيل شكل الشتاء بيطلع ثابت فعلا، فئة {jac_x}، وده سبب إن حد الأمان بتاعه {jac_ss} بس.',
+  'wt.s5e': 'الجاكت فئة {jac_x}، والقفطان فئة {kaf_x}.',
   'wt.s6': 'لوحة المتابعة',
-  'wt.s6p': 'التلات منتجات محتاجين طلب في نفس الوقت، فالمحل هيعدي ميزانيته الشهر ده. ده بالظبط اللي محتاج تعرفه قبل القبض.',
-  'wt.s6e': 'المخزون 8,550 جنيه. المطلوب دلوقتي 53,600 جنيه. دوران المخزون 24.6 مرة في السنة.',
+  'wt.s6p': 'طلب كل حاجة في نفس الوقت هيخلي المحل يعدي ميزانيته الشهر ده. ده بالظبط اللي محتاج تعرفه قبل القبض.',
+  'wt.s6e': 'المخزون {stock}. المطلوب دلوقتي {order}. دوران المخزون {turn}.',
   'wt.s7': 'خطة الشراء',
   'wt.s7p': 'طلبيتين، واحدة لكل مورد، جاهزين يتبعتوا على واتساب.',
-  'wt.s7e': 'دلتا للنسيج: 330 قطعة. القاهرة للطباعة: 108 قطعة. أعلى من الميزانية بـ 28,600 جنيه.',
+  'wt.s7e': '{plan}. أعلى من الميزانية بـ {over}.',
   'wt.done': 'لو كل الأرقام طلعت زي دي، يبقى فهمت الأداة كلها. امسحه واكتب بيانات محلك.',
   'nav.incoming': 'الطلبيات الجاية',
   'nav.ordered': 'البضاعة المطلوبة',
@@ -2973,6 +2987,8 @@ ar: {
 
   'v.CRITICAL': 'اطلب النهارده',
   'v.ORDER': 'اطلب الأسبوع ده',
+  'v.JOIN': 'زوّده على الطلبية دي',
+  'vx.JOIN': 'لسه ميعاده مجاش، بس المورد ده جايلك كده كده، فلو زودته دلوقتي توفر طلبية لوحده بعدين.',
   'v.OK': 'المخزون كويس',
   'v.OVER': 'مخزون زيادة، ماتطلبش',
   'v.NODEMAND': 'مفيش طلب متوقع',
@@ -2984,7 +3000,8 @@ ar: {
   'vx.NOHIST': 'اكتب مبيعات شهرية علشان يبقى في حاجة نخطط عليها.',
 
   'plan.title': 'خطة الشراء',
-  'plan.lede': 'كل اللي محتاج يتطلب، متقسم على الموردين. الكميات متظبطة على أقل كمية وحجم الكرتونة.',
+  'plan.lede': 'كل اللي محتاج يتطلب، متجمع بحيث كل مورد يوصلك مرة واحدة. الكميات متظبطة على أقل كمية وحجم الكرتونة.',
+  'plan.rhythm': 'الطلبية الجاية منه بعد حوالي {d} يوم',
   'plan.empty': 'مفيش حاجة تتطلب الدورة دي',
   'plan.emptyP': 'كل المنتجات فوق نقطة إعادة الطلب. ارجع تاني بعد ما تحدث المخزون.',
   'plan.lines': '{n} منتج',
@@ -3946,12 +3963,24 @@ VIEWS.start = () => {
 
 
 /* ---------- Guided walkthrough (built in, answer key locked by a test) ---------- */
+// The numbers to check are read from the practice shop's own results, so they always match what the pages show.
+function walkKey() {
+  const by = n => S.res && S.res.rows.find(r => r.name === n), tee = by('Basic Tee'), jac = by('Hooded Jacket'), kaf = by('Eid Kaftan'), tote = by('Tote Bag');
+  if (!tee || !jac || !kaf || !tote || S.res.rows.length !== 4) return null;
+  const v = {}, d = S.res.dash;
+  Object.entries({ tee, jac, kaf, tote }).forEach(([k, r]) => { v[k + '_ip'] = n0(r.ip); v[k + '_ss'] = n0(r.ss); v[k + '_rop'] = n0(r.rop); v[k + '_q'] = n0(r.qty); v[k + '_x'] = r.xyz; v[k + '_v'] = t('v.' + r.decision); });
+  v.stock = money(d.stockValue); v.order = money(d.orderValue); v.turn = d.turnover == null ? t('na') : t('times', { n: n1(d.turnover) });
+  v.good = n0(d.good); v.review = n0(d.review); v.over = money(Math.max(0, S.res.budget.diff));
+  v.plan = S.res.plan.map(g => supName({ name: g.supplierName }) + ': ' + t('plan.units', { n: n0(g.units) })).join('. ');
+  return v;
+}
 VIEWS.walk = () => {
   const target = ['settings', 'products', 'health', 'orders', 'demand', 'dash', 'plan'];
+  const v = walkKey(), live = i => !!v || !/\{[a-z_]+\}/.test(t('wt.s' + i + 'e'));
   const steps = target.map((tab, i) => '<li><b><button class="linkbtn" data-act="tab" data-tab="' + tab + '">' +
-    esc(t('wt.s' + (i + 1))) + '</button></b><p>' + esc(t('wt.s' + (i + 1) + 'p')) + '</p>' +
-    '<div class="alert good" style="margin-top:8px"><span><b>' + esc(t('wt.expect')) + ':</b> ' +
-    esc(t('wt.s' + (i + 1) + 'e')) + '</span></div></li>').join('');
+    esc(t('wt.s' + (i + 1))) + '</button></b>' + (v || !/\{[a-z_]+\}/.test(t('wt.s' + (i + 1) + 'p')) ? '<p>' + esc(t('wt.s' + (i + 1) + 'p', v || {})) + '</p>' : '') +
+    '<div class="alert ' + (live(i + 1) ? 'good' : 'info') + '" style="margin-top:8px"><span>' + (live(i + 1) ? '<b>' + esc(t('wt.expect')) + ':</b> ' +
+    esc(t('wt.s' + (i + 1) + 'e', v || {})) : esc(t('wt.first'))) + '</span></div></li>').join('');
   return head(t('wt.title'), t('wt.lede'), btn(t('wt.load'), 'loadWalk', '', 'primary')) +
     '<div class="alert info" style="margin-bottom:16px"><span>' + esc(t('wt.shop')) + '</span></div>' +
     '<div class="panel"><ol class="steps">' + steps + '</ol></div>' +
@@ -4269,8 +4298,8 @@ VIEWS.dash = () => {
     (S.me.limits.stockoutCost ? kpi('risk', money(d.riskProfit || 0), (d.riskProfit || 0) > 0 ? 'bad' : '') : kpi('risk', t('plan.store'), 'locked')) +
     kpi('aic', money(d.inventoryCost)) + '</div>';
 
-  const colors = { CRITICAL: 'var(--crit)', ORDER: 'var(--order)', OK: 'var(--ok)', OVER: 'var(--over)', NODEMAND: 'var(--s-none)', NOHIST: 'var(--s-nohist)' };
-  const order = ['CRITICAL', 'ORDER', 'OK', 'OVER', 'NODEMAND', 'NOHIST'];
+  const colors = { CRITICAL: 'var(--crit)', ORDER: 'var(--order)', JOIN: 'var(--accent)', OK: 'var(--ok)', OVER: 'var(--over)', NODEMAND: 'var(--s-none)', NOHIST: 'var(--s-nohist)' };
+  const order = ['CRITICAL', 'ORDER', 'JOIN', 'OK', 'OVER', 'NODEMAND', 'NOHIST'];
   const stack = order.filter(c => d.decisions[c]).map(c => '<i style="width:' + (100 * d.decisions[c] / d.products) + '%;background:' + colors[c] + '"></i>').join('');
   const legend = order.filter(c => d.decisions[c]).map(c => '<div>' + verdict(c) + '<b class="num">' + d.decisions[c] + '</b></div>').join('');
 
@@ -4298,7 +4327,9 @@ function todaySplit(d) {
   const parts = [];
   if (d.decisions.CRITICAL) parts.push(t('dash.today', { n: d.decisions.CRITICAL }));
   if (d.decisions.ORDER) parts.push(t('dash.week', { n: d.decisions.ORDER }));
-  return parts.join(t('dash.and'));
+  let out = parts.join(t('dash.and'));
+  if (d.decisions.JOIN) out += (LANG === 'ar' ? '، ' : ', ') + t('dash.join', { n: d.decisions.JOIN });
+  return out;
 }
 
 /* ---------- Settings ---------- */
@@ -4323,6 +4354,7 @@ VIEWS.settings = () => {
       numField('daysPerMonth', 'set.days', 'set.daysH', t('days')) +
       sw('seasonOn', 'set.season', 'set.seasonH') +
       sw('trendOn', 'set.trend', 'set.trendH') +
+      sw('shareDelivery', 'set.share', 'set.shareH') +
     '</div>' +
     '<div class="section routine"><div><h2>' + esc(t('set.newMonth')) + '</h2><p>' + esc(t('set.newMonthP', { m: monthName(next, true) })) + '</p></div>' +
       btn(t('set.newMonthBtn', { m: monthName(next, true) }), 'rollMonth', '', 'primary') + '</div>' +
@@ -4506,6 +4538,8 @@ VIEWS.plan = () => {
       '<td class="num">' + money(i.cost) + '</td><td class="num">' + money(i.value) + '</td></tr>').join('');
     const meta = [g.lines === 1 ? t('plan.lines1') : t('plan.lines', { n: g.lines }), t('plan.units', { n: n0(g.units) })];
     if (g.lt) meta.push(t('plan.lt', { n: n0(g.lt) }));
+    const beat = (S.res.deliveries || {})[g.supplierId];
+    if (beat && beat.days >= 7) meta.push(t('plan.rhythm', { d: n0(Math.round(beat.days / 7) * 7) }));
     const metaHtml = meta.map(esc).join(', ') + (g.terms ? ', ' + bdi(g.terms) : '');
     return '<div class="po"><div class="po-head"><div><h2>' + (g.supplierId ? bdi(supName({ name: g.supplierName })) : esc(t('plan.noSup'))) + '</h2>' +
       '<div class="meta">' + metaHtml + '</div></div><div class="po-total"><span class="small muted">' + esc(t('total')) + '</span><b>' + money(g.value) + '</b></div></div>' +
@@ -4529,9 +4563,9 @@ VIEWS.orders = () => {
   const rows = S.res.rows;
   const counts = { ALL: rows.length };
   rows.forEach(r => { counts[r.decision] = (counts[r.decision] || 0) + 1; });
-  const chips = ['ALL', 'CRITICAL', 'ORDER', 'OK', 'OVER', 'NODEMAND', 'NOHIST'].filter(c => c === 'ALL' || counts[c])
+  const chips = ['ALL', 'CRITICAL', 'ORDER', 'JOIN', 'OK', 'OVER', 'NODEMAND', 'NOHIST'].filter(c => c === 'ALL' || counts[c])
     .map(c => '<button type="button" class="chip" data-act="filter" data-filter="' + c + '" aria-pressed="' + (S.filter === c) + '">' + esc(c === 'ALL' ? t('ord.all') : t('v.' + c)) + '<b>' + counts[c] + '</b></button>').join('');
-  const rank = { CRITICAL: 0, ORDER: 1, OVER: 2, OK: 3, NODEMAND: 4, NOHIST: 5 };
+  const rank = { CRITICAL: 0, ORDER: 1, JOIN: 1.5, OVER: 2, OK: 3, NODEMAND: 4, NOHIST: 5 };
   const list = rows.filter(r => S.filter === 'ALL' || r.decision === S.filter).slice().sort((a, b) => rank[a.decision] - rank[b.decision] || b.orderValue - a.orderValue);
   if (!rows.length) return head(t('ord.title'), t('ord.lede')) + emptyBox(t('pro.empty'), t('pro.emptyP'), btn(t('pro.add'), 'tab', ' data-tab="products"', 'primary'));
   // One product per block: the numbers on one line, related ones stacked in the same cell, and the reasoning
@@ -4699,12 +4733,12 @@ function bandChart(band, last) {
       }
       return poly[poly.length - 1][1];
     };
-    const now = sr.decision === 'CRITICAL' || sr.decision === 'ORDER';
+    const now = sr.decision === 'CRITICAL' || sr.decision === 'ORDER' || sr.decision === 'JOIN';
     if (!now && sr.decision !== 'OK') return; // overstocked or not selling: nothing to reorder
     const ri = now ? 0 : sr.reorderIn;
     if (ri == null || !isFinite(ri) || ri > fut) return;
     const idx = hist - 1 + ri, mx = x(idx), my = y(at(idx)), days = Math.round(ri * dpm);
-    marks.push({ now, crit: sr.decision === 'CRITICAL', mx, my, col, days, name: sr.name });
+    marks.push({ now, code: sr.decision, crit: sr.decision === 'CRITICAL', mx, my, col, days, name: sr.name });
     })();
     g += '<g class="ser">' + sg + '</g>';
   });
@@ -4722,7 +4756,7 @@ function bandChart(band, last) {
     if (m.ly == null) m.ly = m.my - 14;
   });
   marks.forEach(m => {
-    const tip = esc(m.name) + ': ' + esc(m.now ? t(m.crit ? 'v.CRITICAL' : 'v.ORDER') : t('gr.inDays', { n: m.days }));
+    const tip = esc(m.name) + ': ' + esc(m.now ? t('v.' + m.code) : t('gr.inDays', { n: m.days }));
     if (m.now) {
       g += '<circle cx="' + m.mx + '" cy="' + m.my + '" r="8" fill="var(--paper)" stroke="' + (m.crit ? 'var(--crit)' : 'var(--order)') + '" stroke-width="2.5"><title>' + tip + '</title></circle>';
       g += '<circle cx="' + m.mx + '" cy="' + m.my + '" r="3.2" fill="' + m.col + '"/>';
@@ -4733,7 +4767,7 @@ function bandChart(band, last) {
   });
 
   // table under the chart: when each product needs ordering, most urgent first
-  const rank = sr => (sr.decision === 'CRITICAL' ? -2 : sr.decision === 'ORDER' ? -1 : sr.decision === 'OK' && sr.reorderIn != null && isFinite(sr.reorderIn) ? sr.reorderIn : 999);
+  const rank = sr => (sr.decision === 'CRITICAL' ? -2 : sr.decision === 'ORDER' ? -1 : sr.decision === 'JOIN' ? -0.5 : sr.decision === 'OK' && sr.reorderIn != null && isFinite(sr.reorderIn) ? sr.reorderIn : 999);
   const rows = band.series.map((sr, si) => ({ sr, col: GR_COLORS[si % GR_COLORS.length] })).sort((p, q) => rank(p.sr) - rank(q.sr)).map(o => {
     const sr = o.sr, ri = sr.reorderIn;
     let when;
@@ -4764,7 +4798,7 @@ function reorderTimeline() {
   const dpm = (S.ws.settings && S.ws.settings.daysPerMonth) || 30, span = 3 * dpm;
   const rows = S.res.rows.filter(r => r.n > 0).map(r => {
     let days = null, kind;
-    if (r.decision === 'CRITICAL' || r.decision === 'ORDER') { days = 0; kind = r.decision; }
+    if (r.decision === 'CRITICAL' || r.decision === 'ORDER' || r.decision === 'JOIN') { days = 0; kind = r.decision; }
     else if (r.decision === 'OK' && r.daysToReorder != null && isFinite(r.daysToReorder)) { days = Math.max(0, r.daysToReorder); kind = days <= span ? 'SOON' : 'LATER'; }
     else kind = r.decision;
     return { r, days, kind };
@@ -4776,7 +4810,7 @@ function reorderTimeline() {
   const body = rows.map((o, i) => {
     const r = o.r;
     let label, cls, pct = null;
-    if (o.kind === 'CRITICAL' || o.kind === 'ORDER') { pct = 0; cls = o.kind === 'CRITICAL' ? 'crit' : 'order'; label = t(o.kind === 'CRITICAL' ? 'v.CRITICAL' : 'v.ORDER'); }
+    if (o.kind === 'CRITICAL' || o.kind === 'ORDER' || o.kind === 'JOIN') { pct = 0; cls = o.kind === 'CRITICAL' ? 'crit' : o.kind === 'JOIN' ? 'join' : 'order'; label = t('v.' + o.kind); }
     else if (o.kind === 'SOON') { pct = 100 * o.days / span; cls = o.days <= 14 ? 'near' : 'ok'; label = t('gr.inDays', { n: Math.round(o.days) }); }
     else if (o.kind === 'LATER') { pct = 100; cls = 'later'; label = t('gr.later'); }
     else if (o.kind === 'OVER') { cls = 'over'; label = t('tl.over'); }
@@ -4862,6 +4896,9 @@ function whyText(r) {
     const excess = r.cost > 0 ? r.overstockValue / r.cost : (dDay > 0 ? Math.max(0, r.onHand - lim * dDay) : 0);
     return t('why.OVER', { cover: n0(r.cover), limit: n0(lim),
                            excess: n0(excess), value: money(r.overstockValue) });
+  }
+  if (r.decision === 'JOIN') {
+    return t('why.JOIN', { ip: n0(r.ip), rop: n0(r.rop), days: n0(Math.max(1, r.daysToReorder)), s: r.supplierName, q: n0(r.qty) });
   }
   if (r.decision === 'OK') {
     return t('why.OK', { ip: n0(r.ip), rop: n0(r.rop), rate: rate, days: n0(r.daysToReorder) });

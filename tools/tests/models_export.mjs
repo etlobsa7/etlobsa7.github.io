@@ -1,0 +1,6 @@
+// Writes the 20 Walmart store-years (40 products each) with the app's own month-ahead forecasts, for compare_models.py
+import fs from 'fs'; import { loadStore, pickProducts, LIMITS, SUPPLIERS } from './sim.mjs'; const { Engine } = await import(process.env.ENGINE); const [dir,out]=process.argv.slice(2);const R=[];
+for(const st of ['CA_1','CA_2','CA_3','CA_4','TX_1','TX_2','TX_3','WI_1','WI_2','WI_3'])for(const y of [2014,2015]){const d=loadStore(dir,st),pk=pickProducts(d,y).picked,m0=(y-2-d.y0)*12;const S=pk.map(it=>({id:st+y+it.id,m:it.m.slice(m0,m0+36),app:[]}));
+ for(let k=0;k<12;k++){const ws=Engine.blankWorkspace();Object.assign(ws.settings,{orderCost:20,holdRate:25,lastMonth:(k+11)%12+1});ws.suppliers=SUPPLIERS.map(s=>({...s}));ws.products=pk.map((it,i)=>{const h=new Array(12-Math.min(12,k)).fill(null).concat(it.m.slice(Math.max(m0,m0+k-12),m0+24+k)).slice(-36);while(h.length<36)h.unshift(null);return{id:'p'+i,name:it.id,supplierId:SUPPLIERS[i%3].id,profileId:'flat',sales:h.slice(24),older:h.slice(0,24),cost:1,price:2,onHand:20,onOrder:0,sl:95,altSuppliers:[],fcHist:[]};});
+  Engine.compute(Engine.sanitize(ws,LIMITS).ws).rows.forEach((r,i)=>S[i].app.push(r.fc[0]));}R.push(...S);}
+fs.writeFileSync(out,JSON.stringify(R));console.log(R.length,'products');

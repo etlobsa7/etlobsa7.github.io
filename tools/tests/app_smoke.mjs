@@ -6,8 +6,9 @@ const [root, shots] = [process.argv[2], process.argv[3]];
 const TABS = ['dash', 'plan', 'orders', 'demand', 'trends', 'incoming', 'score', 'dead', 'cash', 'accuracy', 'health', 'products', 'suppliers', 'ordered', 'seasons', 'settings', 'start', 'walk'];
 const s = serve(root), b = await launch(); let pass = 0, fail = 0; const bad = [];
 const ok = (c, name) => { if (c) pass++; else { fail++; bad.push(name); } };
-for (const plan of ['store', 'pro', 'basic']) for (const lang of ['en', 'ar']) for (const width of [1280, 390]) {
-  if (plan !== 'store' && width === 390 && lang === 'en') continue;
+// every plan, language and width is its own browser window; four run at a time
+const COMBOS = ['store', 'pro', 'basic'].flatMap(plan => ['en', 'ar'].flatMap(lang => [1280, 390].map(width => ({ plan, lang, width })))).filter(c => c.plan === 'store' || c.width === 1280 || c.lang === 'ar');
+async function check({ plan, lang, width }) {
   const { page, errors, ctx } = await openApp(b, s.url, Engine, { plan, lang, width });
   for (const tab of TABS) {
     await goTab(page, tab);
@@ -22,6 +23,7 @@ for (const plan of ['store', 'pro', 'basic']) for (const lang of ['en', 'ar']) f
   ok(errors.length === 0, `${plan} ${lang} ${width} no script errors: ${errors.slice(0, 2).join(' / ')}`);
   await ctx.close();
 }
+await Promise.all([0, 1, 2, 3].map(async () => { while (COMBOS.length) await check(COMBOS.shift()); }));
 // Sunday summary: locked on Basic, switchable on Pro
 for (const plan of ['basic', 'pro']) {
   const { page, state, ctx } = await openApp(b, s.url, Engine, { plan });

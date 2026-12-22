@@ -12,6 +12,8 @@ function gate(res, lim) {
   if (!lim.stockoutCost) { res.dash.riskProfit = 0; res.rows.forEach(r => { r.risk = { days: 0, units: 0, revenue: 0, profit: 0 }; }); res.scorecard.forEach(s => { s.atRiskValue = 0; }); }
   return res;
 }
+// what the server sends for a workspace: the results plus the own-shop proof and the Ramadan order days
+export const results = (Engine, ws, lim) => { const r = Engine.compute(ws); r.proof = Engine.proof(ws); r.season = Engine.season(ws, r); return gate(r, lim); };
 const pack = o => JSON.parse(JSON.stringify(o, (k, v) => (typeof v === 'number' && !Number.isInteger(v) ? Math.round(v * 10000) / 10000 : v)));
 const mime = { '.html': 'text/html', '.js': 'text/javascript', '.woff2': 'font/woff2', '.png': 'image/png', '.css': 'text/css', '.json': 'application/json' };
 export function serve(root) {
@@ -35,11 +37,11 @@ export async function openApp(browser, base, Engine, o = {}) {
     state.calls.push(body.fn + ':' + (action || ''));
     if (body.fn === 'trialInfo') out = { ok: true, ...billing() };
     else if (body.fn === 'api') {
-      if (action === 'load') { const c = Engine.sanitize(state.ws, lim()); c.ws.rev = state.rev; state.ws = c.ws; out = pack({ ok: true, me: { email: 'shop@example.com', plan: state.plan, limits: lim(), billing: billing(), prefs: { digest: !!lim().digest && !state.digestOff } }, ws: c.ws, res: gate(Engine.compute(c.ws), lim()), notices: c.notices }); }
+      if (action === 'load') { const c = Engine.sanitize(state.ws, lim()); c.ws.rev = state.rev; state.ws = c.ws; out = pack({ ok: true, me: { email: 'shop@example.com', plan: state.plan, limits: lim(), billing: billing(), prefs: { digest: !!lim().digest && !state.digestOff } }, ws: c.ws, res: results(Engine, c.ws, lim()), notices: c.notices }); }
       else if (action === 'save') {
         let input = payload.ws; if (payload.sample === true) input = Engine.sampleWorkspace(); else if (payload.sample === 'walkthrough') input = Engine.walkthroughWorkspace();
         if (Number(payload.rev) !== state.rev) out = { error: 'CONFLICT' };
-        else { const c = Engine.sanitize(input, lim()); state.rev++; c.ws.rev = state.rev; c.ws.savedAt = new Date().toISOString(); state.ws = c.ws; out = pack({ ok: true, rev: state.rev, ws: c.ws, res: gate(Engine.compute(c.ws), lim()), notices: c.notices, replaced: !!payload.sample || c.notices.length > 0 }); }
+        else { const c = Engine.sanitize(input, lim()); state.rev++; c.ws.rev = state.rev; c.ws.savedAt = new Date().toISOString(); state.ws = c.ws; out = pack({ ok: true, rev: state.rev, ws: c.ws, res: results(Engine, c.ws, lim()), notices: c.notices, replaced: !!payload.sample || c.notices.length > 0 }); }
       } else if (action === 'prefs') { const d = !!(payload && payload.digest === true); if (d && !lim().digest) out = { error: 'PLAN_LOCKED' }; else { state.digestOff = !d; out = { ok: true, prefs: { digest: d } }; } }
       else if (action === 'billing') out = { ok: true, billing: billing() };
       else if (action === 'logout') out = { ok: true };

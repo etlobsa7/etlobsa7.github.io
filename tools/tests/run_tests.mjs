@@ -1,6 +1,7 @@
 // Runs every Walmart test and writes one JSON of results.
 // Usage: ENGINE=/path/to/engine.js node run_tests.mjs <data dir> <out.json> [runsSite=40] [runsAll=10] [runsCash=3]
 import fs from 'fs';
+import { Worker, isMainThread, workerData, parentPort } from 'worker_threads';
 import { loadStore, pickProducts, replay, score, mean } from './sim.mjs';
 const { Engine } = await import(process.env.ENGINE);
 const [dir, outFile] = [process.argv[2], process.argv[3]];
@@ -29,14 +30,6 @@ function runSet(store, year, runs) {
     spendWeekMean: mean(outs.map(o => mean(o.spendWeek))),
   };
 }
-for (const store of ['WI_2', 'CA_3']) { res.site[store] = runSet(store, 2015, RS); console.error('site', store); }
-for (const store of STORES) for (const year of YEARS) { res.all[store + ':' + year] = runSet(store, year, RA); console.error('all', store, year); }
-res.allAvg = avgScores(Object.values(res.all).map(x => x.avg));
-res.allWorst = (() => { const o = {}; const L = Object.values(res.all).map(x => x.avg); Object.keys(L[0]).forEach(k => { o[k] = Math.min(...L.map(s => s[k]).filter(x => typeof x === 'number')); }); return o; })();
-res.allVerdict = (() => { const v = {}; Object.values(res.all).forEach(x => Object.entries(x.verdict).forEach(([k, y]) => { v[k] = v[k] || { n: 0, empty: 0 }; v[k].n += y.n; v[k].empty += y.empty; })); return v; })();
-res.allDead = { flags: sum(Object.values(res.all).map(x => x.dead.flags)), right: sum(Object.values(res.all).map(x => x.dead.right)) };
-res.allCash = avgScores(Object.values(res.all).map(x => x.cash));
-
 // cash-short test: each Sunday the shop gets a share of its normal weekly spend; unspent cash carries over
 function cashTest(store, year, share, runs) {
   const d = cache[store], pk = pickProducts(d, year), t = { plan: [], urgent: [], even: [], free: [] };
@@ -47,12 +40,24 @@ function cashTest(store, year, share, runs) {
   }
   const o = {}; Object.keys(t).forEach(k => { o[k] = { lost: mean(t[k].map(x => x.lost)), fill: mean(t[k].map(x => x.fill)) }; }); return o;
 }
-for (const share of [0.8, 0.7, 0.5]) {
-  const key = String(share); res.cash[key] = { site: {}, all: {} };
-  for (const store of ['WI_2', 'CA_3']) res.cash[key].site[store] = cashTest(store, 2015, share, Math.max(RC, 10));
-  const L = []; for (const store of STORES) for (const year of YEARS) L.push(cashTest(store, year, share, RC));
-  const o = {}; ['plan', 'urgent', 'even', 'free'].forEach(k => { o[k] = { lost: mean(L.map(x => x[k].lost)), fill: mean(L.map(x => x[k].fill)) }; }); res.cash[key].all = o;
-  console.error('cash', share);
+// Every shop, year and cash level is its own job, spread over 4 workers; each run is seeded, so the results do not depend on the order.
+const SITE = ['WI_2', 'CA_3'], SHARES = [0.8, 0.7, 0.5];
+const JOBS = [...SITE.map(s => ['site', s, 2015]), ...STORES.flatMap(s => YEARS.map(y => ['all', s, y])),
+  ...SHARES.flatMap(c => [...SITE.map(s => ['cashSite', s, 2015, c]), ...STORES.flatMap(s => YEARS.map(y => ['cashAll', s, y, c]))])];
+const doJob = ([kind, store, year, share]) => kind === 'site' ? runSet(store, year, RS) : kind === 'all' ? runSet(store, year, RA) : cashTest(store, year, share, kind === 'cashSite' ? Math.max(RC, 10) : RC);
+if (!isMainThread) { parentPort.on('message', k => (k < 0 ? process.exit(0) : parentPort.postMessage([k, doJob(JOBS[k])]))); parentPort.postMessage(null); }
+else {
+  const R = []; let next = 0, done = 0;
+  await new Promise(ok => { for (let w = 0; w < 4; w++) { const W = new Worker(new URL(import.meta.url), { argv: process.argv.slice(2) }); W.on('error', e => { throw e; }); W.on('message', m => { if (m) { R[m[0]] = m[1]; done++; } if (next < JOBS.length) W.postMessage(next++); else W.postMessage(-1); if (done === JOBS.length) ok(); }); } });
+  JOBS.forEach(([kind, store, year, share], k) => { if (kind === 'site') res.site[store] = R[k]; else if (kind === 'all') res.all[store + ':' + year] = R[k]; });
+  SHARES.forEach(share => { const key = String(share), pick = kind => JOBS.map((j, k) => [j, R[k]]).filter(x => x[0][0] === kind && x[0][3] === share); res.cash[key] = { site: {}, all: {} };
+    pick('cashSite').forEach(([j, r]) => { res.cash[key].site[j[1]] = r; }); const L = pick('cashAll').map(x => x[1]);
+    ['plan', 'urgent', 'even', 'free'].forEach(p => { res.cash[key].all[p] = { lost: mean(L.map(x => x[p].lost)), fill: mean(L.map(x => x[p].fill)) }; }); });
+  res.allAvg = avgScores(Object.values(res.all).map(x => x.avg));
+  res.allWorst = (() => { const o = {}; const L = Object.values(res.all).map(x => x.avg); Object.keys(L[0]).forEach(k => { o[k] = Math.min(...L.map(s => s[k]).filter(x => typeof x === 'number')); }); return o; })();
+  res.allVerdict = (() => { const v = {}; Object.values(res.all).forEach(x => Object.entries(x.verdict).forEach(([k, y]) => { v[k] = v[k] || { n: 0, empty: 0 }; v[k].n += y.n; v[k].empty += y.empty; })); return v; })();
+  res.allDead = { flags: sum(Object.values(res.all).map(x => x.dead.flags)), right: sum(Object.values(res.all).map(x => x.dead.right)) };
+  res.allCash = avgScores(Object.values(res.all).map(x => x.cash));
+  fs.writeFileSync(outFile, JSON.stringify(res, (k, v) => (typeof v === 'number' ? Math.round(v * 1e5) / 1e5 : v), 1));
+  console.log('wrote', outFile);
 }
-fs.writeFileSync(outFile, JSON.stringify(res, (k, v) => (typeof v === 'number' ? Math.round(v * 1e5) / 1e5 : v), 1));
-console.log('wrote', outFile);
