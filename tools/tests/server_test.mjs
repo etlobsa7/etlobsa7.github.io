@@ -1,0 +1,144 @@
+// Runs the real server code (index.ts, billing.ts, engine.js) and the real webhook against a pretend Paymob, database and
+// mailbox kept in memory, and checks every step of signing in, paying, renewing and stopping. Nothing leaves this machine.
+// Usage: SERVER=/path/index.ts HOOK=/path/webhook/index.ts node server_test.mjs
+import fs from 'fs'; import path from 'path'; import os from 'os'; import { pathToFileURL } from 'url'; import crypto from 'crypto';
+const dir = path.dirname(process.env.SERVER), hookFile = process.env.HOOK;
+let pass = 0, fail = 0; const ok = (c, name, got) => { if (c) pass++; else { fail++; console.log('FAIL', name, got === undefined ? '' : JSON.stringify(got)); } };
+
+/* ---- a clock that can be moved ---- */
+const RealDate = Date; let shift = 0; const DAY = 86400000;
+globalThis.Date = class extends RealDate { constructor(...a) { if (a.length) super(...a); else super(RealDate.now() + shift); } static now() { return RealDate.now() + shift; } };
+const skip = d => { shift += d * DAY; };
+
+/* ---- database: the few supabase-js calls the server makes, with the live table rules ---- */
+const T = { subscribers: [], checkouts: [], billing_events: [], paymob_plans: [], event_log: [], sessions: [], sign_in_codes: [], workspaces: [], app_config: [] };
+const PK = { subscribers: 'id', checkouts: 'order_id', billing_events: 'transaction_id', paymob_plans: 'key', event_log: 'id', sessions: 'token_hash', sign_in_codes: 'email', workspaces: 'subscriber_id', app_config: 'key' };
+const now = () => new Date().toISOString(); let ids = 0;
+const DEF = { subscribers: () => ({ id: crypto.randomUUID(), status: 'active', sign_in_count: 0, created_at: now(), cancel_at_period_end: false, billing_interval: 'month', trial_ends_at: null, paid_until: null, paymob_subscription_id: null, founding_no: null, locked_prices: null, lang: null, digest_off: false, reminded_for: null }),
+  checkouts: () => ({ created_at: now(), state: 'open', last_result: null, transaction_id: null, paid_at: null, replaces_subscription_id: null }), billing_events: () => ({ created_at: now() }), event_log: () => ({ id: ++ids, at: now() }), sessions: () => ({ created_at: now() }), paymob_plans: () => ({ created_at: now() }) };
+const RULES = { subscribers: r => r.email === r.email.toLowerCase() && ['basic', 'pro', 'store'].includes(r.plan) && ['manual', 'paddle', 'trial', 'paymob'].includes(r.source), checkouts: r => ['trial', 'paid'].includes(r.kind) && ['open', 'paid'].includes(r.state) && ['month', 'year'].includes(r.billing_interval) };
+const same = (a, b) => a === b || (a != null && b != null && String(a) === String(b)), cmp = (a, b) => (typeof a === 'number' && typeof b === 'number' ? a - b : String(a) < String(b) ? -1 : 1);
+class Q {
+  constructor(t) { this.t = t; this.f = []; this.op = 'select'; }
+  select(c, o) { this.want = true; this.o = o || {}; return this; } insert(v) { this.op = 'insert'; this.v = v; return this; } update(v) { this.op = 'update'; this.v = v; return this; } upsert(v) { this.op = 'upsert'; this.v = v; return this; } delete() { this.op = 'delete'; return this; }
+  eq(k, v) { this.f.push(r => same(r[k], v)); return this; } neq(k, v) { this.f.push(r => !same(r[k], v)); return this; } gt(k, v) { this.f.push(r => r[k] != null && cmp(r[k], v) > 0); return this; } gte(k, v) { this.f.push(r => r[k] != null && (same(r[k], v) || cmp(r[k], v) > 0)); return this; } lt(k, v) { this.f.push(r => r[k] != null && cmp(r[k], v) < 0); return this; } in(k, v) { this.f.push(r => v.some(x => same(x, r[k]))); return this; }
+  not() { return this; } or() { return this; } is(k, v) { this.f.push(r => (r[k] ?? null) === v); return this; }
+  order(k, o) { this.ord = [k, o && o.ascending === false ? -1 : 1]; return this; } limit(n) { this.n = n; return this; } maybeSingle() { this.one = true; return this; } single() { this.one = true; return this; }
+  then(a, b) { return Promise.resolve(this.run()).then(a, b); }
+  run() {
+    const tab = T[this.t]; if (!tab) throw new Error('no table ' + this.t);
+    const bad = m => ({ data: null, error: { message: m } });
+    if (this.op === 'insert') { const r = { ...(DEF[this.t] ? DEF[this.t]() : {}), ...this.v }; if (tab.some(x => same(x[PK[this.t]], r[PK[this.t]])) || (this.t === 'subscribers' && tab.some(x => x.email === r.email))) return bad('duplicate key'); if (RULES[this.t] && !RULES[this.t](r)) return bad('check constraint'); tab.push(r); return { data: [r], error: null }; }
+    if (this.op === 'upsert') { const i = tab.findIndex(x => same(x[PK[this.t]], this.v[PK[this.t]])); if (i >= 0) Object.assign(tab[i], this.v); else tab.push({ ...(DEF[this.t] ? DEF[this.t]() : {}), ...this.v }); return { data: null, error: null }; }
+    let rows = tab.filter(r => this.f.every(f => f(r)));
+    if (this.op === 'update') { for (const r of rows) { const n = { ...r, ...this.v }; if (RULES[this.t] && !RULES[this.t](n)) return bad('check constraint'); if (this.v.email && tab.some(x => x !== r && x.email === this.v.email)) return bad('duplicate key'); Object.assign(r, this.v); } return { data: rows.map(r => ({ ...r })), error: null }; }
+    if (this.op === 'delete') { T[this.t] = tab.filter(r => !rows.includes(r)); return { data: null, error: null }; }
+    if (this.ord) rows = rows.slice().sort((x, y) => cmp(x[this.ord[0]], y[this.ord[0]]) * this.ord[1]);
+    if (this.o && this.o.count) return { data: null, count: rows.length, error: null };
+    if (this.n) rows = rows.slice(0, this.n);
+    rows = rows.map(r => ({ ...r })); return this.one ? { data: rows[0] || null, error: null } : { data: rows, error: null };
+  }
+}
+globalThis.__client = () => ({ from: t => new Q(t), rpc: async (n, a) => { const s = T.subscribers.find(x => x.id === a.p_sub); if (s.founding_no) return { data: s.founding_no }; const c = T.subscribers.filter(x => x.founding_no).length; if (c >= a.p_max) return { data: null }; s.founding_no = c + 1; s.locked_prices = a.p_prices; return { data: c + 1 }; } });
+
+/* ---- Paymob and the mailbox ---- */
+const P = { n: 1000, plans: {}, orders: {}, tx: {}, subs: {}, calls: [], down: false }, mails = [];
+const R = (o, s = 200) => new Response(JSON.stringify(o), { status: s });
+globalThis.fetch = async (url, o = {}) => {
+  url = String(url); const m = o.method || 'GET', b = o.body ? JSON.parse(o.body) : null, h = o.headers || {};
+  if (url.startsWith('https://api.resend.com/')) { mails.push({ to: b.to[0], subject: b.subject, html: b.html }); return R({ id: 'm' + mails.length }); }
+  if (!url.startsWith('https://accept.paymob.com')) throw new Error('unexpected address ' + url);
+  if (P.down) return R({ detail: 'down' }, 503);
+  const p = url.slice(25); P.calls.push(m + ' ' + p);
+  if (p === '/api/auth/tokens') return b.api_key === 'key' ? R({ token: 'tok' }) : R({}, 403);
+  if (p === '/v1/intention/') { if (h.Authorization !== 'Token egy_sk_test_x') return R({}, 401); const id = ++P.n; P.orders[id] = b; return R({ client_secret: 'cs' + id, intention_order_id: id }); }
+  if (h.Authorization !== 'Bearer tok') return R({}, 401);
+  if (p === '/api/acceptance/subscription-plans') { const id = ++P.n; P.plans[id] = b; return R({ id }); }
+  let q = p.match(/^\/api\/acceptance\/transactions\/(\d+)$/); if (q) return P.tx[q[1]] ? R(P.tx[q[1]]) : R({}, 404);
+  q = p.match(/^\/api\/acceptance\/subscriptions\/(\d+)$/); if (q) return P.subs[q[1]] ? R(P.subs[q[1]]) : R({}, 404);
+  q = p.match(/^\/api\/acceptance\/subscriptions\/(\d+)\/(suspend|resume|cancel)$/); if (q) { const s = P.subs[q[1]]; if (!s) return R({}, 404); s.state = { suspend: 'suspended', resume: 'active', cancel: 'canceled' }[q[2]]; return R(s); }
+  q = p.match(/^\/api\/acceptance\/subscriptions\?transaction=(\d+)$/); if (q) return R({ results: Object.values(P.subs).filter(s => s.initial_transaction === Number(q[1])) });
+  if (p === '/api/ecommerce/orders/transaction_inquiry') { const t = Object.values(P.tx).filter(t => String(t.order.id) === b.order_id).pop(); return t ? R(t) : R({}, 404); }
+  throw new Error('unexpected Paymob call ' + m + ' ' + p);
+};
+// the shopper types a card on Paymob's page
+function pay(order, { good = true, amount } = {}) {
+  const o = P.orders[order], id = ++P.n; P.tx[id] = { id, success: good, pending: false, currency: 'EGP', amount_cents: amount ?? o.amount, order: { id: Number(order) } }; let sub = null;
+  if (good) { sub = ++P.n; P.subs[sub] = { id: sub, plan_id: o.subscription_plan_id, state: 'active', initial_transaction: id, next_billing: o.subscription_start_date }; }
+  return { tx: id, sub };
+}
+function charge(sub, { good = true } = {}) { // Paymob charges a renewal
+  const s = P.subs[sub], plan = P.plans[s.plan_id], id = ++P.n; P.tx[id] = { id, success: good, pending: false, currency: 'EGP', amount_cents: plan.amount_cents, order: { id: ++P.n }, payment_key_claims: { subscription_info: { subscription_id: sub } } };
+  if (good) s.next_billing = new Date(Date.now() + plan.frequency * DAY).toISOString().slice(0, 10); return id;
+}
+
+/* ---- start the two real functions ---- */
+const ENV = { SUPABASE_URL: 'https://db.test', SUPABASE_SERVICE_ROLE_KEY: 'svc', RESEND_API_KEY: 'r', PAYMOB_API_KEY: 'key', PAYMOB_SECRET_KEY: 'egy_sk_test_x', PAYMOB_PUBLIC_KEY: 'egy_pk_test_x', PAYMOB_CARD_INTEGRATION_ID: '11', PAYMOB_MOTO_INTEGRATION_ID: '22' };
+const handlers = []; globalThis.Deno = { env: { get: k => ENV[k] }, serve: h => { handlers.push(h); } }; const quiet = console.error; console.error = () => {};
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'es7srv')); fs.writeFileSync(tmp + '/package.json', '{"type":"module"}');
+for (const [name, file, from] of [['app', process.env.SERVER, dir], ['hook', hookFile, path.dirname(hookFile)]]) {
+  fs.mkdirSync(tmp + '/' + name); for (const f of ['engine.js', 'billing.ts']) if (fs.existsSync(from + '/' + f)) fs.copyFileSync(from + '/' + f, tmp + '/' + name + '/' + f);
+  const src = fs.readFileSync(file, 'utf8'); const line = /import \{ createClient \} from "npm:@supabase\/supabase-js@2";/; if (!line.test(src)) throw new Error('import line changed in ' + file);
+  fs.writeFileSync(tmp + '/' + name + '/index.ts', src.replace(line, 'const createClient = () => globalThis.__client();')); await import(pathToFileURL(tmp + '/' + name + '/index.ts').href);
+}
+const call = async (fn, ...args) => (await handlers[0](new Request('https://x/app', { method: 'POST', body: JSON.stringify({ fn, args }) }))).json();
+const hook = async body => { const r = await handlers[1](new Request('https://x/hook', { method: 'POST', body: JSON.stringify(body) })); return (await r.text()); };
+const paid = tx => hook({ type: 'TRANSACTION', obj: { id: tx, success: true } }), who = e => T.subscribers.find(s => s.email === e), last = to => mails.filter(m => m.to === to).pop(), logs = e => T.event_log.filter(x => x.event === e);
+const form = (email, plan, interval) => ({ email, plan, interval, name: 'Mona Adel', phone: '01012345678', agree: true, termsVersion: '1' });
+const signIn = async email => { const a = await call('requestCode', email, 'en', ''); if (!a.ok) return a; const code = (last(email).subject.match(/\d{6}/) || [])[0]; const v = await call('verifyCode', email, code); skip(1 / 1440 * 1.1); return v; };
+const openApp = async email => { const v = await signIn(email); return v.sid ? { sid: v.sid, r: await call('api', v.sid, 'load', null, 'en') } : { v }; };
+
+/* 1. signing in: no dead ends, and the sign-in box cannot be used to list customers */
+T.subscribers.push({ ...DEF.subscribers(), email: 'closed@shop.eg', plan: 'pro', source: 'paymob', status: 'blocked' });
+ok((await call('requestCode', 'nobody@shop.eg', 'ar', '')).error === 'NO_ACCOUNT', 'an unknown email is told there is no account'); ok(logs('code_unknown_email')[0].detail === 'told', 'which answer was shown is logged');
+ok((await call('requestCode', 'closed@shop.eg', 'en', '')).error === 'BLOCKED', 'a closed account is told so'); ok(mails.length === 0, 'no email is sent to either'); ok((await call('requestCode', 'not an email', 'en', '')).error === 'BAD_EMAIL', 'a broken email is refused');
+let told = 0; for (let i = 0; i < 60; i++) if ((await call('requestCode', 'guess' + i + '@shop.eg', 'en', '')).error === 'NO_ACCOUNT') told++; ok(told === 28, 'after 30 clear answers in an hour, everyone gets the neutral answer', told);
+ok((await call('requestCode', 'guess999@shop.eg', 'en', '')).ok === true, 'neutral answer past the limit'); skip(1 / 24 * 1.1); ok((await call('requestCode', 'nobody@shop.eg', 'en', '')).error === 'NO_ACCOUNT', 'clear answers come back an hour later');
+
+/* 2. the six prices: plan by plan, month and year */
+for (const [plan, m] of [['basic', 1295], ['pro', 2850], ['store', 5440]]) for (const [int, price, freq] of [['month', m, 30], ['year', m * 10, 360]]) {
+  const e = plan + int + '@shop.eg', r = await call('startTrial', form(e, plan, int), 'en'); ok(r.ok && r.url.startsWith('https://accept.paymob.com/unifiedcheckout/?publicKey=egy_pk_test_x&clientSecret=cs'), 'card page opens for ' + plan + ' ' + int, r);
+  const ck = T.checkouts.find(c => c.reference === r.ref), pl = P.plans[ck.paymob_plan_id], o = P.orders[ck.order_id], days = plan === 'store' ? 5 : 14;
+  ok(pl.amount_cents === price * 100 && pl.frequency === freq, `Paymob is told ${price} EGP every ${freq} days for ${plan} ${int}`, pl); ok(o.amount === 100, 'only a 1 EGP card check is taken today', o.amount);
+  ok(o.subscription_start_date === new Date(Date.now() + days * DAY).toISOString().slice(0, 10), `first charge of ${plan} after ${days} days`, o.subscription_start_date); ok(!accessGranted(e), 'no access before the card is confirmed');
+}
+function accessGranted(e) { return !!who(e).paid_until; }
+ok(T.paymob_plans.length === 6, 'the plans table fills itself: 6 plan prices', T.paymob_plans.length);
+
+/* 3. a trial from the card page to the open app */
+const E = 'promonth@shop.eg', ref = T.checkouts.find(c => c.subscriber_id === who(E).id).reference, order = T.checkouts.find(c => c.reference === ref).order_id;
+ok((await call('trialStatus', ref)).state === 'open', 'waiting for the card'); const no = pay(order, { good: false }); await paid(no.tx); ok((await call('trialStatus', ref)).state === 'failed' && !accessGranted(E), 'a declined card is told so and opens nothing, even if the message claims success');
+const wrong = pay(order, { amount: 50 }); ok(await paid(wrong.tx) === 'mismatch' && !accessGranted(E), 'a payment of the wrong amount opens nothing'); delete P.subs[wrong.sub];
+ok(await paid(987654) === 'tx_missing', 'a made-up payment is ignored'); const good = pay(order), before = mails.length;
+ok(await paid(good.tx) === 'initial', 'the confirmed card is accepted'); ok(T.billing_events.filter(x => x.transaction_id === good.tx && x.kind === 'initial').length === 1, 'one row is written in billing_events'); ok(who(E).plan === 'pro' && who(E).source === 'paymob' && Number(who(E).paymob_subscription_id) === good.sub, 'the plan is switched on');
+ok(await paid(good.tx) === 'dup' && T.billing_events.length === 1 && mails.length === before + 1, 'the same message twice changes nothing and sends no second email'); ok(/free trial has started/.test(last(E).subject) && /2,850 EGP/.test(last(E).html), 'the trial email names the price');
+const st = await call('trialStatus', ref); ok(st.state === 'paid' && st.trial && st.access, 'the "card saved" screen', st); let a = await openApp(E); ok(a.r && a.r.ok && a.r.me.plan === 'pro' && a.r.me.billing.state === 'trial', 'signs in and the app opens on a trial', a.r && a.r.error);
+ok((await call('startTrial', form(E, 'basic', 'month'), 'en')).error === 'HAS_ACCOUNT', 'no second free trial'); ok((await call('api', a.sid, 'checkout', form(E, 'pro', 'month'), 'en')).error === 'ALREADY', 'never charged twice for the same plan');
+const token = 'c'.repeat(40); T.app_config.push({ key: 'cron_token_hash', value: crypto.createHash('sha256').update(token).digest('hex') }); ok((await call('cron', 'wrong'.repeat(8))).error === 'AUTH', 'the hourly job needs its secret');
+const toHour = h => { const c = Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', hourCycle: 'h23' }).format(new Date())); skip(((h - c + 24) % 24) / 24); };
+skip(6); toHour(10); await call('cron', token); const early = logs('trial_reminder').filter(x => x.email === E).length; skip(1.2); toHour(10); await call('cron', token); await call('cron', token); ok(logs('trial_reminder').filter(x => x.email === E).length === 1, 'one reminder before the first charge', [early, logs('trial_reminder').map(x => x.email)]);
+
+/* 4. the first charge, a failed one, the days of grace, and stopping */
+skip(7); const c1 = charge(good.sub); ok(await paid(c1) === 'renewal', 'the first full charge'); ok(T.billing_events.some(x => x.transaction_id === c1 && x.amount_cents === 285000), '2,850 EGP is recorded'); ok(who(E).founding_no === 1 && who(E).locked_prices.pro === 2850, 'first paying shop is founding member 1');
+ok(Math.abs(RealDate.parse(who(E).paid_until) - Date.now() - 30 * DAY) < 1.1 * DAY, 'open for another 30 days', who(E).paid_until); ok(await paid(c1) === 'dup', 'the same charge is counted once'); ok((await openApp(E)).r.me.billing.state === 'active', 'now a paying shop');
+skip(31.1); const f = charge(good.sub, { good: false }); ok(await paid(f) === 'failed' && /could not renew/.test(last(E).subject), 'a failed charge is told by email'); a = await openApp(E); ok(a.r.ok && a.r.me.billing.state === 'past_due', 'the shop stays open while Paymob tries again', a.r && (a.r.error || a.r.me.billing.state));
+skip(3.2); a = await openApp(E); ok(a.r.error === 'INACTIVE' && a.r.billing.state === 'expired', 'closed after 3 days without payment, with the way to pay shown'); const c2 = charge(good.sub); await paid(c2); a = await openApp(E); ok(a.r.ok, 'opens again once the charge goes through');
+const cx = await call('api', a.sid, 'cancel', { reason: 'price' }, 'en'); ok(cx.ok && P.subs[good.sub].state === 'suspended' && cx.billing.state === 'active_canceling', 'stopping renewal stops it at Paymob', cx); ok((await call('api', a.sid, 'load', null, 'en')).ok, 'and the paid days stay open');
+const rs = await call('api', a.sid, 'resume', null, 'en'); ok(rs.ok && P.subs[good.sub].state === 'active' && !who(E).cancel_at_period_end, 'renewal can be switched back on'); await call('api', a.sid, 'cancel', {}, 'en'); skip(31); a = await openApp(E); ok(a.r.error === 'INACTIVE', 'closed when the paid days end'); ok(T.billing_events.filter(x => x.subscriber_id === who(E).id && x.kind === 'renewal').length === 2, 'no charge after stopping');
+
+/* 5. moving to a bigger plan: paid days carried over, the old plan stopped */
+const U = 'upgrade@shop.eg'; let u = await call('startTrial', form(U, 'basic', 'month'), 'ar'); let uo = T.checkouts.find(c => c.reference === u.ref).order_id, up = pay(uo); await paid(up.tx); skip(14.2); await paid(charge(up.sub)); skip(10); a = await openApp(U);
+u = await call('api', a.sid, 'checkout', form(U, 'store', 'month'), 'ar'); const uck = T.checkouts.find(c => c.reference === u.ref); ok(uck.amount_cents === 544000 && uck.kind === 'paid', 'the bigger plan is charged in full', uck);
+const left = (RealDate.parse(who(U).paid_until) - Date.now()) / DAY, want = 30 + left * 1295 / 5440, gotDays = (RealDate.parse(uck.starts_on + 'T12:00:00Z') - Date.now()) / DAY; ok(Math.abs(gotDays - want) < 1.2, 'unused paid days become days on the new plan', [gotDays, want]);
+const u2 = pay(uck.order_id); await paid(u2.tx); ok(who(U).plan === 'store' && P.subs[up.sub].state === 'canceled' && P.subs[u2.sub].state === 'active', 'one plan running, the old one cancelled at Paymob'); ok(/وصلنا الدفع/.test(last(U).subject), 'the receipt is in the language of the shop'); const stray = charge(up.sub); ok(await paid(stray) === 'stray' && logs('stray_renewal').length === 1, 'a late charge on the old plan raises an alert to refund it');
+
+/* 6. when something is lost or down */
+const L = 'lost@shop.eg'; let l = await call('startTrial', form(L, 'basic', 'year'), 'en'); pay(T.checkouts.find(c => c.reference === l.ref).order_id); ok((await call('trialStatus', l.ref)).state === 'paid' && who(L).paid_until, 'a payment message that never arrives is found by asking Paymob');
+const fx = await call('fixTrialEmail', l.ref, 'right@shop.eg'); ok(fx.ok && who('right@shop.eg') && !who(L), 'a typo in the email can be corrected by the payer'); ok((await call('fixTrialEmail', 'es7_' + '0'.repeat(24), 'thief@shop.eg')).error === 'NOT_FOUND', 'but not by someone else');
+P.down = true; const dn = await call('startTrial', form('down@shop.eg', 'pro', 'month'), 'en'); ok(dn.error === 'PAY_FAILED' || dn.error === 'SERVER', 'Paymob down: a clear error and no account opened', dn); P.down = false; ok(!who('down@shop.eg').paid_until, 'and no access');
+const rf = ++P.n; P.tx[rf] = { id: rf, success: true, is_refund: true, parent_transaction: c1, amount_cents: 285000, order: { id: 1 } }; ok(await paid(rf) === 'refund' && logs('refund_or_void').length === 1, 'a refund raises an alert');
+for (const [bad, err] of [[{ agree: false }, 'NEED_CONSENT'], [{ phone: '123' }, 'BAD_PHONE'], [{ name: '' }, 'BAD_NAME'], [{ plan: 'free' }, 'BAD_INPUT'], [{ email: 'x' }, 'BAD_EMAIL']]) ok((await call('startTrial', { ...form('v@shop.eg', 'pro', 'month'), ...bad }, 'en')).error === err, 'refused: ' + err);
+ok((await call('api', 'f'.repeat(64), 'load', null, 'en')).error === 'AUTH', 'a made-up session opens nothing'); const w = await call('requestCode', U, 'en', ''); let tries = []; for (let i = 0; i < 6; i++) tries.push((await call('verifyCode', U, '00000' + i)).error); ok(w.ok && tries[4] === 'TOO_MANY' && tries[5] !== undefined && !tries.includes(undefined), 'five wrong codes and the code dies', tries);
+
+console.error = quiet; fs.rmSync(tmp, { recursive: true, force: true });
+console.log(`server test: ${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);

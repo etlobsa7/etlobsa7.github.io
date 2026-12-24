@@ -1,0 +1,17 @@
+// signin.mjs <repo> [pictures folder] : what the sign-in screen says and offers for an unknown email, a typo, a closed account and a normal one
+import { serve, launch } from './rig.mjs'; const [root, out] = process.argv.slice(2), s = serve(root), b = await launch(); let bad = 0; const ok = (c, n, g) => { if (!c) { bad++; console.log('FAIL', n, g ?? ''); } };
+for (const [lang, w, theme] of [['en', 1280, 'light'], ['ar', 390, 'light'], ['ar', 360, 'dark']]) {
+  const c = await b.newContext({ viewport: { width: w, height: 820 } }); await c.addInitScript(([l, t]) => { localStorage.setItem('es7.lang', l); localStorage.setItem('es7.theme', t); }, [lang, theme]);
+  const p = await c.newPage(), errs = [], asked = []; p.on('pageerror', e => errs.push(String(e)));
+  await p.route('**/functions/v1/app', r => { const q = JSON.parse(r.request().postData()); let o = { ok: true, ready: true, prices: { basic: 1295, pro: 2850, store: 5440 }, yearMonths: 10, trialDays: { basic: 14, pro: 14, store: 5 } }; if (q.fn === 'requestCode') { asked.push(q.args[0]); o = /closed/.test(q.args[0]) ? { ok: false, error: 'BLOCKED' } : /^known/.test(q.args[0]) && /gmail\.com$/.test(q.args[0]) ? { ok: true } : { ok: false, error: 'NO_ACCOUNT' }; } r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(o) }); });
+  await p.goto(s.url + '/app/'); await p.waitForSelector('#email', { state: 'visible' }); const id = lang + ' ' + w + ' ';
+  const ask = async e => { await p.fill('#email', e); await p.click('#b-send'); await p.waitForTimeout(200); return p.evaluate(() => ({ t: document.querySelector('#login-msg').innerText, acts: [...document.querySelectorAll('#login-msg .btn')].map(x => x.textContent), over: document.documentElement.scrollWidth - innerWidth, code: !document.querySelector('#f-code').hidden })); };
+  let m = await ask('nobody@myshop.eg'); ok(m.acts.length === 1 && m.t.includes('nobody@myshop.eg') && !m.code && m.over <= 0, id + 'unknown', m); if (out) await p.screenshot({ path: `${out}/signin-unknown-${lang}-${w}.png` });
+  await p.click('#login-msg .btn'); await p.waitForTimeout(150); ok(await p.evaluate(() => !document.querySelector('#trial-plans').hidden && document.querySelector('#email').value === 'nobody@myshop.eg'), id + 'trial button keeps the email'); await p.click('#login-plans button'); await p.waitForTimeout(100);
+  m = await ask('closed@shop.eg'); ok(m.acts.length === 1 && await p.evaluate(() => /^https:\/\/wa\.me\/\d+$/.test(document.querySelector('#login-msg a.btn').href)), id + 'closed', m);
+  m = await ask('known@gmial.com'); ok(m.acts.length === 2 && m.acts[0].includes('known@gmail.com') && m.over <= 0, id + 'typo', m); if (out) await p.screenshot({ path: `${out}/signin-typo-${lang}-${w}.png` });
+  await p.click('#login-msg .btn'); await p.waitForTimeout(250); ok(asked[asked.length - 1] === 'known@gmail.com' && await p.evaluate(() => !document.querySelector('#f-code').hidden), id + 'corrected email goes to the code step');
+  const near = await p.evaluate(() => ['a@gmail.con', 'a@hotmial.com', 'a@yaho.com', 'a@outlok.com', 'a@gmail.com', 'a@mail.com', 'a@aucegypt.edu', 'a@myshop.eg', 'a@icloud.co', 'a@ymail.com'].map(x => nearEmail(x) || '-')); if (lang === 'en') console.log(near.join(' '));
+  ok(!errs.length, id + 'errors', errs); await c.close();
+}
+await b.close(); s.close(); console.log(bad ? 'PROBLEMS ' + bad : 'all fine');
