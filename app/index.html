@@ -1220,6 +1220,26 @@ html[data-theme="light"]{
 .pagehelp b{color:var(--ink)}
 html[lang="ar"] .pagehelp i{font-style:normal;text-decoration:underline;text-underline-offset:3px}
 @media print{.pagehelp{display:none}}
+/* file import */
+.imp-src{list-style:none;margin:4px 0 14px;padding:0;border-top:1px solid var(--line)}
+.imp-src li{display:grid;grid-template-columns:150px 1fr;gap:4px 18px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.5}
+.imp-src b{color:var(--ink)}.imp-src span{color:var(--body)}
+.imp{max-height:88vh;max-height:88dvh;overflow:auto;overscroll-behavior:contain}
+.imp h2{margin-bottom:8px}.imp .alert{margin-top:12px}.imp .tbl-wrap{margin-top:12px}.imp .t td,.imp .t th{white-space:nowrap}
+.imp .t td.name{white-space:normal;min-width:130px}
+.imp p.small{margin-top:10px}
+.imp-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;margin:12px 0}
+.imp-grid label,.imp-opts > label{display:block;font-weight:600;font-size:14px;color:var(--ink)}
+.imp-grid select,.imp-opts select{width:100%;margin-top:4px}
+.imp-opts{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:14px;align-items:end}
+.imp-opts > label{min-width:180px}
+.imp-seg > span{display:block;font-weight:600;font-size:14px;color:var(--ink);margin-bottom:4px}
+.imp-seg .chips{margin-bottom:0}
+.imp-rep{margin-top:14px!important}
+.imp-foot{position:sticky;bottom:-28px;margin:16px -28px -28px!important;padding:14px 28px;background:var(--paper);border-top:1px solid var(--line)}
+.imp-notes{margin:0;padding-inline-start:18px}.imp-notes li{margin:2px 0}
+.imp-cols{margin-top:14px}.imp-cols summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--accent-2)}
+@media (max-width:560px){.imp .wide-only{display:none}.imp .t{min-width:0}.imp .t th{white-space:normal}.imp .t td,.imp .t th{padding-inline:10px}.imp .t td.name{min-width:0}.imp-src li{grid-template-columns:1fr}.imp-grid{grid-template-columns:1fr}.imp-grid > span:empty{display:none}.imp .actions{flex-wrap:wrap}.imp .actions .btn{flex:1 1 auto}}
 </style>
 </head>
 <body>
@@ -1367,7 +1387,7 @@ en: {
   'help.health': '**Checks** on the numbers you typed.',
   'help.health.u': 'fix **red** rows **first**: they can cause a *wrong order*|look at **amber** rows when you have time',
   'help.products': 'Your products: **monthly sales**, **cost**, **price**, **stock**, **supplier** and **season**.',
-  'help.products.u': 'each month, add **last month\'s sales** and **today\'s stock count**|set each product\'s **supplier** and **season**|**compare suppliers** by full yearly cost (*Pro*)',
+  'help.products.u': 'press **Import file** to bring in your sales from **Shopify, WooCommerce or Excel**|each month, add **last month\'s sales** and **today\'s stock count**|set each product\'s **supplier** and **season**|**compare suppliers** by full yearly cost (*Pro*)',
   'help.suppliers': 'Each supplier\'s **delivery time**, **smallest order**, **carton size** and **payment terms**.',
   'help.suppliers.u': 'keep these **up to date**: every **order amount** and **payment date** uses them',
   'help.seasons': 'How **busy** each month is for a product, compared with a **normal** month.',
@@ -1381,7 +1401,6 @@ en: {
   'plan.lt.one': 'Lead time 1 day', 'ord.days.one': '1 day', 'learn.monthsV.one': '1 month', 'cash.balanceIn.one': 'due in 1 day',
   'dash.supN.one': '1 supplier', 'dash.decisions.one': 'Verdict for 1 product', 'tv.order.one': '1 product to order now, {v} in total',
   'tv.dead.one': '1 product that stopped selling, {v} of stock', 'bulk.deleted.one': '1 product deleted', 'plan.usageUnl.one': '1 product',
-  'imp.done.one': 'Imported 1 product. Open the Health check page next.',
   'plan.tagStore': 'Store',
   'plan.tagPro': 'Pro',
   'plan.store': 'Store plan',
@@ -1596,7 +1615,7 @@ en: {
   'learn.leadOf': '{k} of {m} suppliers',
   'chk.title': 'Getting started: {k} of {n} done',
   'chk.sup': 'Add your suppliers and their delivery times',
-  'chk.prod': 'Add your products with their monthly sales (or import them from an Excel file)',
+  'chk.prod': 'Add your products with their monthly sales (or import your orders file)',
   'chk.stock': 'Enter the stock you have now',
   'chk.order': 'Record an order you placed, on Ordered stock',
   'chk.recv': 'Mark an order received, so it learns real delivery times',
@@ -1758,7 +1777,7 @@ en: {
   'start.s3': 'Suppliers',
   'start.s3p': 'Lead time, how late they can be, minimum order and carton size.',
   'start.s4': 'Products',
-  'start.s4p': 'At least 12 months of unit sales (two years or more lets the app learn your seasons), cost, price, stock on hand and stock on order. You can paste straight from Excel.',
+  'start.s4p': 'Monthly sales, cost, price, stock on hand and stock on order. Press Import file to bring them from Shopify, WooCommerce or Excel. Three months is enough to start; a year or more works better, and two years let the app learn your seasons.',
   'start.s5': 'Health check',
   'start.s5p': 'Fix every red row before you trust an order.',
   'start.s6': 'Purchase plan',
@@ -1948,9 +1967,98 @@ en: {
   'imp.unknownSup': '{n} rows name a supplier that is not on your Suppliers page, so they were left without one.',
   'imp.overLimit': 'Your plan covers {max} products, so {n} new rows will not be imported.',
   'imp.go': 'Import',
-  'imp.done': 'Imported {n} products. Open the Health check page next.',
   'imp.fail': 'That file could not be read. Save it as .xlsx or .csv and try again.',
   'imp.empty': 'The file has no product rows.',
+  'imp.pick': 'Bring in your sales',
+  'imp.pickP': 'Use a file you already have. The app adds up the months for you.',
+  'imp.s1': 'Shopify',
+  'imp.s1p': 'Open Orders and press Export. Choose your dates and CSV, then press Export orders. Shopify emails you the file.',
+  'imp.s2': 'WooCommerce',
+  'imp.s2p': 'Open Analytics, then Orders. Choose your dates and press Download.',
+  'imp.s3': 'Excel or a till',
+  'imp.s3p': 'One row per sale (date, product, quantity), or one row per product with a column for each month.',
+  'imp.priv': 'The file is read on this device. Customer names, phones and addresses never leave it. Only your products and their monthly totals are saved.',
+  'imp.tpl': 'Excel template',
+  'imp.choose': 'Choose file',
+  'imp.tplFail': 'The template could not be made. Check your connection and try again.',
+  'imp.reading': 'Reading your file. A big one takes a few seconds.',
+  'imp.mixed': 'These files do not have the same columns. Import them one at a time.',
+  'imp.oTitle': 'Check your sales, then import',
+  'imp.oLede': '{n} sales added up into months.',
+  'imp.oLede.one': '1 sale added up into months.',
+  'imp.k.shopify': 'Shopify orders file:',
+  'imp.k.woo': 'WooCommerce orders file:',
+  'imp.k.list': 'Sales list:',
+  'imp.readyN': '{n} products ready to import.',
+  'imp.readyN.one': '1 product ready to import.',
+  'imp.readyU': '{n} products of yours will be updated.',
+  'imp.readyU.one': '1 product of yours will be updated.',
+  'imp.inFile': 'In this file',
+  'imp.range': 'Sales from {a} to {b}.',
+  'imp.noSales': 'No sales found. Check the columns below.',
+  'imp.top': 'Your top {n} products. Compare one number with your shop before you import.',
+  'imp.check': 'Compare one number with your shop before you import.',
+  'imp.newest': 'Newest full month',
+  'imp.sizes': 'Sizes and colours',
+  'imp.sep': 'Keep separate',
+  'imp.tog': 'Add together',
+  'imp.dates': 'Dates in the file',
+  'imp.dmy': 'Day first',
+  'imp.mdy': 'Month first',
+  'imp.replace': 'First remove the {n} products already in the app',
+  'imp.replace.one': 'First remove the 1 product already in the app',
+  'imp.cols': 'Wrong columns? Change them',
+  'imp.cDate': 'Sale date',
+  'imp.cProd': 'Product',
+  'imp.cQty': 'Quantity',
+  'imp.cPrice': 'Price of one',
+  'imp.cOrder': 'Order number',
+  'imp.cStatus': 'Order status',
+  'imp.toTable': 'My file has one row per product',
+  'imp.toSales': 'My file has one row per sale',
+  'imp.nZero': 'A month with no sale counts as 0. If you were out of stock that month, clear the box on the Products page.',
+  'imp.nCur': '{m} is not over yet, so it was left out.',
+  'imp.nPart': '{m} looks incomplete in this file, so it was left out.',
+  'imp.nShort': 'Only {n} full months of sales. You can start, but treat the orders as a first guess until you have 6.',
+  'imp.nShort.one': 'Only 1 full month of sales. You can start, but treat the orders as a first guess until you have 6.',
+  'imp.nRoll': 'The app will move on from {a} to {b}.',
+  'imp.nBehind': 'This file ends in {a}. The app is at {b}, so later months stay as they are.',
+  'imp.nDrop': '{n} cancelled, unpaid or refunded sales were left out.',
+  'imp.nDrop.one': '1 cancelled, unpaid or refunded sale was left out.',
+  'imp.nDup': '{n} rows were in two files, so they count once.',
+  'imp.nDup.one': '1 row was in two files, so it counts once.',
+  'imp.nUndated': '{n} sales had no clear date, so they were left out.',
+  'imp.nUndated.one': '1 sale had no clear date, so it was left out.',
+  'imp.nOld': '{n} products had no sale in the last 12 months, so they were left out.',
+  'imp.nOld.one': '1 product had no sale in the last 12 months, so it was left out.',
+  'imp.nOver': 'Your plan covers {max} products. We kept your best sellers and left out {n}.',
+  'imp.nQuiet': '{n} products in the app had no sale in this file. Their new month counts as 0 if you have stock, and stays blank if you do not.',
+  'imp.nQuiet.one': '1 product in the app had no sale in this file. Its new month counts as 0 if you have stock, and stays blank if you do not.',
+  'imp.nRev': 'Your file lists the newest month first, so we turned it around.',
+  'imp.doneR': 'Imported {n} products, {a} to {b}.',
+  'imp.doneR.one': 'Imported 1 product, {a} to {b}.',
+  'imp.done0': 'Imported {n} products.',
+  'imp.done0.one': 'Imported 1 product.',
+  'imp.next': 'Next: fill in the supplier, cost and stock on hand of each product.',
+  'imp.next2': 'Next: open the Health check page.',
+  'imp.undo': 'Undo import',
+  'imp.undone': 'Import undone.',
+  'imp.ok': 'OK',
+  'imp.tSheet': 'Products',
+  'imp.tHelp': 'How to fill it',
+  'imp.tName': 'Product name',
+  'imp.tSup': 'Supplier',
+  'imp.tCost': 'Cost of one',
+  'imp.tPrice': 'Selling price of one',
+  'imp.tHand': 'Stock on hand',
+  'imp.tWay': 'Stock on order',
+  'imp.tEx1': 'Example: black T-shirt',
+  'imp.tEx2': 'Example: leather belt (new in month 4)',
+  'imp.h1': '1. Write one product on each row. The two example rows are skipped, so you can leave them or delete them.',
+  'imp.h2': '2. Under each month, write how many pieces you sold in that month.',
+  'imp.h3': '3. Leave a month empty if you did not sell the product yet, or if you were out of stock. Write 0 only if you had stock and sold nothing.',
+  'imp.h4': '4. Do you have fewer months? Fill in what you have. Three months is enough to start, and a year or more works better.',
+  'imp.h5': '5. Save the file. In the app, open Products, press Import file, then Choose file.',
   'imp.tip': 'One row per product, one column per month of sales, oldest month first, up to 36 months. With two years or more, the app learns each product\'s season from your own sales. Leave a month blank if you were out of stock.',
   'ord.markSent': 'Mark as sent',
   'ord.sentToast': 'Order recorded. Its quantities now count as on order.',
@@ -2086,7 +2194,7 @@ en: {
   'pro.monthsHead': 'Monthly unit sales, oldest first. Leave a month blank if you were out of stock. Switch to earlier years above: with two years of history the app learns your seasons itself.',
   'pro.paste': 'Tip: copy a block of cells from Excel or Google Sheets and paste it into any cell. It fills right and down, and adds rows if needed.',
   'pro.empty': 'No products yet',
-  'pro.emptyP': 'Add products one by one, or bring in your Excel or CSV sales table with Import file.',
+  'pro.emptyP': 'Add products one by one, or press Import file to bring in your orders from Shopify, WooCommerce or Excel.',
   'pro.needSup': 'Add at least one supplier first so each product can be linked to one.',
   'pro.deleted': 'Product deleted',
   'pro.pasted': 'Pasted {n} cells.',
@@ -2322,7 +2430,7 @@ ar: {
   'help.health': '**مراجعة** للأرقام اللي كتبتها.',
   'help.health.u': 'تصلح الصفوف **الحمرا الأول**: ممكن تطلّع *طلبية غلط*|تبص على الصفوف **الصفرا** لما يبقى عندك وقت',
   'help.products': 'منتجاتك: **المبيعات الشهرية**، و**التكلفة**، و**السعر**، و**المخزون**، و**المورد**، و**الموسم**.',
-  'help.products.u': 'كل شهر، تضيف **مبيعات الشهر اللي فات** و**عدد البضاعة النهارده**|تحدد **المورد** و**الموسم** لكل منتج|**تقارن الموردين** بالتكلفة الكاملة في السنة (*Pro*)',
+  'help.products.u': 'تدوس **استورد ملف** وتجيب مبيعاتك من **Shopify أو WooCommerce أو Excel**|كل شهر، تضيف **مبيعات الشهر اللي فات** و**عدد البضاعة النهارده**|تحدد **المورد** و**الموسم** لكل منتج|**تقارن الموردين** بالتكلفة الكاملة في السنة (*Pro*)',
   'help.suppliers': '**مدة توريد** كل مورد، و**أقل طلبية**، و**حجم الكرتونة**، و**شروط الدفع**.',
   'help.suppliers.u': 'تخليهم **محدثين**: كل **كمية طلب** وكل **ميعاد دفع** بيتحسب منهم',
   'help.seasons': 'كل شهر **زحمته** قد إيه للمنتج، مقارنة بشهر **عادي**.',
@@ -2543,7 +2651,7 @@ ar: {
   'learn.leadOf': '{k} من {m} موردين',
   'chk.title': 'البداية: خلصت {k} من {n}',
   'chk.sup': 'ضيف الموردين ومدة التوريد بتاعتهم',
-  'chk.prod': 'ضيف منتجاتك ومبيعاتها الشهرية (أو استوردها من ملف Excel)',
+  'chk.prod': 'ضيف منتجاتك ومبيعاتها الشهرية (أو استورد ملف طلباتك)',
   'chk.stock': 'اكتب المخزون اللي عندك دلوقتي',
   'chk.order': 'سجل طلب عملته، في صفحة البضاعة المطلوبة',
   'chk.recv': 'علم على طلب إنه وصل، علشان تتعلم مدة التوريد الحقيقية',
@@ -2704,7 +2812,7 @@ ar: {
   'start.s3': 'الموردين',
   'start.s3p': 'مدة التوريد، ممكن يتأخر قد إيه، أقل كمية، وعدد القطع في الكرتونة.',
   'start.s4': 'المنتجات',
-  'start.s4p': 'مبيعات 12 شهر على الأقل بالقطعة (سنتين أو أكتر بيخلوا الأداة تتعلم مواسمك)، التكلفة، السعر، المخزون الموجود واللي في الطريق. تقدر تعمل لصق من Excel على طول.',
+  'start.s4p': 'مبيعات كل شهر، التكلفة، السعر، المخزون الموجود واللي في الطريق. دوس «استورد ملف» وهاتهم من Shopify أو WooCommerce أو Excel. 3 شهور كفاية للبداية، وسنة أو أكتر أحسن، وسنتين بيخلوا الأداة تتعلم مواسمك.',
   'start.s5': 'فحص البيانات',
   'start.s5p': 'صلّح كل صف أحمر قبل ما تعتمد على أي طلبية.',
   'start.s6': 'خطة الشراء',
@@ -2891,9 +2999,98 @@ ar: {
   'imp.unknownSup': '{n} صف فيهم مورد مش موجود في صفحة الموردين، فاتسابوا من غير مورد.',
   'imp.overLimit': 'باقتك بتغطي {max} منتج، فـ {n} صف جديد مش هيتستوردوا.',
   'imp.go': 'استورد',
-  'imp.done': 'اتستورد {n} منتج. افتح صفحة فحص البيانات بعدها.', 'imp.done.one': 'اتستورد منتج واحد. افتح صفحة فحص البيانات بعدها.',
   'imp.fail': 'الملف ده ماتقراش. احفظه بصيغة xlsx أو csv وجرب تاني.',
   'imp.empty': 'الملف مفيهوش صفوف منتجات.',
+  'imp.pick': 'هات مبيعاتك',
+  'imp.pickP': 'استخدم ملف عندك أصلا. الأداة بتجمع الشهور لوحدها.',
+  'imp.s1': 'Shopify',
+  'imp.s1p': 'افتح Orders ودوس Export. اختار التواريخ وصيغة CSV، وبعدين دوس Export orders. شوبيفاي هيبعتلك الملف على الإيميل.',
+  'imp.s2': 'WooCommerce',
+  'imp.s2p': 'افتح Analytics وبعدها Orders. اختار التواريخ ودوس Download.',
+  'imp.s3': 'Excel أو برنامج الكاشير',
+  'imp.s3p': 'صف لكل بيعة (التاريخ، المنتج، الكمية)، أو صف لكل منتج وعمود لكل شهر.',
+  'imp.priv': 'الملف بيتقري على جهازك. أسماء الزباين وتليفوناتهم وعناوينهم مش بتخرج منه. اللي بيتحفظ منتجاتك ومجموع كل شهر بس.',
+  'imp.tpl': 'قالب Excel',
+  'imp.choose': 'اختار الملف',
+  'imp.tplFail': 'مقدرناش نجهز القالب. اتأكد من النت وجرب تاني.',
+  'imp.reading': 'بنقرا الملف. الكبير بياخد كام ثانية.',
+  'imp.mixed': 'الملفات دي أعمدتها مش زي بعض. استوردهم واحد واحد.',
+  'imp.oTitle': 'راجع مبيعاتك وبعدين استورد',
+  'imp.oLede': 'جمعنا {n} بيعة في شهور.',
+  'imp.oLede.one': 'جمعنا بيعة واحدة.',
+  'imp.k.shopify': 'ملف طلبات Shopify:',
+  'imp.k.woo': 'ملف طلبات WooCommerce:',
+  'imp.k.list': 'قايمة مبيعات:',
+  'imp.readyN': 'جاهز للاستيراد {n} منتج.',
+  'imp.readyN.one': 'جاهز للاستيراد منتج واحد.',
+  'imp.readyU': 'هيتحدث {n} منتج من اللي عندك.',
+  'imp.readyU.one': 'هيتحدث منتج واحد من اللي عندك.',
+  'imp.inFile': 'في الملف ده',
+  'imp.range': 'المبيعات من {a} لحد {b}.',
+  'imp.noSales': 'مالقيناش مبيعات. راجع الأعمدة اللي تحت.',
+  'imp.top': 'أكتر {n} منتجات عندك. قارن رقم واحد بمحلك قبل ما تستورد.',
+  'imp.check': 'قارن رقم واحد بمحلك قبل ما تستورد.',
+  'imp.newest': 'أحدث شهر كامل',
+  'imp.sizes': 'المقاسات والألوان',
+  'imp.sep': 'كل واحد لوحده',
+  'imp.tog': 'اجمعهم',
+  'imp.dates': 'التواريخ في الملف',
+  'imp.dmy': 'اليوم الأول',
+  'imp.mdy': 'الشهر الأول',
+  'imp.replace': 'امسح الأول المنتجات اللي في الأداة ({n})',
+  'imp.replace.one': 'امسح الأول المنتج اللي في الأداة',
+  'imp.cols': 'الأعمدة غلط؟ غيرها',
+  'imp.cDate': 'تاريخ البيع',
+  'imp.cProd': 'المنتج',
+  'imp.cQty': 'الكمية',
+  'imp.cPrice': 'سعر القطعة',
+  'imp.cOrder': 'رقم الطلب',
+  'imp.cStatus': 'حالة الطلب',
+  'imp.toTable': 'ملفي فيه صف لكل منتج',
+  'imp.toSales': 'ملفي فيه صف لكل بيعة',
+  'imp.nZero': 'الشهر اللي مفيهوش بيع بيتحسب 0. لو البضاعة كانت خلصانة الشهر ده، امسح الخانة من صفحة المنتجات.',
+  'imp.nCur': '{m} لسه ماخلصش، فاتساب.',
+  'imp.nPart': '{m} شكله ناقص في الملف ده، فاتساب.',
+  'imp.nShort': 'عدد شهور المبيعات الكاملة {n} بس. تقدر تبدأ، بس اعتبر الطلبيات تخمين أول لحد ما يبقى عندك 6.',
+  'imp.nShort.one': 'فيه شهر واحد كامل بس. تقدر تبدأ، بس اعتبر الطلبيات تخمين أول لحد ما يبقى عندك 6.',
+  'imp.nRoll': 'الأداة هتتحرك من {a} لـ {b}.',
+  'imp.nBehind': 'الملف بيخلص في {a}. الأداة واقفة على {b}، فالشهور اللي بعده هتفضل زي ما هي.',
+  'imp.nDrop': 'بيعات ملغية أو مش مدفوعة أو راجعة واتسابت: {n}.',
+  'imp.nDrop.one': 'فيه بيعة واحدة ملغية أو مش مدفوعة أو راجعة، فاتسابت.',
+  'imp.nDup': 'صفوف موجودة في ملفين واتحسبت مرة واحدة: {n}.',
+  'imp.nDup.one': 'فيه صف واحد موجود في ملفين، فاتحسب مرة واحدة.',
+  'imp.nUndated': 'بيعات تاريخها مش واضح واتسابت: {n}.',
+  'imp.nUndated.one': 'فيه بيعة واحدة تاريخها مش واضح، فاتسابت.',
+  'imp.nOld': 'منتجات ماتباعتش آخر 12 شهر واتسابت: {n}.',
+  'imp.nOld.one': 'فيه منتج واحد ماتباعش آخر 12 شهر، فاتساب.',
+  'imp.nOver': 'باقتك بتغطي {max} منتج. خلينا أكتر المنتجات مبيعا، والباقي اتساب: {n}.',
+  'imp.nQuiet': 'منتجات في الأداة ماتباعتش في الملف ده: {n}. الشهر الجديد بيتحسب لها 0 لو عندك منها بضاعة، وبيفضل فاضي لو مفيش.',
+  'imp.nQuiet.one': 'فيه منتج واحد في الأداة ماتباعش في الملف ده. الشهر الجديد بيتحسب له 0 لو عندك منه بضاعة، وبيفضل فاضي لو مفيش.',
+  'imp.nRev': 'ملفك بيبدأ بأحدث شهر، فقلبنا الترتيب.',
+  'imp.doneR': 'اتستورد {n} منتج، من {a} لحد {b}.',
+  'imp.doneR.one': 'اتستورد منتج واحد، من {a} لحد {b}.',
+  'imp.done0': 'اتستورد {n} منتج.',
+  'imp.done0.one': 'اتستورد منتج واحد.',
+  'imp.next': 'بعد كده: اكتب مورد كل منتج وتكلفته والمخزون الموجود منه.',
+  'imp.next2': 'بعد كده: افتح صفحة فحص البيانات.',
+  'imp.undo': 'الغي الاستيراد',
+  'imp.undone': 'الاستيراد اتلغى.',
+  'imp.ok': 'تمام',
+  'imp.tSheet': 'المنتجات',
+  'imp.tHelp': 'تملاه إزاي',
+  'imp.tName': 'اسم المنتج',
+  'imp.tSup': 'المورد',
+  'imp.tCost': 'تكلفة القطعة',
+  'imp.tPrice': 'سعر بيع القطعة',
+  'imp.tHand': 'المخزون الموجود',
+  'imp.tWay': 'في الطريق',
+  'imp.tEx1': 'مثال: تيشيرت أسود',
+  'imp.tEx2': 'مثال: حزام جلد (جديد من الشهر الرابع)',
+  'imp.h1': '1. اكتب منتج واحد في كل صف. صفين المثال مش بيتستوردوا، سيبهم أو امسحهم.',
+  'imp.h2': '2. تحت كل شهر، اكتب بعت كام قطعة في الشهر ده.',
+  'imp.h3': '3. سيب الشهر فاضي لو كنت لسه مابتبيعش المنتج، أو لو البضاعة كانت خلصانة. اكتب 0 بس لو كان عندك بضاعة وماتباعش حاجة.',
+  'imp.h4': '4. عندك شهور أقل؟ املا اللي عندك. 3 شهور كفاية للبداية، وسنة أو أكتر أحسن.',
+  'imp.h5': '5. احفظ الملف. في الأداة افتح المنتجات، دوس استورد ملف، وبعدين اختار الملف.',
   'imp.tip': 'صف لكل منتج، وعمود لكل شهر مبيعات، الأقدم الأول، لحد 36 شهر. لو فيه سنتين أو أكتر، الأداة بتتعلم موسم كل منتج من مبيعاتك انت. سيب الشهر فاضي لو البضاعة كانت خلصانة.',
   'ord.markSent': 'اتبعتت',
   'ord.sentToast': 'الطلبية اتسجلت. كمياتها بقت محسوبة في الطريق.',
@@ -3027,7 +3224,7 @@ ar: {
   'pro.monthsHead': 'المبيعات بالقطعة لكل شهر، الأقدم الأول. سيب الشهر فاضي لو البضاعة كانت خلصانة. اختار السنين اللي قبل كده من فوق: لو فيه سنتين، الأداة بتتعلم مواسمك لوحدها.',
   'pro.paste': 'نصيحة: انسخ مجموعة خلايا من Excel أو Google Sheets والصقها في أي خانة. هتتملى لقدام ولتحت، وهتضيف صفوف لو محتاج.',
   'pro.empty': 'لسه مفيش منتجات',
-  'pro.emptyP': 'ضيف المنتجات واحد واحد، أو هات جدول المبيعات من Excel أو CSV بزرار «استورد ملف».',
+  'pro.emptyP': 'ضيف المنتجات واحد واحد، أو دوس «استورد ملف» وهات طلباتك من Shopify أو WooCommerce أو Excel.',
   'pro.needSup': 'ضيف مورد واحد على الأقل الأول علشان كل منتج يترابط بمورد.',
   'pro.deleted': 'المنتج اتمسح',
   'pro.pasted': 'اتلصق {n} خانة.',
@@ -4214,9 +4411,11 @@ VIEWS.accuracy = () => {
     '<p class="gridnote">' + esc(t('acc.note')) + '</p>';
 };
 
-/* ---------- File import with column matching ---------- */
+/* ---------- File import: order exports, sales lists and product tables ---------- */
+// Everything here runs on the shop's own device. Only products and monthly totals ever reach the server.
 const IMP = {};
-const arDigits = v => String(v).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٫]/g, '.').replace(/[,٬\s]/g, '');
+const latin = v => String(v == null ? '' : v).replace(/[\u200e\u200f\u061c\ufeff]/g, '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+const arDigits = v => latin(v).replace(/[٫]/g, '.').replace(/[,٬\s]/g, '');
 function impNum(v, bad) {
   if (v === null || v === undefined || String(v).trim() === '') return null;
   const n = Number(arDigits(v));
@@ -4224,7 +4423,7 @@ function impNum(v, bad) {
   return n;
 }
 function parseCSV(text) {
-  const first = text.split(/\r?\n/)[0] || '';
+  const first = text.split(/\r?\n/, 1)[0] || '';
   const delim = [',', ';', '\t'].sort((a, b) => first.split(b).length - first.split(a).length)[0];
   const rows = []; let row = [], cell = '', q = false;
   for (let i = 0; i < text.length; i++) {
@@ -4246,13 +4445,70 @@ function loadXLSX() {
     sc.onload = () => ok(); sc.onerror = no; document.head.appendChild(sc);
   });
 }
-async function readRows(file) {
-  if (/\.csv$|\.txt$/i.test(file.name)) return parseCSV(await file.text());
-  await loadXLSX();
-  const wb = XLSX.read(await file.arrayBuffer(), { type: 'array' });
-  return XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, raw: true, defval: '' });
+// Excel on an Arabic Windows saves CSV files in an older alphabet table; reading them as UTF-8 would garble every Arabic name.
+function readText(buf) {
+  const b = new Uint8Array(buf);
+  if (b[0] === 255 && b[1] === 254) return new TextDecoder('utf-16le').decode(b);
+  const s = new TextDecoder('utf-8').decode(b);
+  return s.indexOf('\ufffd') >= 0 ? new TextDecoder('windows-1256').decode(b) : s;
 }
-const MONTH_RE = /^(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec|يناير|فبراير|مارس|أبريل|ابريل|مايو|يونيو|يوليو|أغسطس|اغسطس|سبتمبر|أكتوبر|اكتوبر|نوفمبر|ديسمبر|m\d|month|شهر|\d{1,2}[\/\-]\d{2,4}|\d{4}[\/\-]\d{1,2})/i;
+async function readRows(file) {
+  const buf = await file.arrayBuffer();
+  if (/\.csv$|\.txt$|\.tsv$/i.test(file.name)) return parseCSV(readText(buf));
+  await loadXLSX();
+  const wb = XLSX.read(buf, { type: 'array' });
+  for (const n of wb.SheetNames) {
+    const rows = XLSX.utils.sheet_to_json(wb.Sheets[n], { header: 1, raw: true, defval: '' }).filter(r => r.some(x => String(x).trim() !== ''));
+    if (rows.length > 1) return rows;
+  }
+  return [];
+}
+
+/* Months are counted as year * 12 + month (0 to 11), so they can be compared and subtracted. */
+const YM = {
+  of: (y, m) => y * 12 + m - 1, m: ym => ym % 12 + 1, days: ym => new Date(Math.floor(ym / 12), ym % 12 + 1, 0).getDate(),
+  now: () => { const d = new Date(); return d.getFullYear() * 12 + d.getMonth(); },
+  name: (ym, long) => monthName(ym % 12 + 1, long) + ' ' + Math.floor(ym / 12),
+  // the newest month that has this month number and has already started: what the app's own newest column stands for
+  latest: m => { const n = YM.now(); return n - (n % 12 + 1 - m + 12) % 12; }
+};
+const plainWord = w => String(w).toLowerCase().replace(/[أإآ]/g, 'ا').replace(/ـ/g, '');
+let MONTH_NO = null;
+function monthNo(w) {
+  if (!MONTH_NO) { MONTH_NO = { sept: 9 }; ['en', 'ar'].forEach(l => [MONTHS[l], MONTHS_LONG[l]].forEach(a => a.forEach((x, i) => { MONTH_NO[plainWord(x)] = i + 1; }))); }
+  return MONTH_NO[plainWord(w)] || 0;
+}
+const fullYear = y => (y < 100 ? 2000 + y : y);
+// A sale date as { ym, d }, whatever way it is written. mdy: read 3/4/2026 as March 4 instead of 3 April.
+function saleDate(v, mdy) {
+  const out = (y, m, d) => (y >= 2000 && y < 2100 && m >= 1 && m <= 12 && d >= 1 && d <= 31 ? { ym: YM.of(y, m), d: d } : null);
+  const s = latin(v).trim();
+  if (/^\d{5}(\.\d+)?$/.test(s)) { const x = new Date(Math.floor(Number(s) - 25569) * 864e5); return out(x.getUTCFullYear(), x.getUTCMonth() + 1, x.getUTCDate()); } // how Excel keeps a date
+  let m = /^(\d{4})[\/\-.](\d{1,2})(?:[\/\-.](\d{1,2}))?(?!\d)/.exec(s);
+  if (m) return out(+m[1], +m[2], m[3] ? +m[3] : 1);
+  m = /^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4}|\d{2})(?!\d)/.exec(s);
+  if (m) { const a = +m[1], b = +m[2], flip = b > 12 || (mdy && a <= 12); return out(fullYear(+m[3]), flip ? a : b, flip ? b : a); }
+  m = /^(\d{1,2})[\/\-.](\d{4})$/.exec(s);
+  if (m) return out(+m[2], +m[1], 1);
+  const w = s.split(/[\s,\-\/.]+/), mo = w.map(monthNo).find(x => x);
+  if (!mo) return null;
+  const nums = w.filter(x => /^\d{1,4}$/.test(x)).map(Number), y = nums.find(x => x > 31), rest = nums.filter(x => x !== y);
+  return y ? out(y, mo, rest[0] || 1) : rest.length > 1 ? out(fullYear(rest[1]), mo, rest[0]) : null;
+}
+// A month heading on a column: "Jan", "Jan 2026", "January-26", "01/2026", "2026-01", "يناير 2026". Returns { m, y } with y 0 when there is none.
+function headMonth(h) {
+  const s = latin(h).trim();
+  let m = /^(\d{1,2})[\/\-.](\d{4}|\d{2})$/.exec(s); if (m && +m[1] >= 1 && +m[1] <= 12) return { m: +m[1], y: fullYear(+m[2]) };
+  m = /^(\d{4})[\/\-.](\d{1,2})(?:[\/\-.]0?1)?$/.exec(s); if (m && +m[2] >= 1 && +m[2] <= 12) return { m: +m[2], y: +m[1] };
+  m = /^0?1[\/\-.](\d{1,2})[\/\-.](\d{4})$/.exec(s); if (m && +m[1] >= 1 && +m[1] <= 12) return { m: +m[1], y: +m[2] };
+  const w = s.split(/[\s,\-\/.'’]+/).filter(Boolean), mo = w.length <= 3 ? w.map(monthNo).find(x => x) : 0;
+  if (!mo) return null;
+  const y = w.map(Number).find(x => (x >= 2000 && x < 2100) || (x >= 10 && x < 100));
+  return w.every(x => monthNo(x) || /^\d+$/.test(x)) ? { m: mo, y: y ? fullYear(y) : 0 } : null;
+}
+const isMonthHead = h => !!headMonth(h) || /^(m|month|شهر)\s?\d{1,2}$/i.test(latin(h).trim());
+
+const TOTAL_ROW = /^(grand |sub ?)?total\b|^(ال)?[اإ]جمال[يى]|^(ال)?مجموع/i, SAMPLE_ROW = /^(example|مثال)\s*:/i;
 const GUESS = {
   name: /name|product|item|sku|اسم|منتج|صنف/i, supplier: /supplier|vendor|مورد/i, season: /season|موسم/i,
   cost: /cost|buy|تكلفة|شراء/i, price: /price|sell|سعر|بيع/i, onHand: /on ?hand|stock|in store|مخزون|موجود/i, onOrder: /on ?order|incoming|طريق/i
@@ -4260,75 +4516,340 @@ const GUESS = {
 function impGuess(headers) {
   const m = {}; const used = {};
   ['onOrder', 'onHand', 'cost', 'supplier', 'season', 'name', 'price'].forEach(k => {
-    const i = headers.findIndex((h, j) => !used[j] && GUESS[k].test(String(h)) && !MONTH_RE.test(String(h).trim()));
+    const i = headers.findIndex((h, j) => !used[j] && GUESS[k].test(String(h)) && !isMonthHead(h));
     m[k] = i; if (i >= 0) used[i] = true;
   });
-  const monthCols = headers.map((h, j) => MONTH_RE.test(String(h).trim()) && !used[j] ? j : -1).filter(j => j >= 0);
+  const monthCols = headers.map((h, j) => isMonthHead(h) && !used[j] ? j : -1).filter(j => j >= 0);
   m.first = monthCols.length ? monthCols[0] : -1; m.last = monthCols.length ? monthCols[monthCols.length - 1] : -1;
   return m;
 }
+
+/* Which kind of file is this? An order export or a sales list has one row per sale; a product table has one row per product. */
+const PACKED = /^-?\d+\s*[×x]\s+\S/;   // WooCommerce puts a whole order in one cell: "2× Black shirt, 1× Belt"
+const SALE_COL = {
+  date: /date|created|sold (at|on)|^day$|^time|^month$|تاريخ|^اليوم$|^الشهر$/i, order: /order|invoice|receipt|bill|فاتور|طلب|[أا]وردر/i, status: /status|state|حالة/i,
+  qty: /qty|quantity|units|pieces|pcs|items sold|كمي|عدد|قطع/i, price: /price|سعر/i, product: /product|item|article|description|title|منتج|صنف|بيان/i, plain: /^(name|الاسم|اسم)$/i
+};
+const NOT_PRODUCT = /customer|client|cashier|employee|category|group|type|code|\bid\b|sku|barcode|price|qty|quantity|total|status|date|عميل|زبون|كاشير|فئة|قسم|كود|باركود|سعر|كمي|عدد|[اإ]جمالي|حالة|تاريخ/i;
+function saleCols(head, rows) {
+  const h = head.map(x => latin(x).trim()), at = re => h.findIndex(x => re.test(x));
+  const some = rows.slice(0, 400), full = j => some.map(r => r[j]).filter(v => String(v == null ? '' : v).trim() !== '');
+  const isDates = j => { const v = full(j); return v.length > 0 && v.filter(x => saleDate(x)).length >= v.length * 0.8; };
+  const none = { order: -1, date: -1, product: -1, qty: -1, price: -1, status: -1, gone: -1, vendor: -1 };
+  if (at(/^lineitem name$/i) >= 0 && at(/^lineitem quantity$/i) >= 0) {
+    const ca = at(/^created at$/i);
+    return Object.assign(none, { kind: 'shopify', order: at(/^name$/i) >= 0 ? at(/^name$/i) : at(/^order id$/i), date: ca >= 0 ? ca : at(/^paid at$/i), product: at(/^lineitem name$/i), qty: at(/^lineitem quantity$/i),
+      price: at(/^lineitem price$/i), status: at(/^financial status$/i), gone: at(/^cancell?ed at$/i), vendor: at(/^(lineitem )?vendor$/i) });
+  }
+  const dates = h.map((x, j) => (SALE_COL.date.test(x) && isDates(j) ? j : -1)).filter(j => j >= 0), date = dates.length ? dates[0] : -1;
+  const order = h.findIndex((x, j) => j !== date && SALE_COL.order.test(x) && !SALE_COL.status.test(x) && !SALE_COL.qty.test(x) && !/date|تاريخ|total|value/i.test(x)), status = at(SALE_COL.status);
+  const packed = h.findIndex((x, j) => { const v = full(j); return v.length > 0 && v.filter(c => PACKED.test(latin(c).trim())).length >= v.length * 0.8; });
+  if (packed >= 0) return Object.assign(none, { kind: 'woo', order: order, date: date, product: packed, status: status });
+  let product = h.findIndex(x => SALE_COL.product.test(x) && !NOT_PRODUCT.test(x)); if (product < 0) product = at(SALE_COL.plain);
+  return Object.assign(none, { kind: 'list', order: order, date: date, product: product, status: status, qty: h.findIndex(x => SALE_COL.qty.test(x)),
+    price: h.findIndex(x => SALE_COL.price.test(x) && !/total|net|gross|[اإ]جمالي/i.test(x)) });
+}
+const isSales = (head, m) => m.kind !== 'list' || (m.date >= 0 && m.product >= 0 && head.filter(isMonthHead).length < 2 && !head.some(x => GUESS.onHand.test(String(x))));
+// Files from tills often start with a shop name or a date range: the headings are the first row with at least two known words.
+function headRow(rows) {
+  const known = x => typeof x === 'string' && x.length < 40 && (isMonthHead(x) || Object.keys(GUESS).some(k => GUESS[k].test(x)) || ['date', 'qty', 'status', 'product'].some(k => SALE_COL[k].test(x)));
+  for (let i = 0; i < Math.min(15, rows.length); i++) if (rows[i].filter(known).length >= 2) return i;
+  return 0;
+}
+const headKey = h => h.map(x => latin(x).trim().toLowerCase()).join('|');
+async function impFiles(files) {
+  let head = null; const rows = [], part = [];
+  for (let f = 0; f < files.length; f++) {
+    const all = await readRows(files[f]); if (!all || all.length < 2) continue;
+    const at = headRow(all); let h = all[at].map(c => (c == null ? '' : c));
+    const serial = c => typeof c === 'number' && c > 36000 && c < 60000;   // month headings that Excel turned into dates
+    if (h.filter(serial).length > 1) h = h.map(c => (serial(c) ? YM.name(saleDate(c).ym) : c));
+    if (!head) head = h; else if (headKey(h) !== headKey(head)) return { error: 'imp.mixed' };
+    for (let i = at + 1; i < all.length; i++) { rows.push(all[i]); part.push(f); }
+  }
+  if (!head || !rows.length) return { error: 'imp.empty' };
+  const cols = saleCols(head, rows);
+  Object.assign(IMP, { head: head.map(String), rows: rows, part: part, map: impGuess(head), cols: cols, sales: isSales(head, cols), together: false, replace: false, newest: null, mdy: null, built: null });
+  return { ok: true };
+}
+
+/* ----- one row per sale, added up into months ----- */
+const DROPPED = /cancel|void|refund|fail|draft|trash|expired|declined|ملغ|[أاإ]لغ|لغي|مسترد|مرتجع|فشل/i, WOO_UNPAID = /^(wc-)?pending( payment)?$|بانتظار الدفع|قيد انتظار الدفع/i;
+const cleanTitle = s => String(s == null ? '' : s).replace(/\s+/g, ' ').trim().slice(0, 80);
+const cut = v => Math.round(v * 100) / 100;
+// Are dates like 3/4/2026 day first or month first? The file usually shows it itself: a 25 can only be a day.
+function dateOrder(c) {
+  let day = 0, mon = 0, both = 0, late = 0, lateM = 0; const now = YM.now();
+  IMP.rows.forEach(r => {
+    const m = /^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4}|\d{2})(?!\d)/.exec(latin(r[c.date]).trim()); if (!m) return;
+    if (+m[1] > 12) day++; else if (+m[2] > 12) mon++; else { both++; const a = saleDate(m[0], false), b = saleDate(m[0], true); if (a && a.ym > now) late++; if (b && b.ym > now) lateM++; }
+  });
+  return { mdy: mon > day || (!mon && !day && late > lateM), unsure: !mon && !day && both > 0 };
+}
+function saleRead() {
+  const c = IMP.cols, rows = IMP.rows, ord = dateOrder(c), mdy = IMP.mdy == null ? ord.mdy : IMP.mdy, now = YM.now();
+  const items = new Map(), days = new Set(), seen = {}, bad = { n: 0 }, n = { lines: 0, dropped: 0, dup: 0, undated: 0 };
+  let last = {}, sizes = false; const cell = (r, j) => (j >= 0 ? String(r[j] == null ? '' : r[j]).trim() : '');
+  rows.forEach((r, i) => {
+    const id = cell(r, c.order), f = IMP.part[i];
+    let names = cell(r, c.product); if (!names || TOTAL_ROW.test(names) || SAMPLE_ROW.test(names)) return;
+    if (id && seen[id] !== undefined && seen[id] !== f) { n.dup++; return; }   // the same order in two files counts once
+    if (id) seen[id] = f;
+    // The other lines of an order leave its date and status blank: they belong to the row above.
+    const same = last.f === f && (id ? id === last.id : c.kind === 'list' && !cell(r, c.date));
+    const now1 = { f: f, id: id, date: cell(r, c.date) || (same ? last.date : ''), status: cell(r, c.status) || (same ? last.status : ''), gone: cell(r, c.gone) || (same ? last.gone : '') };
+    last = now1;
+    const lines = c.kind === 'woo' ? names.split(/,\s*(?=-?\d+\s*[×x]\s)/).map(x => { const m = /^(-?\d+)\s*[×x]\s+(.*)$/.exec(latin(x).trim()); return m ? [x.slice(x.search(/[×x]/) + 1), +m[1]] : [x, 1]; })
+      : [[names, c.qty >= 0 ? impNum(r[c.qty], bad) : 1]];
+    const st = now1.status, back = c.kind === 'list' && lines[0][1] < 0;
+    if (now1.gone || (!back && !/partial/i.test(st) && DROPPED.test(st)) || (c.kind === 'woo' && WOO_UNPAID.test(st))) { n.dropped += lines.length; return; }
+    const d = saleDate(now1.date, mdy); if (!d || d.ym > now) { n.undated += lines.length; return; }
+    const day = d.ym * 31 + d.d;
+    lines.forEach(([name, qty]) => {
+      name = cleanTitle(name); if (!name || !qty) return;
+      const k = name.lastIndexOf(' - '); if (k > 0 && c.kind !== 'list') { sizes = true; if (IMP.together) name = name.slice(0, k); }
+      const key = name.toLowerCase(); let p = items.get(key); if (!p) items.set(key, p = { name: name, u: {}, from: d.ym, day: 0, price: null, vendor: '' });
+      p.u[d.ym] = (p.u[d.ym] || 0) + qty; if (qty > 0 && d.ym < p.from) p.from = d.ym;
+      if (day >= p.day) { p.day = day; p.name = name; const pr = c.price >= 0 ? impNum(r[c.price], { n: 0 }) : null; if (pr > 0) p.price = pr; if (cell(r, c.vendor)) p.vendor = cell(r, c.vendor); }
+      n.lines++; days.add(day);
+    });
+  });
+  return { items: Array.from(items.values()), days: Array.from(days).sort((a, b) => a - b), n: n, bad: bad.n, sizes: sizes, unsure: ord.unsure, mdy: mdy };
+}
+const hasSales = p => (p.sales || []).concat(p.older || []).some(v => v != null);
+// Where a file's months land in the app's 36 columns. The app keeps its own newest month when it already holds sales,
+// moves on when the file is newer, and takes the file's month when there is nothing to line up with.
+function placeMonths(newest) {
+  const held = !IMP.replace && S.ws.products.some(hasSales), app = YM.latest(S.ws.settings.lastMonth);
+  if (!held) return { end: newest, roll: 0, behind: 0 };
+  return { end: Math.max(app, newest), roll: Math.max(0, newest - app), behind: Math.max(0, app - newest), app: app };
+}
+function saleBuild() {
+  const rd = saleRead(), notes = [], out = { rd: rd, notes: notes, items: [], fresh: 0, upd: 0, over: 0 };
+  if (!rd.days.length) return out;
+  const now = YM.now(), d0 = rd.days[0], d1 = rd.days[rd.days.length - 1], ymOf = x => Math.floor((x - 1) / 31), dOf = x => (x - 1) % 31 + 1;
+  const min = ymOf(d0), max = ymOf(d1), span = (max - min) * 30.4 + dOf(d1) - dOf(d0) + 1, quiet = Math.max(4, 4 * span / rd.days.length);
+  // A month that is still running, or that the file only partly covers, would look like a drop in sales.
+  const lastPart = max < now && max > min && YM.days(max) - dOf(d1) > quiet, firstPart = max > min && dOf(d0) - 1 > quiet;
+  const auto = max > min && (max === now || lastPart) ? max - 1 : max, from = firstPart && min < auto ? min + 1 : min;
+  out.choices = []; for (let y = Math.min(max, now - 1 >= min ? now - 1 : max); y >= from && out.choices.length < 4; y--) out.choices.push(y);
+  const newest = IMP.newest != null && out.choices.indexOf(IMP.newest) >= 0 ? IMP.newest : Math.min(auto, out.choices[0]);
+  Object.assign(out, { newest: newest, from: from, months: newest - from + 1 });
+  const place = placeMonths(newest); Object.assign(out, place);
+  if (max === now && newest < now) notes.push(t('imp.nCur', { m: YM.name(now, true) }));
+  else if (newest < max) notes.push(t('imp.nPart', { m: YM.name(max, true) }));
+  if (from > min) notes.push(t('imp.nPart', { m: YM.name(min, true) }));
+  if (out.months < 6 && place.app === undefined) notes.push(t('imp.nShort', { n: out.months }));
+  if (place.roll) notes.push(t('imp.nRoll', { a: YM.name(place.app, true), b: YM.name(newest, true) }));
+  if (place.behind) notes.push(t('imp.nBehind', { a: YM.name(newest, true), b: YM.name(place.app, true) }));
+  if (rd.n.dropped) notes.push(t('imp.nDrop', { n: n0(rd.n.dropped) }));
+  if (rd.n.dup) notes.push(t('imp.nDup', { n: n0(rd.n.dup) }));
+  if (rd.n.undated) notes.push(t('imp.nUndated', { n: n0(rd.n.undated) }));
+  if (rd.bad) notes.push(t('imp.badNums', { n: n0(rd.bad) }));
+  const byName = {}; if (!IMP.replace) S.ws.products.forEach(p => { if (p.name) byName[p.name.trim().toLowerCase()] = p; });
+  const sup = {}; S.ws.suppliers.forEach(x => { if (x.name) sup[x.name.trim().toLowerCase()] = x.id; });
+  let old = 0; const all = [];
+  rd.items.forEach(p => {
+    let year = 0; for (let y = newest - 11; y <= newest; y++) year += p.u[y] || 0;
+    const mine = byName[p.name.toLowerCase()] || null;
+    if (year <= 0 && !mine) { old++; return; }
+    all.push({ name: p.name, p: p, year: cut(year), price: p.price, vendor: sup[p.vendor.toLowerCase()] || '', existing: mine });
+  });
+  const priced = all.every(x => x.price > 0), worth = x => (priced ? x.year * x.price : x.year);
+  all.sort((a, b) => worth(b) - worth(a));
+  const lim = S.me.limits.products; let room = Math.max(0, lim - (IMP.replace ? 0 : S.ws.products.length));
+  all.forEach(x => { if (x.existing) out.upd++; else if (room > 0) { room--; out.fresh++; } else { out.over++; return; } out.items.push(x); });
+  if (old) notes.push(t('imp.nOld', { n: n0(old) }));
+  if (out.over) notes.push(t('imp.nOver', { max: lim, n: n0(out.over) }));
+  // the 36 columns of each product; null keeps what the app already has
+  out.items.forEach(x => { const known = x.existing && hasSales(x.existing) ? from : Math.max(from, x.p.from); x.cols = Array.from({ length: 36 }, (_, i) => { const y = place.end - 35 + i; return y < known || y > newest ? null : Math.max(0, cut(x.p.u[y] || 0)); }); });
+  // Products of the app that sold nothing in this file: a new month counts as 0 when there is stock to sell, and stays blank when there is none.
+  const held = IMP.replace ? [] : S.ws.products.filter(hasSales), idle = held.filter(p => !out.items.some(x => x.existing === p));
+  if (place.roll && idle.length && idle.length <= held.length / 2) { out.idle = idle; notes.push(t('imp.nQuiet', { n: n0(idle.length) })); }
+  return out;
+}
+
+/* ----- one row per product, one column per month ----- */
+function tableMonths() {
+  const { map, head } = IMP, notes = [];
+  if (map.first < 0 || map.last < map.first) return { js: [], notes: notes };
+  let js = []; for (let j = map.first; j <= map.last; j++) js.push(j);
+  const named = headMonth(head[map.first]) && headMonth(head[map.last]);
+  if (named) js = js.filter(j => headMonth(head[j]));   // a "Total 2025" column between the months is not a month
+  let hs = js.map(j => headMonth(head[j]));
+  if (!named) return { js: js, notes: notes };
+  const step = (a, b) => (a.y && b.y ? YM.of(b.y, b.m) - YM.of(a.y, a.m) : (b.m - a.m + 12) % 12 === 11 ? -1 : 1);
+  if (hs.length > 1 && step(hs[0], hs[1]) < 0) { js.reverse(); hs.reverse(); notes.push(t('imp.nRev')); }
+  // number every column; a heading without a year follows the one before it
+  let ym = []; hs.forEach((h, i) => { ym.push(h.y ? YM.of(h.y, h.m) : i === 0 ? h.m - 1 : ym[i - 1] + ((h.m - 1 - ym[i - 1] % 12 + 12) % 12 || 12)); });
+  if (!hs[hs.length - 1].y) { const move = YM.latest(hs[hs.length - 1].m) - ym[ym.length - 1]; ym = ym.map(x => x + move); }
+  while (js.length > 1 && ym[ym.length - 1] >= YM.now() && hs[hs.length - 1].y) { notes.push(t('imp.nCur', { m: YM.name(ym[ym.length - 1], true) })); js.pop(); ym.pop(); hs.pop(); }
+  const newest = ym[ym.length - 1], place = placeMonths(newest);
+  if (place.roll) notes.push(t('imp.nRoll', { a: YM.name(place.app, true), b: YM.name(newest, true) }));
+  if (place.behind) notes.push(t('imp.nBehind', { a: YM.name(newest, true), b: YM.name(place.app, true) }));
+  return Object.assign({ js: js, ym: ym, newest: newest, from: ym[0], notes: notes }, place);
+}
 function impBuild() {
-  const { rows, map } = IMP, head = rows[0], data = rows.slice(1);
+  const { rows, map, head } = IMP;
   const bad = { n: 0 }; let noName = 0, unknownSup = 0;
-  const byName = {}; S.ws.products.forEach(p => { if (p.name) byName[p.name.trim().toLowerCase()] = p; });
+  const byName = {}; if (!IMP.replace) S.ws.products.forEach(p => { if (p.name) byName[p.name.trim().toLowerCase()] = p; });
   const supByName = {}; S.ws.suppliers.forEach(sp => { if (sp.name) supByName[sp.name.trim().toLowerCase()] = sp.id; });
   const profBy = {}; S.ws.profiles.forEach(pr => { [pr.id, pr.name, pr.nameAr].forEach(x => { if (x) profBy[String(x).trim().toLowerCase()] = pr.id; }); });
-  const items = [];
-  data.forEach(r => {
+  const mo = tableMonths(), items = [];
+  rows.forEach(r => {
     const name = map.name >= 0 ? String(r[map.name] || '').trim() : '';
     if (!name) { noName++; return; }
+    if (TOTAL_ROW.test(name) || SAMPLE_ROW.test(name)) return;
     const it = { name, fields: {} };
     if (map.supplier >= 0) { const sn = String(r[map.supplier] || '').trim().toLowerCase(); if (sn) { if (supByName[sn]) it.fields.supplierId = supByName[sn]; else unknownSup++; } }
     if (map.season >= 0) { const pn = String(r[map.season] || '').trim().toLowerCase(); if (profBy[pn]) it.fields.profileId = profBy[pn]; }
     ['cost', 'price', 'onHand', 'onOrder'].forEach(k => { if (map[k] >= 0) { const v = impNum(r[map[k]], bad); if (v !== null) it.fields[k] = v; } });
-    if (map.first >= 0 && map.last >= map.first) {
-      let vals = []; for (let j = map.first; j <= map.last; j++) vals.push(impNum(r[j], bad));
-      vals = vals.slice(-36); while (vals.length < 36) vals.unshift(null);
-      it.fields.sales = vals.slice(24); it.fields.older = vals.slice(0, 24);
+    if (mo.js.length) {
+      const vals = mo.js.map(j => impNum(r[j], bad));
+      it.cols = Array(36).fill(null); vals.forEach((v, i) => { const at = mo.ym ? 35 - (mo.end - mo.ym[i]) : 36 - vals.length + i; if (at >= 0 && at < 36) it.cols[at] = v; });
     }
     it.existing = byName[name.toLowerCase()] || null;
     items.push(it);
   });
   const fresh = items.filter(i => !i.existing);
-  const room = Math.max(0, S.me.limits.products - S.ws.products.length);
-  return { items, fresh: fresh.length, upd: items.length - fresh.length, room, over: Math.max(0, fresh.length - room), noName, unknownSup, bad: bad.n, head };
+  const room = Math.max(0, S.me.limits.products - (IMP.replace ? 0 : S.ws.products.length));
+  const notes = mo.notes.slice(), over = Math.max(0, fresh.length - room);
+  if (noName) notes.push(t('imp.skipNoName', { n: noName }));
+  if (bad.n) notes.push(t('imp.badNums', { n: bad.n }));
+  if (unknownSup) notes.push(t('imp.unknownSup', { n: unknownSup }));
+  if (over) notes.push(t('imp.overLimit', { max: S.me.limits.products, n: over }));
+  return Object.assign({}, mo, { items, fresh: fresh.length - over, upd: items.length - fresh.length, room, over, notes, head });
 }
-function impRender() {
-  const b = impBuild(), head = b.head;
-  const opts = sel => '<option value="-1">' + esc(t('imp.none')) + '</option>' + head.map((h, j) => '<option value="' + j + '"' + (j === sel ? ' selected' : '') + '>' + esc(String(h) || ('#' + (j + 1))) + '</option>').join('');
-  const field = (k, label) => '<label style="display:block;margin:6px 0">' + esc(label) + '<br><select data-imp="' + k + '" style="width:100%">' + opts(IMP.map[k]) + '</select></label>';
-  const notes = [];
-  if (b.noName) notes.push(t('imp.skipNoName', { n: b.noName }));
-  if (b.bad) notes.push(t('imp.badNums', { n: b.bad }));
-  if (b.unknownSup) notes.push(t('imp.unknownSup', { n: b.unknownSup }));
-  if (b.over) notes.push(t('imp.overLimit', { max: S.me.limits.products, n: b.over }));
-  const ov = $('#overlay');
-  ov.innerHTML = '<div class="dialog" role="dialog" aria-modal="true" style="max-width:640px;max-height:88vh;overflow:auto"><h2>' + esc(t('imp.title')) + '</h2><p>' + esc(t('imp.lede')) + '</p>' +
-    '<div style="display:grid;grid-template-columns:1fr 1fr;gap:4px 16px">' + field('name', t('pro.name')) + field('supplier', t('pro.sup')) + field('season', t('pro.season')) +
-    field('cost', t('pro.cost')) + field('price', t('pro.price')) + field('onHand', t('pro.onhand')) + field('onOrder', t('pro.onorder')) + '<span></span>' +
-    field('first', t('imp.first')) + field('last', t('imp.last')) + '</div>' +
-    '<div class="alert ' + (b.items.length ? 'good' : 'bad') + '" style="margin-top:10px"><span id="imp-sum">' + esc(b.items.length ? t('imp.preview', { n: b.items.length - b.over, u: b.fresh - b.over, m: b.upd }) : t('imp.empty')) + '</span></div>' +
-    (notes.length ? '<div class="alert info"><span>' + notes.map(esc).join('<br>') + '</span></div>' : '') +
-    '<p class="small muted">' + esc(t('imp.tip')) + '</p>' +
-    '<div class="actions"><button class="btn" data-imp-act="cancel">' + esc(t('cancel')) + '</button><button class="btn primary" data-imp-act="go"' + (b.items.length ? '' : ' disabled') + '>' + esc(t('imp.go')) + '</button></div></div>';
-  ov.hidden = false;
-  ov.onchange = e => { const k = e.target.dataset.imp; if (k) { IMP.map[k] = Number(e.target.value); impRender(); } };
-  ov.onclick = e => {
-    const a = e.target.closest('[data-imp-act]');
-    if ((a && a.dataset.impAct === 'cancel') || e.target === ov) { ov.hidden = true; ov.innerHTML = ''; ov.onchange = null; ov.onclick = null; return; }
-    if (a && a.dataset.impAct === 'go') impApply();
+
+/* ----- the dialog ----- */
+function impClose() { const ov = $('#overlay'); ov.hidden = true; ov.innerHTML = ''; ov.onchange = null; ov.onclick = null; document.removeEventListener('keydown', impKey); }
+function impKey(e) { if (e.key === 'Escape') impClose(); }
+function impDialog(html, act) {
+  const ov = $('#overlay'), was = document.activeElement, key = was && ov.contains(was) ? was.dataset.k : '', old = ov.querySelector('.dialog'), top = old ? old.scrollTop : 0;
+  ov.innerHTML = '<div class="dialog wide imp" role="dialog" aria-modal="true" aria-labelledby="imp-t">' + html + '</div>'; ov.hidden = false;
+  if (old) { const d = ov.querySelector('.dialog'); d.style.transition = 'none'; d.scrollTop = top; }
+  document.removeEventListener('keydown', impKey); document.addEventListener('keydown', impKey);
+  const el = (key && ov.querySelector('[data-k="' + key + '"]')) || (old ? null : ov.querySelector('.btn.primary')); if (el) el.focus({ preventScroll: true });
+  ov.onclick = e => { if (e.target === ov) { impClose(); return; } const b = e.target.closest('[data-imp-act]'); if (b) act(b.dataset.impAct, b); };
+  ov.onchange = null;
+}
+const impBtn = (act, label, cls, extra) => '<button type="button" class="btn ' + (cls || '') + '" data-imp-act="' + act + '" data-k="' + act + '"' + (extra || '') + '>' + esc(label) + '</button>';
+function impStart() {
+  const src = (h, p) => '<li><b>' + esc(t(h)) + '</b><span>' + esc(t(p)) + '</span></li>';
+  impDialog('<h2 id="imp-t">' + esc(t('imp.pick')) + '</h2><p>' + esc(t('imp.pickP')) + '</p>' +
+    '<ul class="imp-src">' + src('imp.s1', 'imp.s1p') + src('imp.s2', 'imp.s2p') + src('imp.s3', 'imp.s3p') + '</ul>' +
+    '<p class="small muted">' + esc(t('imp.priv')) + '</p>' +
+    '<div class="actions">' + impBtn('close', t('cancel')) + impBtn('template', t('imp.tpl')) + impBtn('choose', t('imp.choose'), 'primary') + '</div>',
+    a => { if (a === 'close') impClose(); else if (a === 'template') impTemplate(); else if (a === 'choose') impChoose(); });
+}
+function impChoose() {
+  const inp = document.createElement('input');
+  inp.type = 'file'; inp.accept = '.xlsx,.xls,.csv,.tsv,.txt'; inp.multiple = true;
+  inp.onchange = async () => {
+    if (!inp.files.length) return;
+    const files = Array.from(inp.files), big = files.reduce((a, f) => a + f.size, 0) > 2e6;
+    if (big) { toast(t('imp.reading')); await new Promise(ok => setTimeout(ok, 60)); }
+    try { const r = await impFiles(files); if (big) $('#toast').hidden = true; if (r.error) toast(t(r.error)); else impRender(); }
+    catch (err) { console.error(err); toast(t('imp.fail')); }
+  };
+  inp.click();
+}
+// An Excel file with the right headings and the last 12 full months, for shops that keep sales on paper or elsewhere.
+async function impTemplate() {
+  try { await loadXLSX(); } catch (e) { toast(t('imp.tplFail')); return; }
+  const end = YM.now() - 1, months = Array.from({ length: 12 }, (_, i) => YM.name(end - 11 + i));
+  const head = ['imp.tName', 'imp.tSup', 'imp.tCost', 'imp.tPrice', 'imp.tHand', 'imp.tWay'].map(k => t(k)).concat(months);
+  const rows = [head, [t('imp.tEx1'), '', 180, 320, 24, 0, 31, 28, 40, 35, 38, 44, 41, 39, 36, 42, 47, 50], [t('imp.tEx2'), '', 95, 190, 10, 30, '', '', '', 12, 15, 14, 18, 17, 21, 19, 22, 24]];
+  const sh = XLSX.utils.aoa_to_sheet(rows), help = XLSX.utils.aoa_to_sheet(['imp.h1', 'imp.h2', 'imp.h3', 'imp.h4', 'imp.h5'].map(k => [t(k)])), wb = XLSX.utils.book_new();
+  sh['!cols'] = head.map((h, i) => ({ wch: i === 0 ? 34 : i < 6 ? 15 : 11 })); help['!cols'] = [{ wch: 95 }];
+  XLSX.utils.book_append_sheet(wb, sh, t('imp.tSheet')); XLSX.utils.book_append_sheet(wb, help, t('imp.tHelp'));
+  if (LANG === 'ar') wb.Workbook = { Views: [{ RTL: true }] };
+  downloadFile('etlob-sa7-sales.xlsx', XLSX.write(wb, { type: 'array', bookType: 'xlsx' }), 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+}
+function impRender() { if (IMP.sales) saleRender(); else tableRender(); }
+const impSelect = (k, label, opts, sel) => '<label>' + esc(label) + '<select data-imp="' + k + '" data-k="' + k + '">' + opts.map(o => '<option value="' + o[0] + '"' + (o[0] === sel ? ' selected' : '') + '>' + esc(o[1]) + '</option>').join('') + '</select></label>';
+const impCols = () => [[-1, t('imp.none')]].concat(IMP.head.map((h, j) => [j, h.trim() || '#' + (j + 1)]));
+const impSeg = (k, label, opts, sel) => '<div class="imp-seg"><span id="imp-' + k + '">' + esc(label) + '</span><div class="chips" role="group" aria-labelledby="imp-' + k + '">' +
+  opts.map(o => '<button type="button" class="btn small' + (o[0] === sel ? ' primary' : '') + '" data-imp-act="' + k + '" data-v="' + (o[0] ? 1 : 0) + '" data-k="' + k + (o[0] ? 1 : 0) + '" aria-pressed="' + (o[0] === sel) + '">' + esc(o[1]) + '</button>').join('') + '</div></div>';
+const impReplace = () => (S.ws.products.length ? '<label class="switch imp-rep"><input type="checkbox" data-imp="replace" data-k="replace"' + (IMP.replace ? ' checked' : '') + '> <span>' + esc(t('imp.replace', { n: S.ws.products.length })) + '</span></label>' : '');
+const impNotes = notes => (notes.length ? '<div class="alert info"><ul class="imp-notes">' + notes.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul></div>' : '');
+const impFoot = b => '<div class="actions imp-foot">' + impBtn('close', t('cancel')) + impBtn('go', t('imp.go'), 'primary', b.items.length ? '' : ' disabled') + '</div>';
+const impSum = b => '<div class="alert ' + (b.items.length ? 'good' : 'bad') + '"><span id="imp-sum" role="status">' + esc(b.items.length ? (b.upd && b.fresh ? t('imp.preview', { n: b.fresh + b.upd, u: b.fresh, m: b.upd }) : t(b.upd ? 'imp.readyU' : 'imp.readyN', { n: b.fresh + b.upd })) + (b.newest != null ? ' ' + t('imp.range', { a: YM.name(b.from, true), b: YM.name(b.newest, true) }) : '') : t(IMP.sales ? 'imp.noSales' : 'imp.empty')) + '</span></div>';
+function impWire(render) {
+  $('#overlay').onchange = e => {
+    const k = e.target.dataset.imp; if (!k) return;
+    if (k === 'replace') IMP.replace = e.target.checked;
+    else if (k === 'newest') IMP.newest = Number(e.target.value);
+    else { (IMP.sales ? IMP.cols : IMP.map)[k] = Number(e.target.value); IMP.newest = null; }
+    render();
   };
 }
+function saleRender() {
+  const b = IMP.built = saleBuild(), c = IMP.cols, show = b.items.slice(0, 6), last3 = b.newest != null ? [b.newest - 2, b.newest - 1, b.newest] : [];
+  const open = $('#overlay details'), isOpen = open ? open.open : !b.items.length;
+  const table = show.length ? '<div class="tbl-wrap"><table class="t"><thead><tr><th>' + esc(t('product')) + '</th>' + last3.map((y, i) => '<th class="num' + (i < 2 ? ' wide-only' : '') + '">' + esc(YM.name(y)) + '</th>').join('') + '<th class="num">' + esc(t(b.months >= 12 ? 'pro.yNow' : 'imp.inFile')) + '</th></tr></thead><tbody>' +
+    show.map(x => '<tr><td class="name">' + bdi(x.name) + '</td>' + last3.map((y, i) => '<td class="num' + (i < 2 ? ' wide-only' : '') + '">' + (y < Math.max(b.from, x.p.from) ? '' : n0(Math.max(0, x.p.u[y] || 0))) + '</td>').join('') + '<td class="num">' + n0(x.year) + '</td></tr>').join('') + '</tbody></table></div>' +
+    '<p class="small muted">' + esc(t(b.items.length > show.length ? 'imp.top' : 'imp.check', { n: show.length })) + '</p>' : '';
+  impDialog('<h2 id="imp-t">' + esc(t('imp.oTitle')) + '</h2><p>' + esc(t('imp.k.' + c.kind)) + ' ' + esc(t('imp.oLede', { n: n0(b.rd.n.lines) })) + '</p>' + impSum(b) + table +
+    '<div class="imp-opts">' + (b.choices && b.choices.length > 1 ? impSelect('newest', t('imp.newest'), b.choices.map(y => [y, YM.name(y, true)]), b.newest) : '') +
+    (b.rd.sizes ? impSeg('together', t('imp.sizes'), [[false, t('imp.sep')], [true, t('imp.tog')]], IMP.together) : '') +
+    (b.rd.unsure ? impSeg('mdy', t('imp.dates'), [[false, t('imp.dmy')], [true, t('imp.mdy')]], b.rd.mdy) : '') + '</div>' + impReplace() + impNotes(b.notes) +
+    (b.items.length ? '<p class="small muted">' + esc(t('imp.nZero')) + '</p>' : '') +
+    '<details class="imp-cols"' + (isOpen ? ' open' : '') + '><summary>' + esc(t('imp.cols')) + '</summary><div class="imp-grid">' +
+    [['date', 'imp.cDate'], ['product', 'imp.cProd'], ['qty', 'imp.cQty'], ['price', 'imp.cPrice'], ['order', 'imp.cOrder'], ['status', 'imp.cStatus']].map(x => impSelect(x[0], t(x[1]), impCols(), c[x[0]])).join('') + '</div>' +
+    impBtn('table', t('imp.toTable'), 'small') + '</details>' + impFoot(b),
+    (a, el) => {
+      if (a === 'close') impClose(); else if (a === 'go') impApply();
+      else if (a === 'table') { IMP.sales = false; impRender(); }
+      else if (a === 'together' || a === 'mdy') { IMP[a] = el.dataset.v === '1'; if (a === 'mdy') IMP.newest = null; saleRender(); }
+    });
+  impWire(saleRender);
+}
+function tableRender() {
+  const b = IMP.built = impBuild(), sel = (k, label) => impSelect(k, label, impCols(), IMP.map[k]);
+  impDialog('<h2 id="imp-t">' + esc(t('imp.title')) + '</h2><p>' + esc(t('imp.lede')) + '</p><div class="imp-grid">' + sel('name', t('pro.name')) + sel('supplier', t('pro.sup')) + sel('season', t('pro.season')) +
+    sel('cost', t('pro.cost')) + sel('price', t('pro.price')) + sel('onHand', t('pro.onhand')) + sel('onOrder', t('pro.onorder')) + '<span></span>' +
+    sel('first', t('imp.first')) + sel('last', t('imp.last')) + '</div>' + impSum(b) + impReplace() + impNotes(b.notes) +
+    '<p class="small muted">' + esc(t('imp.tip')) + '</p><p>' + impBtn('sales', t('imp.toSales'), 'small') + '</p>' + impFoot(b),
+    a => { if (a === 'close') impClose(); else if (a === 'go') impApply(); else if (a === 'sales') { IMP.sales = true; impRender(); } });
+  impWire(tableRender);
+}
+// Moves the app on by one month: remembers what it expected to sell, so Forecast accuracy can compare it with real sales.
+function rollOn(j) {
+  S.ws.period = (Number(S.ws.period) || 0) + 1;
+  S.ws.products.forEach(p => {
+    const r = S.res.rows.find(x => x.id === p.id);
+    if (r && r.n > 0 && r.fc && r.fc[j] != null) p.fcHist = (p.fcHist || []).concat([{ k: S.ws.period, f: Math.round(r.fc[j] * 10) / 10 }]).slice(-24);
+    const older = Array.isArray(p.older) && p.older.length === 24 ? p.older : Array(24).fill(null);
+    p.older = older.slice(1).concat([p.sales[0]]); p.sales = p.sales.slice(1).concat([null]);
+  });
+  S.ws.settings.lastMonth = S.ws.settings.lastMonth % 12 + 1;
+}
 function impApply() {
-  const b = impBuild(); let added = 0, room = b.room;
+  const b = IMP.built, ws = S.ws; let room = b.room == null ? Infinity : b.room, n = 0;
+  const undo = JSON.stringify({ products: ws.products, lastMonth: ws.settings.lastMonth, period: ws.period });
+  if (IMP.replace) ws.products = [];
+  for (let j = 0; j < (b.roll || 0); j++) rollOn(j);
+  if (b.end != null) ws.settings.lastMonth = YM.m(b.end);
   b.items.forEach(it => {
     let p = it.existing;
-    if (!p) { if (room <= 0) return; p = blankProduct(); p.name = it.name; S.ws.products.push(p); room--; added++; }
-    Object.assign(p, it.fields);
+    if (!p) { if (room <= 0) return; p = blankProduct(); p.name = cleanTitle(it.name); ws.products.push(p); room--; }
+    n++;
+    if (it.fields) Object.assign(p, it.fields);
+    else { if (it.price > 0 && !(p.price > 0)) p.price = it.price; if (it.vendor && !it.existing) p.supplierId = it.vendor; }
+    if (it.cols) {
+      const have = (Array.isArray(p.older) && p.older.length === 24 ? p.older : Array(24).fill(null)).concat(p.sales);
+      // A blank month between months with sales was left blank on purpose (out of stock): a 0 from the file does not overwrite it.
+      const start = have.findIndex(v => v != null), all = it.cols.map((v, i) => (v == null || (v === 0 && have[i] == null && start >= 0 && i > start && i < 36 - (b.roll || 0)) ? have[i] : v)); p.older = all.slice(0, 24); p.sales = all.slice(24);
+    }
   });
-  const ov = $('#overlay'); ov.hidden = true; ov.innerHTML = ''; ov.onchange = null; ov.onclick = null;
-  renderTab(); renderNav(); markDirty();
-  toast(t('imp.done', { n: added + b.upd }));
+  (b.idle || []).forEach(p => { if (p.onHand > 0) for (let i = 12 - b.roll; i < 12; i++) if (i >= 0 && p.sales[i] == null) p.sales[i] = 0; });
+  S.imported = { n: n, a: b.newest != null ? YM.name(b.from, true) : '', b: b.newest != null ? YM.name(b.newest, true) : '', undo: undo, stock: !!(b.items[0] && b.items[0].fields && b.items[0].fields.onHand != null) };
+  impClose(); IMP.rows = IMP.built = null; markDirty(); goTab('products');
+}
+function importedBar() {
+  const d = S.imported; if (!d) return '';
+  return '<div class="alert good" style="margin-bottom:14px"><span>' + esc((d.a ? t('imp.doneR', { n: d.n, a: d.a, b: d.b }) : t('imp.done0', { n: d.n })) + ' ' + t(d.stock ? 'imp.next2' : 'imp.next')) + '</span><span class="actions">' + btn(t('imp.undo'), 'impUndo', '', 'small') + btn(t('imp.ok'), 'impOk', '', 'small') + '</span></div>';
 }
 
 /* ---------- Dashboard ---------- */
@@ -4541,10 +5062,9 @@ VIEWS.products = () => {
   const ws = S.ws;
   const last = ws.settings.lastMonth;
   const add = btn(t('pro.add'), 'addProduct', '', 'primary');
-  let pre = '';
-  if (!ws.suppliers.length) pre = '<div class="alert info" style="margin-bottom:14px"><span>' + esc(t('pro.needSup')) + '</span>' + btn(t('sup.add'), 'tab', ' data-tab="suppliers"', 'small') + '</div>';
-  const imp0 = btn(t('imp.btn'), 'importOpen');
-  if (!ws.products.length) return head(t('pro.title'), t('pro.lede'), imp0 + add) + pre + emptyBox(t('pro.empty'), t('pro.emptyP'), add + imp0);
+  let pre = importedBar();
+  if (!ws.suppliers.length) pre += '<div class="alert info" style="margin-bottom:14px"><span>' + esc(t('pro.needSup')) + '</span>' + btn(t('sup.add'), 'tab', ' data-tab="suppliers"', 'small') + '</div>';
+  if (!ws.products.length) return head(t('pro.title'), t('pro.lede')) + pre + emptyBox(t('pro.empty'), t('pro.emptyP'), btn(t('imp.btn'), 'importOpen', '', 'primary') + btn(t('pro.add'), 'addProduct'));
 
   const supOpts = sel => '<option value="">' + esc(t('choose')) + '</option>' + ws.suppliers.map(s => '<option value="' + s.id + '"' + (s.id === sel ? ' selected' : '') + '>' + esc(iso(supName(s))) + '</option>').join('');
   const profOpts = sel => (sel ? '' : '<option value="">' + esc(t('choose')) + '</option>') + ws.profiles.map(p => '<option value="' + p.id + '"' + (p.id === sel ? ' selected' : '') + '>' + esc(iso(profName(p))) + '</option>').join('');
@@ -5529,19 +6049,12 @@ const ACTIONS = {
     S.ws.products.forEach(x => { if (x.profileId === p.id) x.profileId = ''; });
     renderTab(); markDirty();
   },
-  importOpen: () => {
-    const inp = document.createElement('input');
-    inp.type = 'file'; inp.accept = '.xlsx,.xls,.csv,.txt';
-    inp.onchange = async () => {
-      const f = inp.files[0]; if (!f) return;
-      try {
-        const rows = await readRows(f);
-        if (!rows || rows.length < 2) { toast(t('imp.empty')); return; }
-        IMP.rows = rows.map(r => r.map(c => c == null ? '' : c)); IMP.map = impGuess(IMP.rows[0].map(String));
-        impRender();
-      } catch (err) { console.error(err); toast(t('imp.fail')); }
-    };
-    inp.click();
+  importOpen: () => impStart(),
+  impOk: () => { S.imported = null; renderTab(); },
+  impUndo: () => {
+    const u = S.imported && JSON.parse(S.imported.undo); if (!u) return;
+    S.ws.products = u.products; S.ws.settings.lastMonth = u.lastMonth; if (u.period === undefined) delete S.ws.period; else S.ws.period = u.period;
+    S.imported = null; renderTab(); renderNav(); markDirty(); toast(t('imp.undone'));
   },
   markSent: el => {
     const g = planGroups()[Number(el.dataset.g)];
@@ -5609,19 +6122,7 @@ const ACTIONS = {
     const next = s.lastMonth % 12 + 1;
     const oldest = calMonth(1, s.lastMonth);
     if (!(await dialog({ title: t('set.newMonth'), body: t('set.newMonthConfirm', { old: monthName(oldest, true), m: monthName(next, true) }), ok: t('confirm') }))) return;
-    // Record what the app expects each product to sell in the new month, so it can be
-    // compared with real sales once they are typed in (Forecast accuracy page).
-    S.ws.period = (Number(S.ws.period) || 0) + 1;
-    S.ws.products.forEach(p => {
-      const r = S.res.rows.find(x => x.id === p.id);
-      if (r && r.n > 0 && r.fc) p.fcHist = (p.fcHist || []).concat([{ k: S.ws.period, f: Math.round(r.fc[0] * 10) / 10 }]).slice(-24);
-    });
-    S.ws.products.forEach(p => {
-      const older = Array.isArray(p.older) && p.older.length === 24 ? p.older : Array(24).fill(null);
-      p.older = older.slice(1).concat([p.sales[0]]);
-      p.sales = p.sales.slice(1).concat([null]);
-    });
-    s.lastMonth = next;
+    rollOn(0);
     markDirty();
     S.highlightCol = true;
     goTab('products');

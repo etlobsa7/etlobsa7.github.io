@@ -36,6 +36,7 @@ Other scripts:
 | `demo_pages.mjs` | Opens all 17 demo pages in both languages, wide and phone, and fails on sideways scroll or script errors |
 | `server_test.mjs` | The real server and payment code against a pretend Paymob, database and mailbox: signing in, the six prices, a trial from card page to open app, renewals, failed cards, stopping, plan changes, lost messages, refunds (`SERVER=/path/index.ts HOOK=/path/webhook/index.ts`) |
 | `signin.mjs` | What the sign-in screen says and offers for an unknown email, a typo, a closed account and a normal one |
+| `import_test.mjs` | Writes real Walmart daily sales as Shopify, WooCommerce, till and Excel files (with cancelled orders, refunds, blank cells and mixed date styles), imports them on the real screen and compares every month of every product with totals added up separately. Also checks that customer details never leave the browser. |
 | `language.mjs` | The language chosen on the website is the one the demo and the app open in |
 | `demo_shop.mjs` | The demo shop: 11 products and 4 suppliers chosen so every feature on every plan has something to show; its forecast history is what the engine really forecast over the last 6 months |
 | `demo_copy.mjs` | The demo's own words: the page of every feature by plan, and the explainer under the trial box on every page (English and Egyptian Arabic; every claim must stay true) |
