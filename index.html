@@ -2547,6 +2547,7 @@ function applyLang() {
 
 function toggleLang() {
   LANG = LANG === 'ar' ? 'en' : 'ar';
+  try { localStorage.setItem('es7.lang', LANG); } catch (e) {}   /* the demo and the app open in the language chosen here */
   applyLang();
 }
 

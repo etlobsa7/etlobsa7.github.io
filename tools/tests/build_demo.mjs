@@ -5,10 +5,10 @@
 // scroll get a label, and the plan labels already on the demo's headings are carried over.
 // Demo-only additions: Ordered stock as its own page, a supplier comparison under Products, a preview of the
 // Sunday email under Settings, and a page listing every feature by plan (demo_copy.mjs).
-// Usage: ENGINE=/path/engine.js node build_demo.mjs <repo dir> [--check]   (--check reports text differences only)
+// Usage: ENGINE=/path/engine.js SERVER=/path/index.ts node build_demo.mjs <repo dir> [--check]   (--check reports text differences only)
 //        DEMO_DATE=2026-11-20 fixes the date the shop is built for (default: today).
 import fs from 'fs';
-import { serve, launch, openApp, goTab } from './rig.mjs';
+import { serve, launch, openApp, goTab, PLANS } from './rig.mjs';
 import { demoWorkspace } from './demo_shop.mjs';
 import { plansPage, whyBlocks } from './demo_copy.mjs';
 const { Engine } = await import(process.env.ENGINE);
@@ -27,35 +27,17 @@ function ensure(lang, v, title) {         // adds an empty page after the one be
   html = prev ? html.replace(prev, () => prev + '\n' + sec) : html.replace('<div class="demo-end">', () => sec + '\n    <div class="demo-end">');
 }
 
-// The Sunday email, worded exactly as the server writes it (supabase function "app", digestMail)
+// The Sunday email: the server's own digestMail function, taken from its source, so the words are always the live ones
+if (!process.env.SERVER) throw new Error('SERVER=/path/index.ts is needed (the source of the supabase function "app")');
+const src = fs.readFileSync(process.env.SERVER, 'utf8'), cut = (a, b) => { const i = src.indexOf(a), j = src.indexOf(b, i); if (i < 0 || j < 0) throw new Error('not in the server source: ' + a); return src.slice(i, j); };
+const digestMail = new Function('escH', 'APP_URL', 'box', cut('const day = (iso, ar)', 'function digestMail') + cut('function digestMail', '/* ----------------') + '\nreturn digestMail;')(
+  v => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'), '#', h => h);
+const LIM = PLANS.store;
 function sundayMail(res, ws, ar) {
-  const n0 = v => Math.round(v || 0).toLocaleString(ar ? 'ar-EG' : 'en-US'), money = v => n0(v) + (ar ? ' جنيه' : ' EGP');
-  const e = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  const rows = res.rows || [], d = res.dash || {}, L = d.learn || {};
-  const now = rows.filter(r => r.decision === 'CRITICAL' || r.decision === 'ORDER').sort((x, y) => (x.decision === 'CRITICAL' ? 0 : 1) - (y.decision === 'CRITICAL' ? 0 : 1));
-  const soon = rows.filter(r => r.decision === 'OK' && r.daysToReorder > 0 && r.daysToReorder <= 14);
-  const p = (h, muted) => '<p' + (muted ? ' class="small muted"' : '') + '>' + h + '</p>';
-  let h = p('<b>' + (ar ? 'محلك الأسبوع ده' : 'Your shop this week') + '</b>');
-  if (now.length) {
-    h += p((ar ? 'اطلب دلوقتي (' : 'Order now (') + now.length + '):') + '<ul>' +
-      now.slice(0, 8).map(r => '<li>' + e(r.name || '-') + ': ' + n0(r.qty) + (ar ? ' قطعة' : ' units') + (r.supplierName ? (ar ? ' من ' : ' from ') + e(r.supplierName) : '') + (r.decision === 'CRITICAL' ? (ar ? ' (عاجل)' : ' (urgent)') : '') + '</li>').join('') +
-      (now.length > 8 ? '<li>' + (ar ? 'و' + (now.length - 8) + ' كمان في البرنامج' : 'and ' + (now.length - 8) + ' more in the app') + '</li>' : '') + '</ul>' +
-      p((ar ? 'إجمالي الطلبات دي: ' : 'These orders come to ') + '<b>' + money(now.reduce((s, r) => s + (r.orderValue || 0), 0)) + '</b>');
-  } else h += p(ar ? 'مفيش حاجة محتاجة تتطلب الأسبوع ده.' : 'Nothing needs ordering this week.');
-  if (soon.length) h += p((ar ? 'هتحتاج تطلب خلال أسبوعين: ' : 'Coming up in the next 2 weeks: ') + soon.slice(0, 6).map(r => e(r.name || '-')).join(ar ? '، ' : ', ') + (soon.length > 6 ? (ar ? ' وغيرهم' : ' and more') : ''));
-  if (d.overstockValue > 0) h += p((ar ? 'فلوس محبوسة في مخزون زيادة عن اللازم: ' : 'Cash tied up in more stock than you need: ') + '<b>' + money(d.overstockValue) + '</b>');
-  if (d.deadCount > 0) h += p((ar ? 'بضاعة راكدة: ' : 'Dead stock: ') + d.deadCount + (ar ? ' منتج، ' : ' products, ') + '<b>' + money(d.deadValue) + '</b>');
-  const cp = res.cashPlan;
-  if (cp && cp.spend) h += p((ar ? 'فلوس الشراء المتوقعة: الشهر الجاي ' : 'Cash for stock: next month ') + '<b>' + money(Math.round(cp.spend[0] / 100) * 100) + '</b>' + (ar ? '، والـ 3 شهور الجاية ' : ', the next 3 months ') + '<b>' + money(Math.round((cp.spend[0] + cp.spend[1] + cp.spend[2]) / 100) * 100) + '</b>');
-  const bp = res.budgetPlan;
-  if (bp) h += p(ar ? 'طلبات الأسبوع ده ' + money(bp.total) + ' أعلى من الكاش المتاح ' + money(bp.budget) + '. خطة الميزانية في صفحة خطة الشراء بتقولك تشتري إيه.' : "This week's orders come to " + money(bp.total) + ', above your ' + money(bp.budget) + ' of cash. The budget plan on the Purchase plan page shows what to buy.');
-  const sup = (ws.suppliers || []).length, learned = (L.leads || []).length;
-  h += p((ar ? 'اللي اتعلمه عن محلك: ' : 'What it has learned about your shop: ') +
-    (ar ? n0(L.months) + ' شهر من مبيعاتك (المواسم من 24 شهر)' : n0(L.months) + ' months of your sales (seasons from 24)') +
-    (sup ? (ar ? '، مدة توريد ' + learned + ' من ' + sup + ' موردين' : ', delivery times for ' + learned + ' of ' + sup + ' suppliers') : '') +
-    (d.accuracyN ? (ar ? '، ودقة التوقع لحد دلوقتي ' + Math.round(d.accuracy * 100) + '%' : ', forecast accuracy so far ' + Math.round(d.accuracy * 100) + '%') : '') + '.', true);
-  h += '<p><span class="btn primary small" aria-hidden="true">' + (ar ? 'افتح البرنامج' : 'Open the app') + '</span></p>';
-  h += p((ar ? 'بيوصلك كل يوم أحد من بياناتك المحفوظة. ' : 'This comes every Sunday from your saved data. ') + '<u>' + (ar ? 'وقف الإيميلات دي' : 'Stop these emails') + '</u>', true);
+  const h = digestMail(res, ws, LIM, ar, '#')
+    .replace(/<a href="#" style="background[^"]*">(.*?)<\/a>/, '<span class="btn primary small" aria-hidden="true">$1</span>')
+    .replace(/<a href="#"[^>]*>(.*?)<\/a>/g, '<u>$1</u>')
+    .replace(/<p style="font-size:13px[^"]*">/g, '<p class="small muted">').replace(/ style="[^"]*"/g, '');
   const T = ar
     ? { h: 'ملخص يوم الأحد', p: 'ده الإيميل اللي بيوصلك كل يوم أحد الصبح، معمول من بيانات المحل التجريبي.', from: 'من', subj: 'الموضوع', s: 'محلك الأسبوع ده: Etlob Sa7' }
     : { h: 'Sunday summary email', p: 'This is the email that arrives every Sunday morning, made from the sample shop\'s data.', from: 'From', subj: 'Subject', s: 'Etlob Sa7: your shop this week' };
@@ -131,6 +113,22 @@ for (const lang of ['en', 'ar']) {
 const why = '<div class="demo-why" aria-live="polite">\n' + whyBlocks() + '\n    </div><!-- /demo-why -->';
 if (/<div class="demo-why"[\s\S]*?<\/div><!-- \/demo-why -->/.test(html)) html = html.replace(/<div class="demo-why"[\s\S]*?<\/div><!-- \/demo-why -->/, () => why);
 else html = html.replace(/(<div class="demo-end">[\s\S]*?<\/ul>\n    <\/div>)/, (m) => m + '\n    ' + why);
+// the sentence that says which day the sample shop is from
+const asof = ar => NOW.toLocaleDateString(ar ? 'ar-EG-u-nu-latn' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+html = html.replace(/Dates are as of [^."]*\./, () => 'Dates are as of ' + asof(false) + '.').replace(/التواريخ لحد [^."]*\./, () => 'التواريخ لحد ' + asof(true) + '.');
+// styles the app has and the demo lacks: each missing line goes in after the same neighbour it has in the app
+{
+  const css = h => [...h.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map(m => m[1]).join('\n');
+  const A = css(fs.readFileSync(root + '/app/index.html', 'utf8')).split('\n'), D0 = css(html), has = c => new RegExp('\\.' + c.replace(/[^\w-]/g, '\\$&') + '(?![\\w-])');
+  const used = new Set([...html.matchAll(/<section class="view demo-view"[\s\S]*?<\/section>/g)].flatMap(m => [...m[0].matchAll(/class="([^"]*)"/g)]).flatMap(m => m[1].split(/\s+/)).filter(Boolean));
+  const miss = [...used].filter(c => !has(c).test(D0)), lines = A.map((l, i) => i).filter(i => miss.some(c => has(c).test(A[i])) && !D0.includes(A[i]));
+  for (const i of lines) {
+    let k = i - 1; while (k >= 0 && (A[k].length < 25 || html.split('\n' + A[k] + '\n').length !== 2)) k--;
+    if (k < 0) { console.log('no place found for the style', A[i].slice(0, 80)); continue; }
+    html = html.replace('\n' + A[k] + '\n', m => m + A[i] + '\n');
+  }
+  if (lines.length) console.log(lines.length, 'app style lines added to the demo for', miss.filter(c => A.some(l => has(c).test(l))).join(' '));
+}
 if (!check) fs.writeFileSync(file, html);
 console.log(`${n} demo pages, ${changed} with different text or labels` + (check ? '' : ' (written)'));
 await b.close(); s.close();

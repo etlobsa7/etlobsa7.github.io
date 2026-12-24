@@ -32,7 +32,9 @@ Other scripts:
 | `ramadan_test.mjs` | Synthetic check that the Ramadan season follows the calendar |
 | `rig.mjs`, `app_smoke.mjs` | Opens the real app in Chromium against the engine file (no live server) and checks every page, plan, language and width |
 | `a11y.mjs` | axe scan (WCAG 2.1 A and AA) of website, demo and app; needs `npm i axe-core` in this folder |
-| `build_demo.mjs` | Rebuilds the demo's pages from the app with the demo shop (`DEMO_DATE=YYYY-MM-DD` fixes the date) |
+| `build_demo.mjs` | Rebuilds the demo's pages from the app with the demo shop (`DEMO_DATE=YYYY-MM-DD` fixes the date, `SERVER=/path/index.ts` makes the Sunday email preview with the server's own email code). Also copies over any app style the demo is missing |
+| `demo_pages.mjs` | Opens all 17 demo pages in both languages, wide and phone, and fails on sideways scroll or script errors |
+| `language.mjs` | The language chosen on the website is the one the demo and the app open in |
 | `demo_shop.mjs` | The demo shop: 11 products and 4 suppliers chosen so every feature on every plan has something to show; its forecast history is what the engine really forecast over the last 6 months |
 | `demo_copy.mjs` | The demo's own words: the page of every feature by plan, and the explainer under the trial box on every page (English and Egyptian Arabic; every claim must stay true) |
 | `site_numbers.py` | Writes every test number and chart of the website from the results file, in English and Arabic: `python3 site_numbers.py <repo> results/walmart_v36.json` |
