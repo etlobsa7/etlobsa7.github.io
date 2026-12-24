@@ -51,6 +51,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .login-card{width:100%;max-width:380px}
 .login-card h1{margin-bottom:8px}
 .login-card .lede{color:var(--muted);margin-bottom:22px}
+.msg-acts{display:flex;flex-direction:column;gap:8px;margin-top:10px}.login-card .msg-acts .btn{margin-top:0;text-transform:none;letter-spacing:0;overflow-wrap:anywhere;white-space:normal}
 .login-card label{display:block;font-weight:600;color:var(--ink);margin-bottom:6px}
 .login-card input{width:100%;padding:12px 14px;border:1px solid var(--line-3);border-radius:8px;background:var(--field);font-size:16px}
 .login-card input.code{letter-spacing:.4em;font-size:22px;text-align:center;font-variant-numeric:tabular-nums}
@@ -1411,6 +1412,9 @@ en: {
   'bill.guestFor': 'Account email: {email}',
   'bill.guestChange': 'Change',
   'bill.back': 'Back',
+  'err.NO_ACCOUNT': 'There is no account with {email}. New here? Start a free trial. Already a customer? Check the spelling, or use the email you signed up with.',
+  'login.didYou': 'Did you mean {email}?',
+  'login.waHelp': 'Message us on WhatsApp',
   'err.HAS_ACCOUNT': 'This email already has an account, so its free trial is used. Sign in with it below.',
   'err.NOT_FOUND': 'We could not find that payment. Sign in with the email you paid with.',
   'login.newHere': 'New here?',
@@ -2355,6 +2359,9 @@ ar: {
   'bill.guestFor': 'إيميل الحساب: {email}',
   'bill.guestChange': 'تغيير',
   'bill.back': 'رجوع',
+  'err.NO_ACCOUNT': 'مفيش حساب بالإيميل {email}. جديد هنا؟ ابدأ تجربة مجانية. عميل عندنا؟ راجع الكتابة، أو استخدم الإيميل اللي سجلت بيه.',
+  'login.didYou': 'تقصد {email}؟',
+  'login.waHelp': 'كلمنا على واتساب',
   'err.HAS_ACCOUNT': 'الإيميل ده عليه حساب بالفعل، فالتجربة المجانية بتاعته اتستخدمت. سجل دخول بيه تحت.',
   'err.NOT_FOUND': 'مالقيناش الدفع ده. سجل دخول بالإيميل اللي دفعت بيه.',
   'login.newHere': 'أول مرة؟',
@@ -3384,6 +3391,28 @@ function renderLoginMode() {
     ? esc(t('login.haveAcct')) + ' <button type="button" class="linkbtn" data-act="loginMode" data-m="signin">' + esc(t('login.signinLink')) + '</button>'
     : esc(t('login.newHere')) + ' <button type="button" class="linkbtn" data-act="loginMode" data-m="trial">' + esc(t('login.startTrial')) + '</button>';
 }
+// A code cannot be sent: say why, and give the next step as a button instead of a dead end.
+const DOMAINS = ['gmail.com', 'yahoo.com', 'hotmail.com', 'outlook.com', 'icloud.com', 'live.com'];
+function nearEmail(email) { // one or two slips in a well-known email address: gmial.com, gmail.con, hotmial.com
+  const at = email.lastIndexOf('@'), dom = email.slice(at + 1).toLowerCase();
+  if (DOMAINS.includes(dom) || /^(mail|ymail|gmx|email|me|msn|aol|mac|rocketmail)\.com$/.test(dom)) return ''; // real addresses that only look like a slip
+  const dist = (a, b) => { // letters added, dropped, changed or swapped
+    const d = Array.from({ length: a.length + 1 }, (_, i) => [i].concat(Array(b.length).fill(0))); for (let j = 1; j <= b.length; j++) d[0][j] = j;
+    for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) {
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+    }
+    return d[a.length][b.length];
+  };
+  const best = DOMAINS.map(x => [dist(dom, x), x]).sort((a, b) => a[0] - b[0])[0];
+  return best[0] <= 2 && dom.length >= 6 ? email.slice(0, at + 1) + best[1] : '';
+}
+function signInHelp(error, email) {
+  const near = error === 'NO_ACCOUNT' ? nearEmail(email) : '';
+  const acts = error === 'NO_ACCOUNT' ? (near ? btn(t('login.didYou', { email: near }), 'useEmail', ' data-e="' + esc(near) + '"', 'primary') : '') + btn(t('login.startTrial'), 'loginMode', ' data-m="trial"', near ? '' : 'primary')
+    : error === 'BLOCKED' && CFG.whatsapp ? '<a class="btn primary" href="https://wa.me/' + esc(CFG.whatsapp) + '" target="_blank" rel="noopener">' + esc(t('login.waHelp')) + '</a>' : '';
+  loginMsg(t('err.' + error, { email: iso(email) }), error === 'NO_ACCOUNT' ? 'info' : 'bad', acts ? '<div class="msg-acts">' + acts + '</div>' : '');
+}
 async function sendCode(e) {
   if (e) e.preventDefault();
   const email = ($('#email').value || S.loginEmail || '').trim();
@@ -3400,7 +3429,7 @@ async function sendCode(e) {
   }
   const r = await gs('requestCode', email, LANG, '');
   btn.disabled = false;
-  if (!r.ok) { loginMsg(t('err.' + (r.error || 'SERVER')), 'bad'); return; }
+  if (!r.ok) { signInHelp(r.error || 'SERVER', email); return; }
   S.loginEmail = email;
   $('#f-email').hidden = true; $('#f-code').hidden = false;
   $('#code').value = '';
@@ -5306,6 +5335,7 @@ const ACTIONS = {
     $('#f-code').hidden = true; $('#f-email').hidden = false;
     loginMsg(''); renderLoginMode(); $('#email').focus();
   },
+  useEmail: el => { $('#email').value = el.dataset.e; sendCode(); },
   trialPick: el => {
     S.trialPick = el.value;
     $$('#trial-plans .tplan').forEach(x => x.classList.toggle('on', x.querySelector('input').checked));
