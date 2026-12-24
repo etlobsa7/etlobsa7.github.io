@@ -55,5 +55,23 @@ for (const plan of ['basic', 'pro']) {
   ok(state.ws.products.length === before, 'a wrong file changes nothing');
   await ctx.close();
 }
+// Compare suppliers: one clear winner is named; two suppliers that cost nearly the same are called equal; switching works
+for (const lang of ['en', 'ar']) {
+  const ws = Engine.sampleWorkspace(new Date()), p = ws.products[0], cur = ws.suppliers.find(x => x.id === p.supplierId);
+  ws.suppliers.push({ ...cur, id: 'twin', name: 'Twin Mills' }, { ...cur, id: 'dear', name: 'Dear Mills' }); p.altSuppliers = [{ supplierId: 'dear', cost: Math.round(p.cost * 1.4) }];
+  const { page, state, ctx } = await openApp(b, s.url, Engine, { plan: 'pro', lang, ws });
+  const look = () => page.evaluate(() => { const d = document.querySelector('#overlay .dialog'); return { win: d.innerText.includes(t('cmp.cheapest')), near: [...d.querySelectorAll('.tag')].filter(e => e.textContent === t('cmp.near')).length, help: d.innerText.includes(t('cmp.nearH')), rows: d.querySelectorAll('tbody tr').length, first: d.querySelector('tbody tr').innerText.includes(t('cmp.current')) }; });
+  await page.evaluate(id => { CMP_STATE.productId = id; renderCompare(); }, p.id);
+  let r = await look(); ok(r.rows === 2 && r.win && r.first && !r.near && !r.help, lang + ' a 40% dearer supplier loses to the current one');
+  await page.click('#overlay [data-act="removeAltSupplier"]'); await page.waitForTimeout(900); r = await look(); ok(r.rows === 1, lang + ' a compared supplier can be removed');
+  const add = async cost => { await page.selectOption('#cmp-sup', 'twin'); await page.fill('#cmp-cost', String(cost)); await page.click('#overlay [data-act="addAltSupplier"]'); await page.waitForTimeout(900); };
+  await add(p.cost); r = await look(); ok(r.win && r.first, lang + ' a second supplier with only one product costs its own deliveries, so the same price loses');
+  const even = await page.evaluate(id => { const w = rowById(id), c = w.compare.find(x => x.current), o = w.compare.find(x => !x.current); return Math.round((o.cost - (o.total - c.total) / w.annual) * 100) / 100; }, p.id);
+  await page.click('#overlay [data-act="removeAltSupplier"]'); await page.waitForTimeout(900); await add(even);
+  r = await look(); ok(r.rows === 2 && !r.win && r.near === 2 && r.help, lang + ' two suppliers under 2% apart are called nearly equal ' + JSON.stringify(r));
+  await page.click('#overlay [data-act="useSupplier"]'); await page.waitForTimeout(900);
+  ok(state.ws.products[0].supplierId === 'twin' && state.ws.products[0].altSuppliers.some(a => a.supplierId === cur.id), lang + ' switching supplier is saved and keeps the old one to compare');
+  await ctx.close();
+}
 console.log(`app smoke: ${pass} passed, ${fail} failed`); bad.slice(0, 25).forEach(x => console.log('  FAIL', x));
 await b.close(); s.close(); process.exit(fail ? 1 : 0);

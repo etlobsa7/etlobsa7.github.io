@@ -2240,6 +2240,8 @@ en: {
   'cmp.lede': 'Same demand, same formulas. Only the supplier changes between rows.',
   'cmp.current': 'Current',
   'cmp.cheapest': 'Cheapest yearly cost',
+  'cmp.near': 'Nearly equal',
+  'cmp.nearH': 'Less than 2% apart, too close to call. Pick the supplier you trust more.',
   'cmp.use': 'Use this one',
   'cmp.remove': 'Remove',
   'cmp.add': 'Add',
@@ -3274,6 +3276,8 @@ ar: {
   'cmp.lede': 'نفس الطلب، نفس المعادلات. الفرق الوحيد بين الصفوف هو المورد.',
   'cmp.current': 'الحالي',
   'cmp.cheapest': 'الأقل تكلفة في السنة',
+  'cmp.near': 'تقريبًا زي بعض',
+  'cmp.nearH': 'الفرق أقل من 2%، يعني تقريبًا زي بعض. اختار المورد اللي بتثق فيه أكتر.',
   'cmp.use': 'استخدم ده',
   'cmp.remove': 'شيل',
   'cmp.add': 'ضيف',
@@ -5828,10 +5832,11 @@ function blankProduct() {
 /* ================= actions ================= */
 
 /* ---------- Compare suppliers dialog ---------- */
-function compareRow(rec) {
+function compareRow(rec, near) {
   return '<tr class="' + (rec.current ? 'current' : '') + '"><td>' + bdi(rec.supplierName || t('unnamed')) +
     (rec.current ? ' <span class="tag">' + esc(t('cmp.current')) + '</span>' : '') +
-    (rec.cheapest ? ' <span class="tag" style="background:var(--ok-bg);color:var(--ok)">' + esc(t('cmp.cheapest')) + '</span>' : '') +
+    (near ? ' <span class="tag">' + esc(t('cmp.near')) + '</span>'
+      : rec.cheapest ? ' <span class="tag" style="background:var(--ok-bg);color:var(--ok)">' + esc(t('cmp.cheapest')) + '</span>' : '') +
     '</td><td class="num" data-l="' + esc(t('cmp.col.cost')) + '">' + money(rec.cost) + '</td><td class="num" data-l="' + esc(t('cmp.col.lt')) + '">' + n0(rec.lt) + ' ' + esc(t('days')) +
     '</td><td class="num" data-l="' + esc(t('cmp.col.oq')) + '">' + n0(rec.oq) + '</td><td class="num" data-l="' + esc(t('cmp.col.aic')) + '">' + money(rec.total != null ? rec.total : rec.aic) + '</td><td class="c-use">' +
     (rec.current ? '' : btn(t('cmp.use'), 'useSupplier', ' data-id="' + CMP_STATE.productId + '" data-sup="' + rec.supplierId + '"', 'small primary')) +
@@ -5845,6 +5850,8 @@ function renderCompare() {
   if (!p) { $('#overlay').hidden = true; return; }
   const r = rowById(p.id);
   const rows = (r ? r.compare : []).slice();
+  // Under 2% apart is inside the noise of any year (tested), so no winner is named.
+  const tie = rows.filter(x => x.total - rows[0].total < 0.02 * rows[0].total), even = tie.length > 1;
   if (!Array.isArray(p.altSuppliers)) p.altSuppliers = [];
   const usedIds = {}; if (p.supplierId) usedIds[p.supplierId] = true;
   p.altSuppliers.forEach(a => { usedIds[a.supplierId] = true; });
@@ -5868,7 +5875,8 @@ function renderCompare() {
     (rows.length < 2 ? '<p class="small" style="color:var(--order)">' + esc(t('cmp.none')) + '</p>' : '') +
     (rows.length ? '<div class="tbl-wrap" style="max-height:none"><table class="cmp-t"><thead><tr><th>' + esc(t('cmp.col.supplier')) +
       '</th><th class="num">' + esc(t('cmp.col.cost')) + '</th><th class="num">' + esc(t('cmp.col.lt')) + '</th><th class="num">' + esc(t('cmp.col.oq')) +
-      '</th><th class="num">' + esc(t('cmp.col.aic')) + '</th><th></th></tr></thead><tbody>' + rows.map(compareRow).join('') + '</tbody></table></div>' : '') +
+      '</th><th class="num">' + esc(t('cmp.col.aic')) + '</th><th></th></tr></thead><tbody>' + rows.map(x => compareRow(x, even && tie.includes(x))).join('') + '</tbody></table></div>' : '') +
+    (even ? '<p class="small muted" style="margin-top:8px">' + esc(t('cmp.nearH')) + '</p>' : '') +
     (removeRows ? '<div style="margin-top:12px">' + removeRows + '</div>' : '') +
     '<p class="small muted" style="margin-top:14px">' + esc(t('cmp.addHelp')) + '</p>' + addForm +
     '<div class="actions"><button class="btn primary" data-r="1">' + esc(t('close')) + '</button></div></div>';
