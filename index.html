@@ -929,13 +929,43 @@ html[dir="rtl"] .rm-seg{transform-origin:0 50%}
 .js-anim .ow-card.go .ow-c em{transition:opacity 300ms var(--ease-out) calc(1400ms + var(--i) * 80ms)}
 .js-anim .ow-card.go .ow-score{transition:opacity 400ms var(--ease-out) 2100ms}
 @media (prefers-reduced-motion:reduce){.hb-track i{transition:none}.hb-opts button:active{transform:none}}
+
+/* sample shop */
+.ss-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.ss-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.ss-top b{display:block;font-size:1.15rem;color:var(--ink)}
+.ss-top span{color:var(--muted);font-size:.94rem}
+.ss-top .ss-tag{font-size:.82rem;font-weight:600;color:var(--body);background:var(--bg-3);border-radius:6px;padding:5px 10px}
+.ss-fig,.js-anim .ss-fig{border:0;padding:0;margin:18px 0 4px;box-shadow:none}
+.ss-fig .rc-y{direction:ltr}
+.ss-line{stroke:var(--c-fc);stroke-width:3}
+.ss-ram{fill:color-mix(in srgb,var(--accent) 9%,transparent)}
+.ss-rt{font-weight:600}
+.ss-area{fill:color-mix(in srgb,var(--c-fc,var(--accent)) 12%,transparent)}
+.ss-mk circle{fill:var(--ink)}.ss-mk text{font:700 13px var(--sans);fill:var(--bg)}
+.ss-steps{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:ss}
+.ss-steps li{counter-increment:ss;background:var(--bg-2);border:1px solid var(--line);border-radius:12px;padding:16px;font-size:.94rem;line-height:1.55}
+.ss-steps li::before{content:counter(ss);display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:700;font-size:.85rem;margin-bottom:10px}
+.ss-steps b{display:block;color:var(--ink);margin-bottom:6px;font-size:1rem;line-height:1.35}
+.ss-steps em{font-style:normal;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.ss-fair{margin:18px 0 0;padding:14px 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg-2);font-size:.94rem}
+.ss-fair b{color:var(--ink)}
+.ss-cta{margin:18px 0 0;display:flex;gap:12px;flex-wrap:wrap}
+.js-anim .ss-area,.js-anim .ss-mk{opacity:0}
+.js-anim .realchart.seen .ss-area{opacity:1;transition:opacity .6s ease .5s}
+.js-anim .realchart.seen .ss-mk{opacity:1;transition:opacity .3s var(--ease-out) .7s}
+.js-anim .realchart.seen .ss-mk:nth-of-type(2){transition-delay:.85s}.js-anim .realchart.seen .ss-mk:nth-of-type(3){transition-delay:1s}.js-anim .realchart.seen .ss-mk:nth-of-type(4){transition-delay:1.15s}
+@media (max-width:980px){.ss-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.ss-card{padding:18px 16px}.ss-steps{grid-template-columns:1fr}.ss-fig .rc-x,.ss-fig .rc-y{font-size:27px}.ss-mk circle{r:21px}.ss-mk text{font-size:25px;transform:translateY(4px)}.ss-cta .btn{width:100%}}
+@media (max-width:760px){.foot button,.foot a{min-height:36px;display:inline-flex;align-items:center}}
+@media (prefers-reduced-motion:reduce){.js-anim .ss-area,.js-anim .ss-mk{opacity:1}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main" id="skipLink" data-t="skip">Skip to content</a>
 <nav class="nav">
 <div class="nav-in">
-<a class="brand" data-go="home" href="#">
+<a class="brand" data-go="home" href="#home">
 <svg class="mark" aria-hidden="true" width="32" height="32" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" style="fill:var(--ink)"/><path d="M16.0 7.4 L18.3 13.4 L24.7 13.8 L19.7 17.8 L21.4 24.0 L16.0 20.5 L10.6 24.0 L12.3 17.8 L7.3 13.8 L13.7 13.4Z" style="fill:var(--bg)"/></svg>
 <b data-t-html="t1"></b>
 </a>
@@ -948,8 +978,8 @@ html[dir="rtl"] .rm-seg{transform-origin:0 50%}
 <button class="btn btn-ghost btn-sm langbtn" id="langBtn" type="button">العربية</button>
 <a class="btn btn-primary btn-sm navdemo nav-long" data-t="t701" href="/demo/"></a>
 <a class="btn btn-primary btn-sm navdemo nav-short" data-t="t536" href="/demo/"></a>
-<a class="btn btn-primary btn-sm nav-long" data-go="pricing" data-t="t8" href="#"></a>
-<a class="btn btn-primary btn-sm nav-short" data-go="pricing" data-t="t702" href="#"></a>
+<a class="btn btn-primary btn-sm nav-long" data-go="pricing" data-t="t8" href="#pricing"></a>
+<a class="btn btn-primary btn-sm nav-short" data-go="pricing" data-t="t702" href="#pricing"></a>
 <button aria-label="Menu" class="menubtn" id="menubtn">
 <svg fill="none" height="18" viewbox="0 0 18 18" width="18"><path d="M2 5h14M2 9h14M2 13h14" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"></path></svg>
 </button>
@@ -960,7 +990,7 @@ html[dir="rtl"] .rm-seg{transform-origin:0 50%}
 <button class="tab" data-go="how" data-t="t547"></button>
 <a class="tab" href="/demo/" data-t="t536"></a>
 <a class="tab navlogin" data-t="t431" href="https://etlobsa7.com/app/"></a>
-<a class="btn btn-primary" data-go="pricing" data-t="t8" href="#" style="margin-top:8px"></a>
+<a class="btn btn-primary" data-go="pricing" data-t="t8" href="#pricing" style="margin-top:8px"></a>
 </div>
 </nav>
 <div class="pop" id="pop-results" hidden><div class="pop-card wide" role="dialog" aria-modal="true"><button class="pop-x" type="button" data-pop-close aria-label="Close">&times;</button><h3 data-t="t697"></h3><div class="ptablewrap"><table class="ptab">
@@ -1022,10 +1052,10 @@ html[dir="rtl"] .rm-seg{transform-origin:0 50%}
 <div data-t-html="t22"></div>
 </div>
 <div class="hero-visual">
-<a class="rx-card" data-go="proof" href="#">
-<div class="rx-top"><span class="rx-pill" data-t="t532"></span><span class="rx-big">92.9%</span></div>
+<a class="rx-card" data-go="proof" href="#proof">
+<div class="rx-top"><span class="rx-pill" data-t="t532"></span><span class="rx-big">93.3%</span></div>
 <p class="rx-cap" data-t="t533"></p>
-<svg viewBox="0 0 360 130" class="rx-mini" aria-hidden="true"><path class="rx-band" d="M8.0 97.7 L39.3 99.7 L70.5 80.9 L101.8 93.6 L133.1 92.1 L164.4 98.3 L195.6 91.8 L226.9 88.0 L258.2 92.7 L289.5 93.4 L320.7 108.1 L352.0 112.3 L352.0 50.6 L320.7 46.8 L289.5 28.5 L258.2 30.1 L226.9 26.3 L195.6 34.2 L164.4 45.7 L133.1 40.4 L101.8 45.2 L70.5 32.0 L39.3 59.3 L8.0 60.0 Z"/><path class="rx-act" d="M8.0 76.2 L39.3 52.7 L70.5 80.9 L101.8 72.3 L133.1 86.6 L164.4 68.0 L195.6 59.6 L226.9 68.7 L258.2 91.0 L289.5 85.8 L320.7 100.0 L352.0 92.3"/><path class="rx-fc" d="M8.0 78.9 L39.3 78.2 L70.5 42.6 L101.8 75.1 L133.1 68.7 L164.4 84.3 L195.6 65.2 L226.9 63.7 L258.2 71.5 L289.5 79.3 L320.7 92.8 L352.0 95.4"/></svg>
+<svg viewBox="0 0 360 130" class="rx-mini" aria-hidden="true"><path class="rx-band" d="M8.0 97.7 L39.3 99.7 L70.5 80.9 L101.8 93.6 L133.1 92.1 L164.4 98.3 L195.6 91.8 L226.9 88.0 L258.2 92.7 L289.5 93.4 L320.7 108.1 L352.0 112.3 L352.0 50.6 L320.7 46.8 L289.5 28.5 L258.2 30.1 L226.9 26.3 L195.6 34.2 L164.4 45.7 L133.1 40.4 L101.8 45.2 L70.5 32.0 L39.3 59.3 L8.0 60.0 Z"/><path class="rx-act" d="M8.0 76.2 L39.3 52.7 L70.5 80.9 L101.8 72.3 L133.1 86.6 L164.4 68.0 L195.6 59.6 L226.9 68.7 L258.2 91.0 L289.5 85.8 L320.7 100.0 L352.0 92.3"/><path class="rx-fc" d="M8.0 78.9 L39.3 78.2 L70.5 51.1 L101.8 75.8 L133.1 68.3 L164.4 83.8 L195.6 64.9 L226.9 63.7 L258.2 71.9 L289.5 79.5 L320.7 92.7 L352.0 95.5"/></svg>
 <div class="rx-key"><span><i class="k1"></i><span data-t="t534"></span></span><span><i class="k2"></i><span data-t="t535"></span></span><span><i class="k3"></i><span data-t="t643"></span></span></div>
 <span class="rx-go" data-t="t529"></span>
 </a>
@@ -1099,12 +1129,21 @@ html[dir="rtl"] .rm-seg{transform-origin:0 50%}
 <p class="rm-app" data-t-html="t750"></p></div>
 <p class="rm-note" data-t="t749"></p>
 </div></div></section>
+<section id="s-shop" class="alt"><div class="wrap">
+<div class="head mid"><p class="eyebrow" data-t="t756"></p><h2 data-t="t757"></h2><p class="lede" data-t-html="t758"></p></div>
+<div class="ss-card">
+<div class="ss-top"><div><b data-t="t759"></b><span data-t="t760"></span></div><span class="ss-tag" data-t="t768"></span></div>
+<figure class="realchart ss-fig"><figcaption class="rc-cap" data-t="t761"></figcaption><svg viewBox="0 0 780 260" role="img" aria-labelledby="ss-t"><title id="ss-t" data-t="t761"></title><rect class="ss-ram" x="478.8" y="18" width="273.2" height="194" rx="6"/><text class="rc-x ss-rt" x="615.4" y="236" text-anchor="middle" data-t="t762"></text><line class="rc-grid" x1="60" x2="752" y1="212.0" y2="212.0"/><text class="rc-y" x="52" y="216.0" text-anchor="end">0</text><line class="rc-grid" x1="60" x2="752" y1="129.3" y2="129.3"/><text class="rc-y" x="52" y="133.3" text-anchor="end">50</text><line class="rc-grid" x1="60" x2="752" y1="46.5" y2="46.5"/><text class="rc-y" x="52" y="50.5" text-anchor="end">100</text><path class="ss-area" d="M60.0 149.1 L69.1 152.4 L78.2 154.1 L87.3 155.7 L96.4 157.4 L105.5 160.7 L114.6 165.7 L123.7 165.7 L132.8 165.7 L141.9 167.3 L151.1 169.0 L160.2 169.0 L169.3 169.0 L178.4 170.6 L187.5 170.6 L196.6 172.3 L205.7 172.3 L214.8 175.6 L223.9 175.6 L233.0 177.3 L242.1 180.6 L251.2 182.2 L260.3 71.4 L269.4 74.7 L278.5 78.0 L287.6 78.0 L296.7 81.3 L305.8 82.9 L314.9 84.6 L324.1 84.6 L333.2 84.6 L342.3 84.6 L351.4 86.3 L360.5 86.3 L369.6 87.9 L378.7 89.6 L387.8 91.2 L396.9 97.8 L406.0 99.5 L415.1 101.1 L424.2 101.1 L433.3 101.1 L442.4 107.8 L451.5 46.5 L460.6 56.5 L469.7 61.4 L478.8 64.7 L487.9 71.4 L497.1 74.7 L506.2 79.6 L515.3 84.6 L524.4 87.9 L533.5 89.6 L542.6 92.9 L551.7 97.8 L560.8 97.8 L569.9 99.5 L579.0 104.5 L588.1 106.1 L597.2 106.1 L606.3 111.1 L615.4 117.7 L624.5 119.3 L633.6 127.6 L642.7 68.1 L651.8 76.3 L660.9 82.9 L670.1 89.6 L679.2 94.5 L688.3 111.1 L697.4 124.3 L706.5 134.2 L715.6 140.9 L724.7 152.4 L733.8 157.4 L742.9 173.9 L752.0 178.9 L752.0 212 L60.0 212 Z"/><path class="rc-l ss-line" d="M60.0 149.1 L69.1 152.4 L78.2 154.1 L87.3 155.7 L96.4 157.4 L105.5 160.7 L114.6 165.7 L123.7 165.7 L132.8 165.7 L141.9 167.3 L151.1 169.0 L160.2 169.0 L169.3 169.0 L178.4 170.6 L187.5 170.6 L196.6 172.3 L205.7 172.3 L214.8 175.6 L223.9 175.6 L233.0 177.3 L242.1 180.6 L251.2 182.2 L260.3 71.4 L269.4 74.7 L278.5 78.0 L287.6 78.0 L296.7 81.3 L305.8 82.9 L314.9 84.6 L324.1 84.6 L333.2 84.6 L342.3 84.6 L351.4 86.3 L360.5 86.3 L369.6 87.9 L378.7 89.6 L387.8 91.2 L396.9 97.8 L406.0 99.5 L415.1 101.1 L424.2 101.1 L433.3 101.1 L442.4 107.8 L451.5 46.5 L460.6 56.5 L469.7 61.4 L478.8 64.7 L487.9 71.4 L497.1 74.7 L506.2 79.6 L515.3 84.6 L524.4 87.9 L533.5 89.6 L542.6 92.9 L551.7 97.8 L560.8 97.8 L569.9 99.5 L579.0 104.5 L588.1 106.1 L597.2 106.1 L606.3 111.1 L615.4 117.7 L624.5 119.3 L633.6 127.6 L642.7 68.1 L651.8 76.3 L660.9 82.9 L670.1 89.6 L679.2 94.5 L688.3 111.1 L697.4 124.3 L706.5 134.2 L715.6 140.9 L724.7 152.4 L733.8 157.4 L742.9 173.9 L752.0 178.9"/><g class="ss-mk"><circle cx="90.0" cy="129.1" r="12"/><text x="90.0" y="133.6" text-anchor="middle">1</text></g><g class="ss-mk"><circle cx="251.2" cy="51.4" r="12"/><text x="251.2" y="55.9" text-anchor="middle">2</text></g><g class="ss-mk"><circle cx="478.8" cy="44.7" r="12"/><text x="478.8" y="49.2" text-anchor="middle">3</text></g><g class="ss-mk"><circle cx="752.0" cy="156.9" r="12"/><text x="752.0" y="161.4" text-anchor="middle">4</text></g></svg></figure>
+<ol class="ss-steps"><li data-t-html="t763"></li><li data-t-html="t764"></li><li data-t-html="t765"></li><li data-t-html="t766"></li></ol>
+<p class="ss-fair" data-t-html="t767"></p>
+<p class="ss-cta" data-t-html="t769"></p>
+</div></div></section>
 <div class="scrollsec" id="s-example">
 <section class="rx-hero"><div class="wrap"><p class="eyebrow" data-t="t521"></p><h1 data-t="t522"></h1><p class="lede" data-t="t523"></p><div class="rx-stats"><div class="rx-stat" data-t-html="t524"></div><div class="rx-stat" data-t-html="t525"></div><div class="rx-stat" data-t-html="t526"></div></div></div></section>
 <section class="proofsec">
 <div class="wrap">
 <div class="head"><h2 data-t="t466"></h2></div>
-<figure class="realchart"><figcaption class="rc-cap" data-t="t517"></figcaption><svg viewBox="0 0 780 290" role="img" aria-labelledby="rc-t"><title id="rc-t" data-t="t517"></title><line class="rc-grid" x1="70" x2="760" y1="250.0" y2="250.0"/><text class="rc-y" x="62" y="254.0" text-anchor="end">900</text><line class="rc-grid" x1="70" x2="760" y1="176.7" y2="176.7"/><text class="rc-y" x="62" y="180.7" text-anchor="end">1,150</text><line class="rc-grid" x1="70" x2="760" y1="103.3" y2="103.3"/><text class="rc-y" x="62" y="107.3" text-anchor="end">1,400</text><line class="rc-grid" x1="70" x2="760" y1="30.0" y2="30.0"/><text class="rc-y" x="62" y="34.0" text-anchor="end">1,650</text><text class="rc-x" x="70.0" y="272" text-anchor="middle" data-t="t505"></text><text class="rc-x" x="132.7" y="272" text-anchor="middle" data-t="t506"></text><text class="rc-x" x="195.5" y="272" text-anchor="middle" data-t="t507"></text><text class="rc-x" x="258.2" y="272" text-anchor="middle" data-t="t508"></text><text class="rc-x" x="320.9" y="272" text-anchor="middle" data-t="t509"></text><text class="rc-x" x="383.6" y="272" text-anchor="middle" data-t="t510"></text><text class="rc-x" x="446.4" y="272" text-anchor="middle" data-t="t511"></text><text class="rc-x" x="509.1" y="272" text-anchor="middle" data-t="t512"></text><text class="rc-x" x="571.8" y="272" text-anchor="middle" data-t="t513"></text><text class="rc-x" x="634.5" y="272" text-anchor="middle" data-t="t514"></text><text class="rc-x" x="697.3" y="272" text-anchor="middle" data-t="t515"></text><text class="rc-x" x="760.0" y="272" text-anchor="middle" data-t="t516"></text><path class="rc-band" d="M70.0 196.5 L132.7 200.5 L195.5 162.2 L258.2 188.0 L320.9 185.1 L383.6 197.6 L446.4 184.4 L509.1 176.7 L571.8 186.2 L634.5 187.7 L697.3 217.5 L760.0 226.1 L760.0 100.4 L697.3 92.7 L634.5 55.4 L571.8 58.7 L509.1 51.0 L446.4 67.1 L383.6 90.5 L320.9 79.6 L258.2 89.6 L195.5 62.7 L132.7 118.1 L70.0 119.7 Z"/><path class="rc-l rc-act" d="M70.0 152.6 L132.7 104.8 L195.5 162.3 L258.2 144.7 L320.9 173.7 L383.6 135.9 L446.4 118.9 L509.1 137.4 L571.8 182.8 L634.5 172.3 L697.3 201.0 L760.0 185.5"/><path class="rc-l rc-year" d="M70.0 158.1 L132.7 159.3 L195.5 112.4 L258.2 138.8 L320.9 132.4 L383.6 144.1 L446.4 125.8 L509.1 113.9 L571.8 122.4 L634.5 121.5 L697.3 155.1 L760.0 163.2"/><path class="rc-l rc-mon" d="M70.0 158.1 L132.7 156.6 L195.5 84.1 L258.2 150.4 L320.9 137.3 L383.6 169.2 L446.4 130.3 L509.1 127.1 L571.8 143.1 L634.5 159.0 L697.3 186.4 L760.0 191.7"/><circle class="rc-d-act" cx="70.0" cy="152.6" r="3.4"/><circle class="rc-d-act" cx="132.7" cy="104.8" r="3.4"/><circle class="rc-d-act" cx="195.5" cy="162.3" r="3.4"/><circle class="rc-d-act" cx="258.2" cy="144.7" r="3.4"/><circle class="rc-d-act" cx="320.9" cy="173.7" r="3.4"/><circle class="rc-d-act" cx="383.6" cy="135.9" r="3.4"/><circle class="rc-d-act" cx="446.4" cy="118.9" r="3.4"/><circle class="rc-d-act" cx="509.1" cy="137.4" r="3.4"/><circle class="rc-d-act" cx="571.8" cy="182.8" r="3.4"/><circle class="rc-d-act" cx="634.5" cy="172.3" r="3.4"/><circle class="rc-d-act" cx="697.3" cy="201.0" r="3.4"/><circle class="rc-d-act" cx="760.0" cy="185.5" r="3.4"/><circle class="rc-d-mon" cx="70.0" cy="158.1" r="3.4"/><circle class="rc-d-mon" cx="132.7" cy="156.6" r="3.4"/><circle class="rc-d-mon" cx="195.5" cy="84.1" r="3.4"/><circle class="rc-d-mon" cx="258.2" cy="150.4" r="3.4"/><circle class="rc-d-mon" cx="320.9" cy="137.3" r="3.4"/><circle class="rc-d-mon" cx="383.6" cy="169.2" r="3.4"/><circle class="rc-d-mon" cx="446.4" cy="130.3" r="3.4"/><circle class="rc-d-mon" cx="509.1" cy="127.1" r="3.4"/><circle class="rc-d-mon" cx="571.8" cy="143.1" r="3.4"/><circle class="rc-d-mon" cx="634.5" cy="159.0" r="3.4"/><circle class="rc-d-mon" cx="697.3" cy="186.4" r="3.4"/><circle class="rc-d-mon" cx="760.0" cy="191.7" r="3.4"/></svg><div class="rc-key"><span><i class="k-act"></i><span data-t="t518"></span></span><span><i class="k-year"></i><span data-t="t519"></span></span><span><i class="k-mon"></i><span data-t="t520"></span></span><span><i class="k-band"></i><span data-t="t642"></span></span></div></figure>
+<figure class="realchart"><figcaption class="rc-cap" data-t="t517"></figcaption><svg viewBox="0 0 780 290" role="img" aria-labelledby="rc-t"><title id="rc-t" data-t="t517"></title><line class="rc-grid" x1="70" x2="760" y1="250.0" y2="250.0"/><text class="rc-y" x="62" y="254.0" text-anchor="end">900</text><line class="rc-grid" x1="70" x2="760" y1="176.7" y2="176.7"/><text class="rc-y" x="62" y="180.7" text-anchor="end">1,150</text><line class="rc-grid" x1="70" x2="760" y1="103.3" y2="103.3"/><text class="rc-y" x="62" y="107.3" text-anchor="end">1,400</text><line class="rc-grid" x1="70" x2="760" y1="30.0" y2="30.0"/><text class="rc-y" x="62" y="34.0" text-anchor="end">1,650</text><text class="rc-x" x="70.0" y="272" text-anchor="middle" data-t="t505"></text><text class="rc-x" x="132.7" y="272" text-anchor="middle" data-t="t506"></text><text class="rc-x" x="195.5" y="272" text-anchor="middle" data-t="t507"></text><text class="rc-x" x="258.2" y="272" text-anchor="middle" data-t="t508"></text><text class="rc-x" x="320.9" y="272" text-anchor="middle" data-t="t509"></text><text class="rc-x" x="383.6" y="272" text-anchor="middle" data-t="t510"></text><text class="rc-x" x="446.4" y="272" text-anchor="middle" data-t="t511"></text><text class="rc-x" x="509.1" y="272" text-anchor="middle" data-t="t512"></text><text class="rc-x" x="571.8" y="272" text-anchor="middle" data-t="t513"></text><text class="rc-x" x="634.5" y="272" text-anchor="middle" data-t="t514"></text><text class="rc-x" x="697.3" y="272" text-anchor="middle" data-t="t515"></text><text class="rc-x" x="760.0" y="272" text-anchor="middle" data-t="t516"></text><path class="rc-band" d="M70.0 196.5 L132.7 200.5 L195.5 162.2 L258.2 188.0 L320.9 185.1 L383.6 197.6 L446.4 184.4 L509.1 176.7 L571.8 186.2 L634.5 187.7 L697.3 217.5 L760.0 226.1 L760.0 100.4 L697.3 92.7 L634.5 55.4 L571.8 58.7 L509.1 51.0 L446.4 67.1 L383.6 90.5 L320.9 79.6 L258.2 89.6 L195.5 62.7 L132.7 118.1 L70.0 119.7 Z"/><path class="rc-l rc-act" d="M70.0 152.6 L132.7 104.8 L195.5 162.3 L258.2 144.7 L320.9 173.7 L383.6 135.9 L446.4 118.9 L509.1 137.4 L571.8 182.8 L634.5 172.3 L697.3 201.0 L760.0 185.5"/><path class="rc-l rc-year" d="M70.0 158.1 L132.7 159.3 L195.5 112.4 L258.2 138.8 L320.9 132.4 L383.6 144.1 L446.4 125.8 L509.1 113.9 L571.8 122.4 L634.5 121.5 L697.3 155.1 L760.0 163.2"/><path class="rc-l rc-mon" d="M70.0 158.1 L132.7 156.6 L195.5 101.4 L258.2 151.9 L320.9 136.4 L383.6 168.2 L446.4 129.7 L509.1 127.3 L571.8 143.8 L634.5 159.3 L697.3 186.2 L760.0 191.9"/><circle class="rc-d-act" cx="70.0" cy="152.6" r="3.4"/><circle class="rc-d-act" cx="132.7" cy="104.8" r="3.4"/><circle class="rc-d-act" cx="195.5" cy="162.3" r="3.4"/><circle class="rc-d-act" cx="258.2" cy="144.7" r="3.4"/><circle class="rc-d-act" cx="320.9" cy="173.7" r="3.4"/><circle class="rc-d-act" cx="383.6" cy="135.9" r="3.4"/><circle class="rc-d-act" cx="446.4" cy="118.9" r="3.4"/><circle class="rc-d-act" cx="509.1" cy="137.4" r="3.4"/><circle class="rc-d-act" cx="571.8" cy="182.8" r="3.4"/><circle class="rc-d-act" cx="634.5" cy="172.3" r="3.4"/><circle class="rc-d-act" cx="697.3" cy="201.0" r="3.4"/><circle class="rc-d-act" cx="760.0" cy="185.5" r="3.4"/><circle class="rc-d-mon" cx="70.0" cy="158.1" r="3.4"/><circle class="rc-d-mon" cx="132.7" cy="156.6" r="3.4"/><circle class="rc-d-mon" cx="195.5" cy="101.4" r="3.4"/><circle class="rc-d-mon" cx="258.2" cy="151.9" r="3.4"/><circle class="rc-d-mon" cx="320.9" cy="136.4" r="3.4"/><circle class="rc-d-mon" cx="383.6" cy="168.2" r="3.4"/><circle class="rc-d-mon" cx="446.4" cy="129.7" r="3.4"/><circle class="rc-d-mon" cx="509.1" cy="127.3" r="3.4"/><circle class="rc-d-mon" cx="571.8" cy="143.8" r="3.4"/><circle class="rc-d-mon" cx="634.5" cy="159.3" r="3.4"/><circle class="rc-d-mon" cx="697.3" cy="186.2" r="3.4"/><circle class="rc-d-mon" cx="760.0" cy="191.9" r="3.4"/></svg><div class="rc-key"><span><i class="k-act"></i><span data-t="t518"></span></span><span><i class="k-year"></i><span data-t="t519"></span></span><span><i class="k-mon"></i><span data-t="t520"></span></span><span><i class="k-band"></i><span data-t="t642"></span></span></div></figure>
 <p class="rx-more"><button type="button" class="btn btn-primary" data-pop="pop-results2" data-t="t543"></button></p>
 <details class="pmore"><summary data-t="t698"></summary><p class="pnote" data-t-html="t472"></p>
 <p class="pmethod" data-t-html="t528"></p></details>
@@ -1117,7 +1156,7 @@ html[dir="rtl"] .rm-seg{transform-origin:0 50%}
 <p class="again-sub" data-t="t551"></p>
 <div class="again-case"><h3 data-t="t552"></h3><p data-t="t553"></p>
 <div class="rx-stats ag-stats"><div class="rx-stat" data-t-html="t554"></div><div class="rx-stat" data-t-html="t555"></div></div>
-<figure class="realchart rc2"><figcaption class="rc-cap" data-t="t566"></figcaption><svg viewBox="0 0 780 290" role="img"><title data-t="t566"></title><line class="rc-grid" x1="70" x2="760" y1="250.0" y2="250.0"/><text class="rc-y" x="62" y="254.0" text-anchor="end">1,200</text><line class="rc-grid" x1="70" x2="760" y1="176.7" y2="176.7"/><text class="rc-y" x="62" y="180.7" text-anchor="end">1,600</text><line class="rc-grid" x1="70" x2="760" y1="103.3" y2="103.3"/><text class="rc-y" x="62" y="107.3" text-anchor="end">2,000</text><line class="rc-grid" x1="70" x2="760" y1="30.0" y2="30.0"/><text class="rc-y" x="62" y="34.0" text-anchor="end">2,400</text><text class="rc-x" x="70.0" y="272" text-anchor="middle" data-t="t505"></text><text class="rc-x" x="132.7" y="272" text-anchor="middle" data-t="t506"></text><text class="rc-x" x="195.5" y="272" text-anchor="middle" data-t="t507"></text><text class="rc-x" x="258.2" y="272" text-anchor="middle" data-t="t508"></text><text class="rc-x" x="320.9" y="272" text-anchor="middle" data-t="t509"></text><text class="rc-x" x="383.6" y="272" text-anchor="middle" data-t="t510"></text><text class="rc-x" x="446.4" y="272" text-anchor="middle" data-t="t511"></text><text class="rc-x" x="509.1" y="272" text-anchor="middle" data-t="t512"></text><text class="rc-x" x="571.8" y="272" text-anchor="middle" data-t="t513"></text><text class="rc-x" x="634.5" y="272" text-anchor="middle" data-t="t514"></text><text class="rc-x" x="697.3" y="272" text-anchor="middle" data-t="t515"></text><text class="rc-x" x="760.0" y="272" text-anchor="middle" data-t="t516"></text><path class="rc-band" d="M70.0 165.7 L132.7 195.4 L195.5 171.6 L258.2 183.1 L320.9 176.5 L383.6 191.0 L446.4 185.3 L509.1 184.9 L571.8 195.2 L634.5 189.0 L697.3 200.8 L760.0 194.9 L760.0 52.9 L697.3 67.0 L634.5 54.7 L571.8 69.2 L509.1 60.0 L446.4 66.3 L383.6 80.1 L320.9 66.3 L258.2 81.6 L195.5 73.0 L132.7 111.1 L70.0 80.0 Z"/><path class="rc-l rc-act" d="M70.0 160.4 L132.7 187.7 L195.5 196.1 L258.2 167.5 L320.9 155.9 L383.6 225.6 L446.4 191.0 L509.1 163.5 L571.8 184.6 L634.5 130.7 L697.3 159.8 L760.0 171.9"/><path class="rc-l rc-year" d="M70.0 122.8 L132.7 153.2 L195.5 122.3 L258.2 132.3 L320.9 121.4 L383.6 135.5 L446.4 125.8 L509.1 122.4 L571.8 132.2 L634.5 121.8 L697.3 133.9 L760.0 123.9"/><path class="rc-l rc-mon" d="M70.0 122.8 L132.7 176.8 L195.5 152.0 L258.2 173.2 L320.9 153.1 L383.6 165.3 L446.4 188.3 L509.1 187.0 L571.8 181.9 L634.5 172.0 L697.3 171.3 L760.0 174.4"/><circle class="rc-d-act" cx="70.0" cy="160.4" r="3.4"/><circle class="rc-d-act" cx="132.7" cy="187.7" r="3.4"/><circle class="rc-d-act" cx="195.5" cy="196.1" r="3.4"/><circle class="rc-d-act" cx="258.2" cy="167.5" r="3.4"/><circle class="rc-d-act" cx="320.9" cy="155.9" r="3.4"/><circle class="rc-d-act" cx="383.6" cy="225.6" r="3.4"/><circle class="rc-d-act" cx="446.4" cy="191.0" r="3.4"/><circle class="rc-d-act" cx="509.1" cy="163.5" r="3.4"/><circle class="rc-d-act" cx="571.8" cy="184.6" r="3.4"/><circle class="rc-d-act" cx="634.5" cy="130.7" r="3.4"/><circle class="rc-d-act" cx="697.3" cy="159.8" r="3.4"/><circle class="rc-d-act" cx="760.0" cy="171.9" r="3.4"/><circle class="rc-d-mon" cx="70.0" cy="122.8" r="3.4"/><circle class="rc-d-mon" cx="132.7" cy="176.8" r="3.4"/><circle class="rc-d-mon" cx="195.5" cy="152.0" r="3.4"/><circle class="rc-d-mon" cx="258.2" cy="173.2" r="3.4"/><circle class="rc-d-mon" cx="320.9" cy="153.1" r="3.4"/><circle class="rc-d-mon" cx="383.6" cy="165.3" r="3.4"/><circle class="rc-d-mon" cx="446.4" cy="188.3" r="3.4"/><circle class="rc-d-mon" cx="509.1" cy="187.0" r="3.4"/><circle class="rc-d-mon" cx="571.8" cy="181.9" r="3.4"/><circle class="rc-d-mon" cx="634.5" cy="172.0" r="3.4"/><circle class="rc-d-mon" cx="697.3" cy="171.3" r="3.4"/><circle class="rc-d-mon" cx="760.0" cy="174.4" r="3.4"/></svg><div class="rc-key"><span><i class="k-act"></i><span data-t="t518"></span></span><span><i class="k-year"></i><span data-t="t641"></span></span><span><i class="k-mon"></i><span data-t="t520"></span></span><span><i class="k-band"></i><span data-t="t642"></span></span></div></figure>
+<figure class="realchart rc2"><figcaption class="rc-cap" data-t="t566"></figcaption><svg viewBox="0 0 780 290" role="img"><title data-t="t566"></title><line class="rc-grid" x1="70" x2="760" y1="250.0" y2="250.0"/><text class="rc-y" x="62" y="254.0" text-anchor="end">1,200</text><line class="rc-grid" x1="70" x2="760" y1="176.7" y2="176.7"/><text class="rc-y" x="62" y="180.7" text-anchor="end">1,600</text><line class="rc-grid" x1="70" x2="760" y1="103.3" y2="103.3"/><text class="rc-y" x="62" y="107.3" text-anchor="end">2,000</text><line class="rc-grid" x1="70" x2="760" y1="30.0" y2="30.0"/><text class="rc-y" x="62" y="34.0" text-anchor="end">2,400</text><text class="rc-x" x="70.0" y="272" text-anchor="middle" data-t="t505"></text><text class="rc-x" x="132.7" y="272" text-anchor="middle" data-t="t506"></text><text class="rc-x" x="195.5" y="272" text-anchor="middle" data-t="t507"></text><text class="rc-x" x="258.2" y="272" text-anchor="middle" data-t="t508"></text><text class="rc-x" x="320.9" y="272" text-anchor="middle" data-t="t509"></text><text class="rc-x" x="383.6" y="272" text-anchor="middle" data-t="t510"></text><text class="rc-x" x="446.4" y="272" text-anchor="middle" data-t="t511"></text><text class="rc-x" x="509.1" y="272" text-anchor="middle" data-t="t512"></text><text class="rc-x" x="571.8" y="272" text-anchor="middle" data-t="t513"></text><text class="rc-x" x="634.5" y="272" text-anchor="middle" data-t="t514"></text><text class="rc-x" x="697.3" y="272" text-anchor="middle" data-t="t515"></text><text class="rc-x" x="760.0" y="272" text-anchor="middle" data-t="t516"></text><path class="rc-band" d="M70.0 165.7 L132.7 195.4 L195.5 171.6 L258.2 183.1 L320.9 176.5 L383.6 191.0 L446.4 185.3 L509.1 184.9 L571.8 195.2 L634.5 189.0 L697.3 200.8 L760.0 194.9 L760.0 52.9 L697.3 67.0 L634.5 54.7 L571.8 69.2 L509.1 60.0 L446.4 66.3 L383.6 80.1 L320.9 66.3 L258.2 81.6 L195.5 73.0 L132.7 111.1 L70.0 80.0 Z"/><path class="rc-l rc-act" d="M70.0 160.4 L132.7 187.7 L195.5 196.1 L258.2 167.5 L320.9 155.9 L383.6 225.6 L446.4 191.0 L509.1 163.5 L571.8 184.6 L634.5 130.7 L697.3 159.8 L760.0 171.9"/><path class="rc-l rc-year" d="M70.0 122.8 L132.7 153.2 L195.5 122.3 L258.2 132.3 L320.9 121.4 L383.6 135.5 L446.4 125.8 L509.1 122.4 L571.8 132.2 L634.5 121.8 L697.3 133.9 L760.0 123.9"/><path class="rc-l rc-mon" d="M70.0 122.8 L132.7 171.6 L195.5 151.9 L258.2 173.2 L320.9 153.1 L383.6 165.3 L446.4 188.3 L509.1 187.0 L571.8 181.8 L634.5 171.1 L697.3 170.9 L760.0 174.2"/><circle class="rc-d-act" cx="70.0" cy="160.4" r="3.4"/><circle class="rc-d-act" cx="132.7" cy="187.7" r="3.4"/><circle class="rc-d-act" cx="195.5" cy="196.1" r="3.4"/><circle class="rc-d-act" cx="258.2" cy="167.5" r="3.4"/><circle class="rc-d-act" cx="320.9" cy="155.9" r="3.4"/><circle class="rc-d-act" cx="383.6" cy="225.6" r="3.4"/><circle class="rc-d-act" cx="446.4" cy="191.0" r="3.4"/><circle class="rc-d-act" cx="509.1" cy="163.5" r="3.4"/><circle class="rc-d-act" cx="571.8" cy="184.6" r="3.4"/><circle class="rc-d-act" cx="634.5" cy="130.7" r="3.4"/><circle class="rc-d-act" cx="697.3" cy="159.8" r="3.4"/><circle class="rc-d-act" cx="760.0" cy="171.9" r="3.4"/><circle class="rc-d-mon" cx="70.0" cy="122.8" r="3.4"/><circle class="rc-d-mon" cx="132.7" cy="171.6" r="3.4"/><circle class="rc-d-mon" cx="195.5" cy="151.9" r="3.4"/><circle class="rc-d-mon" cx="258.2" cy="173.2" r="3.4"/><circle class="rc-d-mon" cx="320.9" cy="153.1" r="3.4"/><circle class="rc-d-mon" cx="383.6" cy="165.3" r="3.4"/><circle class="rc-d-mon" cx="446.4" cy="188.3" r="3.4"/><circle class="rc-d-mon" cx="509.1" cy="187.0" r="3.4"/><circle class="rc-d-mon" cx="571.8" cy="181.8" r="3.4"/><circle class="rc-d-mon" cx="634.5" cy="171.1" r="3.4"/><circle class="rc-d-mon" cx="697.3" cy="170.9" r="3.4"/><circle class="rc-d-mon" cx="760.0" cy="174.2" r="3.4"/></svg><div class="rc-key"><span><i class="k-act"></i><span data-t="t518"></span></span><span><i class="k-year"></i><span data-t="t641"></span></span><span><i class="k-mon"></i><span data-t="t520"></span></span><span><i class="k-band"></i><span data-t="t642"></span></span></div></figure>
 <p class="rx-more"><button type="button" class="btn btn-primary" data-pop="pop-results" data-t="t564"></button></p>
 <p class="pmethod psrc" data-t-html="t640"></p>
 <details class="pmore"><summary data-t="t698"></summary><p class="pnote whynote" data-t-html="t646"></p><p class="pnote" data-t-html="t558"></p>
@@ -1136,7 +1175,7 @@ html[dir="rtl"] .rm-seg{transform-origin:0 50%}
 <div class="ow-txt"><p class="eyebrow" data-t="t728"></p><h2 data-t="t729"></h2>
 <ol class="ow-steps"><li data-t-html="t730"></li><li data-t-html="t731"></li><li data-t-html="t732"></li></ol>
 <p class="ow-need" data-t="t733"></p>
-<p class="ow-cta"><a class="btn btn-primary" data-go="pricing" href="#" data-t="t8"></a> <a class="btn btn-ghost" href="/demo/" data-t="t701"></a></p></div>
+<p class="ow-cta"><a class="btn btn-primary" data-go="pricing" href="#pricing" data-t="t8"></a> <a class="btn btn-ghost" href="/demo/" data-t="t701"></a></p></div>
 <figure class="ow-card" id="owCard"><figcaption><b data-t="t734"></b><span data-t="t735"></span></figcaption>
 <div class="ow-score"><b id="owScore">95.1%</b><span data-t="t736"></span></div>
 <div class="ow-cols" dir="ltr" role="img" aria-labelledby="ow-l"><span class="sr" id="ow-l" data-t="t734"></span><div class="ow-c" style="--i:0;--r:0.8419;--f:0.8826"><span class="ow-plot"><i class="ow-bar"></i><i class="ow-hid"><u>?</u></i><i class="ow-fc"></i></span><em>1,347</em><small data-t="t511"></small></div><div class="ow-c" style="--i:1;--r:0.9287;--f:0.8655"><span class="ow-plot"><i class="ow-bar"></i><i class="ow-hid"><u>?</u></i><i class="ow-fc"></i></span><em>1,486</em><small data-t="t512"></small></div><div class="ow-c" style="--i:2;--r:0.8712;--f:0.8668"><span class="ow-plot"><i class="ow-bar"></i><i class="ow-hid"><u>?</u></i><i class="ow-fc"></i></span><em>1,394</em><small data-t="t513"></small></div><div class="ow-c" style="--i:3;--r:0.8569;--f:0.8979"><span class="ow-plot"><i class="ow-bar"></i><i class="ow-hid"><u>?</u></i><i class="ow-fc"></i></span><em>1,371</em><small data-t="t514"></small></div><div class="ow-c" style="--i:4;--r:0.7506;--f:0.8231"><span class="ow-plot"><i class="ow-bar"></i><i class="ow-hid"><u>?</u></i><i class="ow-fc"></i></span><em>1,201</em><small data-t="t515"></small></div><div class="ow-c" style="--i:5;--r:0.7688;--f:0.7943"><span class="ow-plot"><i class="ow-bar"></i><i class="ow-hid"><u>?</u></i><i class="ow-fc"></i></span><em>1,230</em><small data-t="t516"></small></div></div>
@@ -1315,6 +1354,8 @@ html[dir="rtl"] .rm-seg{transform-origin:0 50%}
 <div class="ans"><p data-t="t323"></p></div></details>
 <details><summary data-t="t324"></summary>
 <div class="ans"><p data-t="t325"></p></div></details>
+<details><summary data-t="t770"></summary>
+<div class="ans"><p data-t="t771"></p></div></details>
 <details><summary data-t="t751"></summary>
 <div class="ans"><p data-t="t752"></p></div></details>
 <details><summary data-t="t753"></summary>
@@ -1565,7 +1606,7 @@ html[dir="rtl"] .rm-seg{transform-origin:0 50%}
 <button data-go="terms" data-t="t416"></button>
 <button data-go="cookies" data-t="ft_cookies"></button>
 <button data-go="refunds" data-t="ft_refunds"></button>
-<a data-t="t424" href="#" id="waFoot" rel="noopener" target="_blank"></a>
+<a data-t="t424" href="https://wa.me/201090099849" id="waFoot" rel="noopener" target="_blank"></a>
 </div>
 </div>
 <div class="fine" data-t-html="ft_biz"></div>
@@ -1579,7 +1620,7 @@ var SITE_EN = {
   t15: 'Built in Cairo for Egyptian brands',
   t16: 'Know exactly what to reorder, and when.',
   t17: 'Many small brands sell well and guess at buying. This removes the guess: how many units to order, from which supplier, on which day, for every product you sell.',
-  t18: '<a class="btn btn-primary btn-lg" data-go="pricing" href="#">Start your free trial</a>\n<a class="btn btn-primary btn-lg" href="/demo/">See the app in action</a>',
+  t18: '<a class="btn btn-primary btn-lg" data-go="pricing" href="#pricing">Start your free trial</a>\n<a class="btn btn-primary btn-lg" href="/demo/">See the app in action</a>',
   t19: 'Runs in your browser. Arabic and English included. Priced in Egyptian pounds.',
   t20: '<b>99.7%</b><small>Of real demand served from stock, on average, when 20 real store-years of Walmart sales were replayed against the app\'s orders</small>',
   t21: '<b>14 days</b><small>Free trial on Basic and Pro (5 days on Store). Card required; nothing is charged until the trial ends.</small>',
@@ -1607,10 +1648,10 @@ var SITE_EN = {
   t44: '04',
   t45: 'It hands you a purchase order you can send today',
   t46: 'Recommendations grouped by supplier, so you send one combined order, not one message per product. Products that are nearly due join the same delivery. Plus a one page dashboard: cash tied up, projected profit, and what needs action this morning.',
-  t47: '<a class="btn btn-ghost" data-go="how" href="#">See every feature explained in detail</a>',
+  t47: '<a class="btn btn-ghost" data-go="how" href="#how">See every feature explained in detail</a>',
   t54: 'Stop guessing what to buy',
   t55: 'Free trial on every plan. Charged only when it ends. Cancel any time before.',
-  t56: '<a class="btn btn-primary btn-lg" data-go="pricing" href="#">See pricing</a>',
+  t56: '<a class="btn btn-primary btn-lg" data-go="pricing" href="#pricing">See pricing</a>',
   t200: 'How it works',
   t201: 'Set up once in an afternoon. Ten minutes a week after that.',
   t202: 'No software to install, nothing to connect to your shop. You sign in with your\n          email and type in numbers you already have.',
@@ -1698,7 +1739,7 @@ var SITE_EN = {
   t719: 'Demand served from stock',
   t720: 'Orders placed in a year',
   t721: 'Average stock kept',
-  t722: '<b>127 small orders a year</b>, because every product is ordered alone when it runs low. The app keeps <b>more stock</b> on purpose, orders <b>28 times</b>, and still costs far less.',
+  t722: '<b>128 small orders a year</b>, because every product is ordered alone when it runs low. The app keeps <b>more stock</b> on purpose, orders <b>28 times</b>, and still costs far less.',
   t723: '<b>Last month is not next month.</b> You keep about <b>half as much stock again</b> as the app does, and <i>still</i> miss more sales.',
   t724: '<b>Cheap to keep, but too thin.</b> About <b>1 sale in 20</b> is lost to an empty shelf.',
   t725: '<b>The best simple rule we found.</b> The app still costs less, with <b>fewer orders</b> and <b>fewer empty shelves</b>.',
@@ -1732,6 +1773,22 @@ var SITE_EN = {
   t753: 'Does it know about Ramadan and Eid?',
   t754: 'Yes. Ramadan starts about 11 days earlier every year, so the app follows its date, not the month. With two years of sales it learns how busy Ramadan is in your shop; with less, it starts from a ready-made shape. It also gives you the last safe day to order from each supplier. One honest limit: we could only test this on made-up Ramadan seasons, because we found no public sales data from an Egyptian shop.',
   t755: 'Today is the last safe day',
+  t756: 'An Egyptian shop, step by step',
+  t757: 'From “order today” to a full shelf at Eid',
+  t758: 'Follow one kaftan in a <b>made-up</b> Cairo clothing shop. The shop and its sales are invented. <b>Every decision is the app\'s own.</b>',
+  t759: 'Embroidered kaftan',
+  t760: 'Sells for EGP 950 · the supplier needs 21 days',
+  t761: 'Kaftans on the shelf, day by day',
+  t762: 'Ramadan to Eid',
+  t763: '<b>24 December: “Order today”</b><span>38 left, so the app says order <em>67</em>. Nobody told it this product sells at Ramadan. It saw that in two years of sales: <em>97</em> sold in the month of last Eid, against <em>39</em> that January.</span>',
+  t764: '<b>14 January: the order lands</b><span>The shelf was down to <em>18</em>. Now it holds <em>85</em>. The app adds <em>40</em> more to an order this supplier was already sending.</span>',
+  t765: '<b>8 February: Ramadan starts</b><span><em>89</em> on the shelf and more on the way. The app buys in steps, <em>40</em> then <em>35</em>, so your cash is not locked in one big guess.</span>',
+  t766: '<b>10 March: Eid</b><span><em>165</em> sold, nobody turned away, <em>20</em> left. The next order, <em>56</em>, lands after the rush, so it is sized for quieter weeks.</span>',
+  t767: '<b>To be fair:</b> this shop shows <i>how</i> the app works. It does not prove that it works. For proof, the next part uses <b>real sales from real stores</b>.',
+  t768: 'Made-up example',
+  t769: '<a class="btn btn-primary" href="/demo/">Try a shop like this in the demo</a> <a class="btn btn-ghost" data-go="proof" href="#proof">See the tests on real stores</a>',
+  t770: 'Do I have to type a year of sales by hand?',
+  t771: 'No. Export your orders from Shopify or WooCommerce, or save your till\'s sales as Excel or CSV, and import the file. The app adds up how many of each product you sold each month, leaves out cancelled and refunded orders, and shows you everything before it saves. Your customers\' names, phones and addresses stay on your device. We checked it on 25,452 monthly totals from real sales, written into these file formats, and every one matched.',
   t313: 'Start 5-day free trial',
   t314: 'Free trial on every plan',
   t315: 'Card required to start. Nothing is charged until the trial ends, and you can stop it online before then.',
@@ -1766,11 +1823,11 @@ var SITE_EN = {
   t349: 'Payment received',
   t350: 'Open the app and sign in with the email you paid with: we email you a 6 digit code, and your plan is already on.',
   t351: 'Anything not right? Message us on WhatsApp and we will sort it out.',
-  t352: '<a class="btn btn-ghost" data-go="home" href="#">Back to the site</a>',
+  t352: '<a class="btn btn-ghost" data-go="home" href="#home">Back to the site</a>',
   t409: '<strong style="color:var(--ink);display:block;margin-bottom:6px">Etlob Sa7</strong>\n        Demand forecasting and purchase planning, built in Cairo for Egyptian brands.',
   t410: 'What we provide',
   t411: 'How it works',
-  t412: 'A real example',
+  t412: 'Tests on real stores',
   t413: 'Pricing',
   t414: 'FAQ',
   t415: 'Privacy policy',
@@ -1778,7 +1835,7 @@ var SITE_EN = {
   t417: 'Results on this site come from tests on real public sales data (the Walmart M5 dataset) with the assumptions stated next to them, not from audited customer accounts. This product is decision support for inventory purchasing. It does not guarantee any business outcome.',
   t424: 'WhatsApp +20 109 009 9849',
   t425: 'See the app first',
-  t428: 'Import products from Excel or CSV',
+  t428: 'Import your sales from Shopify, WooCommerce, Excel or CSV',
   t429: 'Order tracking with real delivery times',
   t430: 'Forecast accuracy report',
   t431: 'Already a subscriber? Log in',
@@ -1795,12 +1852,12 @@ var SITE_EN = {
   t631: 'A month of reordering, done right',
   t630: 'Scroll to restock the shelf',
   t641: 'App, whole year forecast made in December 2014',
-  t640: 'The same formulas were checked on all ten stores in the dataset (20 store-years), so they are not tuned to the two shown. The average of all 20: 91.8% right for the whole store each month, and 99.7% of real demand served.',
+  t640: 'The same formulas were checked on all ten stores in the dataset (20 store-years), so they are not tuned to the two shown. The average of all 20: 91.9% right for the whole store each month, and 99.7% of real demand served.',
   t642: 'Range the app gave in advance (built so about 8 in 10 months land inside)',
   t643: 'Expected range',
   t644: '<td class="pf">Expected range, each month of 2015</td><td>Low and high for each month, made Dec 2014</td><td>Real monthly sales</td><td class="pacc"><b>9 of 12 months inside</b><span class="pbar"><i style="--w:75.0%"></i></span></td>',
   t645: '<td class="pf">Expected range, each month of 2015</td><td>Low and high for each month, made Dec 2014</td><td>Real monthly sales</td><td class="pacc"><b>10 of 12 months inside</b><span class="pbar"><i style="--w:83.3%"></i></span></td>',
-  t646: '<strong>Why the year line sits above the real one.</strong> This store\'s sales fell 2.8% from 2013 to 2014, then dropped 19.3% in 2015, a fall nothing in its own history foretold. The whole-year forecast made in December came in 15.4% over the real year, and 9 of 12 real months landed inside its range. The monthly forecast corrected itself as each month\'s sales came in: month by month it was 93.1% right, and 99.8% of real demand was served from stock. Prices barely moved, and the data does not record promotions, events or weather. In a shop whose busy months repeat, such as Ramadan, Eid, school season or winter, the app learns that pattern and follows it.',
+  t646: '<strong>Why the year line sits above the real one.</strong> This store\'s sales fell 2.8% from 2013 to 2014, then dropped 19.3% in 2015, a fall nothing in its own history foretold. The whole-year forecast made in December came in 15.4% over the real year, and 9 of 12 real months landed inside its range. The monthly forecast corrected itself as each month\'s sales came in: month by month it was 92.9% right, and 99.8% of real demand was served from stock. Prices barely moved, and the data does not record promotions, events or weather. In a shop whose busy months repeat, such as Ramadan, Eid, school season or winter, the app learns that pattern and follows it.',
   t647: 'It learns your shop',
   t648: 'It learns from your own shop as you use it.',
   t649: '<b>Your seasons</b><span>Give it two years of sales and it finds each product\'s own busy and quiet months, and leans on it only as much as your two years agree.</span>',
@@ -1811,12 +1868,12 @@ var SITE_EN = {
   t655: '<td class="pf">Gross profit for 2015</td><td>21,500 USD</td><td>20,300 USD</td><td class="pacc"><b>94.1%</b><span class="pbar"><i style="--w:94.1%"></i></span></td>',
   t684: 'Hi, I have a question about Etlob Sa7.',
   t682: 'Every Sunday morning, an email with what to order this week, what is coming up, and what the app has learned about your shop, made from your saved data. It comes with the Pro and Store plans. Turn it off in Settings or from the link in the email.',
-  t696: 'When this week\'s orders cost more than the cash you have, it picks which units to buy so the money goes where it protects the most profit until the next order can arrive, and puts those quantities straight into your supplier messages. On two real Walmart years it lost 69% and 74% less profit than buying the most urgent orders in full. It is part of the Store plan.',
+  t696: 'When this week\'s orders cost more than the cash you have, it picks which units to buy so the money goes where it protects the most profit until the next order can arrive, and puts those quantities straight into your supplier messages. On two real Walmart years it lost 63% and 77% less profit than buying the most urgent orders in full. It is part of the Store plan.',
   t695: 'What does the budget plan do?',
   t694: 'Method: each Sunday the shop had 80% of the average weekly cash the app spends with no limit, and unspent cash carried to the next week. The budget plan was compared with buying the most urgent orders in full (order today first, then revenue class, then value) and with cutting every order by the same share. Profit lost is the margin on sales missed for lack of stock. Cash plan: the prediction made at the start of each month of 2015 against what the orders really cost. Averages of 10 runs, same products, suppliers and costs as tests 1 and 2, and all 20 store-years with 3 runs each.',
-  t693: '<strong>Plainly:</strong> with cash short, cutting every order by the same share also does better than buying the most urgent first. Against that, the budget plan lost 48% less profit in California and 63% less in Wisconsin. Across all 20 store-years it lost 73% less profit than most urgent first and 65% less than cutting evenly. It is not magic: with 80% of the cash, 95.3% of demand was served in California and 94.9% in Wisconsin, against 99.8% and 99.4% with full cash. The cash plan is strongest for the 3-month total and next month (84% right in Wisconsin, 82% in California); months 2 and 3 on their own were 72% and 68% right in Wisconsin, 68% and 65% in California.',
-  t691: '<b>89% to 91%</b><span>How close the app\'s estimate of the next 3 months of stock spending came to what was really spent</span>',
-  t689: '<b>69% to 74%</b><span>Less profit lost to empty shelves when cash covered only 80% of the orders, compared with buying the most urgent orders first</span>',
+  t693: '<strong>Plainly:</strong> with cash short, cutting every order by the same share also does better than buying the most urgent first. Against that, the budget plan lost 45% less profit in California and 68% less in Wisconsin. Across all 20 store-years it lost 72% less profit than most urgent first and 63% less than cutting evenly. It is not magic: with 80% of the cash, 94.3% of demand was served in California and 95.7% in Wisconsin, against 99.8% and 99.4% with full cash. The cash plan is strongest for the 3-month total and next month (79% right in Wisconsin, 82% in California); months 2 and 3 on their own were 61% and 74% right in Wisconsin, 77% and 73% in California.',
+  t691: '<b>90% to 92%</b><span>How close the app\'s estimate of the next 3 months of stock spending came to what was really spent</span>',
+  t689: '<b>63% to 77%</b><span>Less profit lost to empty shelves when cash covered only 80% of the orders, compared with buying the most urgent orders first</span>',
   t688: 'Same method: the app saw 2013 and 2014 only, then ran through the real 2015 with less cash than its orders needed.',
   t687: 'Test 3: the Store tools, on the same two Walmart years',
   t686: 'Cash needed for stock, next 3 months',
@@ -1847,23 +1904,23 @@ var SITE_EN = {
   t658: 'Save 17%',
   t657: 'Yearly',
   t656: 'Monthly',
-  t654: '<td class="pf">Profit at risk</td><td>132 USD</td><td>215 USD</td><td class="pacc"><b>68.1% (each run scored on its own)</b><span class="pbar"><i style="--w:68.1%"></i></span></td>',
+  t654: '<td class="pf">Profit at risk</td><td>163 USD</td><td>163 USD</td><td class="pacc"><b>78.3% (each run scored on its own)</b><span class="pbar"><i style="--w:78.3%"></i></span></td>',
   t582: '<td class="pf">Revenue for 2015</td><td>47,700 USD</td><td>45,100 USD</td><td class="pacc"><b>94.1%</b><span class="pbar"><i style="--w:94.1%"></i></span></td>',
-  t581: '<td class="pf">Days of cover</td><td>How long current stock will last</td><td>How long it really lasted</td><td class="pacc lo"><b>63.8%</b><span class="pbar"><i style="--w:63.8%"></i></span></td>',
-  t580: '<td class="pf">When each product needs reordering</td><td>The week stock reaches its reorder point, up to 2 weeks ahead</td><td>The week it really did</td><td class="pacc"><b>94.6% within a week (3 to 4 weeks ahead: 72.8%)</b><span class="pbar"><i style="--w:94.6%"></i></span></td>',
-  t579: '<td class="pf">Each product, month by month</td><td>Next month for each of 40 products</td><td>What each really sold</td><td class="pacc"><b>70.1% (3 month average: 67.2%)</b><span class="pbar"><i style="--w:70.1%"></i></span></td>',
+  t581: '<td class="pf">Days of cover</td><td>How long current stock will last</td><td>How long it really lasted</td><td class="pacc lo"><b>63.9%</b><span class="pbar"><i style="--w:63.9%"></i></span></td>',
+  t580: '<td class="pf">When each product needs reordering</td><td>The week stock reaches its reorder point, up to 2 weeks ahead</td><td>The week it really did</td><td class="pacc"><b>91.6% within a week (3 to 4 weeks ahead: 72.6%)</b><span class="pbar"><i style="--w:91.6%"></i></span></td>',
+  t579: '<td class="pf">Each product, month by month</td><td>Next month for each of 40 products</td><td>What each really sold</td><td class="pacc"><b>70.3% (3 month average: 67.2%)</b><span class="pbar"><i style="--w:70.3%"></i></span></td>',
   t578: '<td class="pf">Whole year forecast, made Dec 2014</td><td>15,412 units</td><td>14,646 units</td><td class="pacc"><b>94.8%</b><span class="pbar"><i style="--w:94.8%"></i></span></td>',
   t577: '<td class="pf">Revenue ranking A, B, C</td><td>Class from 2014</td><td>Class on real 2015 revenue</td><td class="pacc"><b>80%</b><span class="pbar"><i style="--w:80.0%"></i></span></td>',
   t576: '<td class="pf">Predictability X, Y, Z</td><td>Class from 2014</td><td>Class on real 2015 sales</td><td class="pacc lo"><b>47.5% exact, 95% within one class</b><span class="pbar"><i style="--w:47.5%"></i></span></td>',
-  t575: '<td class="pf">Safety stock promise</td><td>95% of order cycles without running out</td><td>98.0% of cycles</td><td class="pacc"><b>Kept: 98.0% (target 95%)</b><span class="pbar"><i style="--w:98.0%"></i></span></td>',
+  t575: '<td class="pf">Safety stock promise</td><td>95% of order cycles without running out</td><td>98.1% of cycles</td><td class="pacc"><b>Kept: 98.1% (target 95%)</b><span class="pbar"><i style="--w:98.1%"></i></span></td>',
   t574: '<td class="pf">Cash flow and carton rounding</td><td>Payments due, and order sizes</td><td>Payments made, supplier rules</td><td class="pacc"><b>100%</b><span class="pbar"><i style="--w:100.0%"></i></span></td>',
-  t573: '<td class="pf">Yearly cost of running stock</td><td>2,300 USD</td><td>2,200 USD</td><td class="pacc"><b>96.5%</b><span class="pbar"><i style="--w:96.5%"></i></span></td>',
+  t573: '<td class="pf">Yearly cost of running stock</td><td>2,300 USD</td><td>2,300 USD</td><td class="pacc"><b>97.8%</b><span class="pbar"><i style="--w:97.8%"></i></span></td>',
   t571: '<td class="pf">Supplier delivery times, learned</td><td>Learned from recorded deliveries</td><td>Each supplier\'s real average</td><td class="pacc"><b>94.8%</b><span class="pbar"><i style="--w:94.8%"></i></span></td>',
   t570: '<td class="pf">Dead stock flags</td><td>Product has stopped selling</td><td>One product went quiet for five months and was flagged; it then started selling again</td><td class="pacc lo"><b>1 false alarm</b><span class="pbar"><i style="--w:0%"></i></span></td>',
-  t704: '<td class="pf">"Too much stock" warnings</td><td>More than 4 months of stock</td><td>It really would have lasted that long</td><td class="pacc"><b>76.7%</b><span class="pbar"><i style="--w:76.7%"></i></span></td>',
+  t704: '<td class="pf">"Too much stock" warnings</td><td>More than 4 months of stock</td><td>It really would have lasted that long</td><td class="pacc"><b>88.9%</b><span class="pbar"><i style="--w:88.9%"></i></span></td>',
   t569: '<td class="pf">"Stock is healthy" calls</td><td>No need to order this week</td><td>Stock lasted until a delivery could arrive</td><td class="pacc"><b>99.1%</b><span class="pbar"><i style="--w:99.1%"></i></span></td>',
   t568: '<td class="pf">Customers served from stock</td><td>Order what the app says</td><td>Share of real demand served</td><td class="pacc"><b>99.4%</b><span class="pbar"><i style="--w:99.4%"></i></span></td>',
-  t567: '<td class="pf">Store sales, month by month</td><td>Next month, updated monthly</td><td>Real monthly sales</td><td class="pacc"><b>92.9% (same month last year: 88.1%)</b><span class="pbar"><i style="--w:92.9%"></i></span></td>',
+  t567: '<td class="pf">Store sales, month by month</td><td>Next month, updated monthly</td><td>Real monthly sales</td><td class="pacc"><b>93.3% (same month last year: 88.1%)</b><span class="pbar"><i style="--w:93.3%"></i></span></td>',
   t566: 'Units sold per month, 40 products, 2015',
   t697: 'Test 2: Walmart store CA_3, California, full results',
   t699: 'Up to 10 suppliers',
@@ -1871,9 +1928,9 @@ var SITE_EN = {
   t565: 'Test 1: Walmart store WI_2, Wisconsin, full results',
   t564: 'See all results for test 2',
   t559: 'Source: M5 Forecasting Accuracy competition data, store CA_3 (California): Makridakis, Spiliotis and Assimakopoulos, University of Nicosia (M Open Forecasting Center), with data provided by Walmart; Kaggle, 2020, <a href="https://www.kaggle.com/c/m5-forecasting-accuracy" target="_blank" rel="noopener">kaggle.com/c/m5-forecasting-accuracy</a>. Method paper: <a href="https://doi.org/10.1016/j.ijforecast.2021.11.013" target="_blank" rel="noopener">International Journal of Forecasting, 2022</a>. Copy used: the <a href="https://github.com/Nixtla/m5-forecasts" target="_blank" rel="noopener">Nixtla public mirror</a>. Used under the Kaggle competition rules: only results are shown here, never the raw data. Same method as test 1. Not affiliated with or endorsed by Walmart.',
-  t558: '<strong>Where it falls short.</strong> The whole-year forecast is the weakest headline here at 84.6%. Six results are under 80%: profit at risk (73.1%), each product month by month (72.7%, the same as a three month average at 72.8%, because single products sell in lumps), days of cover (68.6%), revenue ranking (67.5%), the predictability class (62.5% exact, 92.5% within one class) and whether a product grows or shrinks next year (50%, a coin toss, so the app shows it as last year\'s direction, not a promise). For the whole store month by month the app beat repeating last year here (93.1% against 76.2%), in Wisconsin (92.9% against 88.1%), and across all 20 store-years (91.8% against 80.9%).',
+  t558: '<strong>Where it falls short.</strong> The whole-year forecast is the weakest headline here at 84.6%. Six results are under 80%: profit at risk (79.3%), each product month by month (72.5%, the same as a three month average at 72.8%, because single products sell in lumps), days of cover (68.6%), revenue ranking (67.5%), the predictability class (62.5% exact, 92.5% within one class) and whether a product grows or shrinks next year (50%, a coin toss, so the app shows it as last year\'s direction, not a promise). For the whole store month by month the app beat repeating last year here (92.9% against 76.2%), in Wisconsin (93.3% against 88.1%), and across all 20 store-years (91.9% against 80.9%).',
   t555: '<b>99.8%</b><span>Of real demand served from stock, when a real Walmart store\'s sales were replayed against the app\'s orders</span>',
-  t554: '<b>93.1%</b><span>How close the app\'s forecast came to what the store really sold, each month of 2015</span>',
+  t554: '<b>92.9%</b><span>How close the app\'s forecast came to what the store really sold, each month of 2015</span>',
   t553: 'Real daily sales of 40 hobby and household products from Walmart store CA_3 in California: same public dataset and years, but a different store, state and climate. The app saw only 2013 and 2014, then planned 2015, exactly as in test 1.',
   t552: 'Test 2: a Walmart store in California',
   t551: 'A different store in a different state, then the Store tools.',
@@ -1889,16 +1946,16 @@ var SITE_EN = {
   t534: 'What really sold',
   t533: 'How close the app\'s forecasts came to real sales, month by month, on a real Walmart store in 2015',
   t532: 'Real store, real year',
-  t531: '<a class="btn btn-primary" data-go="proof" href="#">See the real example</a>',
-  t530: 'We gave the app two real years of a Walmart store\'s sales and it predicted the third: 10 of 12 months landed inside the range it gave in advance, and month by month it was 92.9% accurate for the whole store.',
+  t531: '<a class="btn btn-primary" data-go="proof" href="#proof">See the tests on real stores</a>',
+  t530: 'We gave the app two real years of a Walmart store\'s sales and it predicted the third: 10 of 12 months landed inside the range it gave in advance, and month by month it was 93.3% accurate for the whole store.',
   t529: 'See it work on a real store',
   t528: 'Source: M5 Forecasting Accuracy competition data, store WI_2 (Wisconsin): Makridakis, Spiliotis and Assimakopoulos, University of Nicosia (M Open Forecasting Center), with data provided by Walmart; Kaggle, 2020, <a href="https://www.kaggle.com/c/m5-forecasting-accuracy" target="_blank" rel="noopener">kaggle.com/c/m5-forecasting-accuracy</a>. Method paper: <a href="https://doi.org/10.1016/j.ijforecast.2021.11.013" target="_blank" rel="noopener">International Journal of Forecasting, 2022</a>. Copy used: the <a href="https://github.com/Nixtla/m5-forecasts" target="_blank" rel="noopener">Nixtla public mirror</a>. Used under the Kaggle competition rules: only results are shown here, never the raw data. Not affiliated with or endorsed by Walmart.',
   t526: '<b>99.4%</b><span>Of real demand served from stock, when a real Walmart store\'s sales were replayed against the app\'s orders</span>',
   t525: '<b>10 of 12</b><span>Months where real sales landed inside the low-to-high range the app gave a year in advance</span>',
-  t524: '<b>92.9%</b><span>How close the app\'s forecast came to what the store really sold, each month of 2015</span>',
+  t524: '<b>93.3%</b><span>How close the app\'s forecast came to what the store really sold, each month of 2015</span>',
   t523: 'Real daily sales from a Walmart store in Wisconsin, from the public M5 dataset. The app saw only 2013 and 2014, then planned 2015.',
   t522: 'We gave the app a real store\'s past. It predicted the next year.',
-  t521: 'A real example',
+  t521: 'How we tested it',
   t520: 'App, next month, updated each month',
   t519: 'App, whole year forecast made in December 2014',
   t518: 'What the store really sold',
@@ -1920,23 +1977,23 @@ var SITE_EN = {
   t469: 'App predicted',
   t470: 'Actually happened',
   t471: 'How close the prediction was (100% = exact)',
-  t472: '<strong>Plainly:</strong> these stay under 80%: each product month by month (70.1%, a little better than a three month average at 67.2%, because single products sell in lumps), "too much stock" warnings (76.7%), profit at risk (68.1%, on a small amount of about 215 USD a year), days of cover (63.8%), growing or shrinking (62.5%) and the predictability class (47.5% exact, 95% within one class). This store\'s sales fell 9.3% from 2013 to 2014, then fell another 10.6% in 2015. The app expected the fall to slow, so its whole year forecast came in 5.2% over the real year; 10 of 12 months still landed inside its range and 99.4% of real demand was served from stock. One product went quiet for five months, was flagged as dead stock, and then started selling again.',
+  t472: '<strong>Plainly:</strong> these stay under 80%: each product month by month (70.3%, a little better than a three month average at 67.2%, because single products sell in lumps), profit at risk (78.3%, on a small amount of about 163 USD a year), days of cover (63.9%), growing or shrinking (62.5%) and the predictability class (47.5% exact, 95% within one class). This store\'s sales fell 9.3% from 2013 to 2014, then fell another 10.6% in 2015. The app expected the fall to slow, so its whole year forecast came in 5.2% over the real year; 10 of 12 months still landed inside its range and 99.4% of real demand was served from stock. One product went quiet for five months, was flagged as dead stock, and then started selling again.',
   t473: 'Method: the same as test 1. The app was given 2013 and 2014 only, then used week by week through 2015, with 40 hobby and household products picked at random (fixed seed) from those that sold in every month of 2013 and 2014, three assumed suppliers (7, 14 and 21 days, with random delays) and a cost of 55% of shelf price. Averages of 40 runs, each run scored on its own. Results are in US dollars.',
   t474: '<td class="pf">Whole year forecast, made Dec 2014</td><td>22,321 units</td><td>19,339 units</td><td class="pacc"><b>84.6%</b><span class="pbar"><i style="--w:84.6%"></i></span></td>',
-  t475: '<td class="pf">Store sales, month by month</td><td>Next month, updated monthly</td><td>Real monthly sales</td><td class="pacc"><b>93.1% (same month last year: 76.2%)</b><span class="pbar"><i style="--w:93.1%"></i></span></td>',
+  t475: '<td class="pf">Store sales, month by month</td><td>Next month, updated monthly</td><td>Real monthly sales</td><td class="pacc"><b>92.9% (same month last year: 76.2%)</b><span class="pbar"><i style="--w:92.9%"></i></span></td>',
   t476: '<td class="pf">Customers served from stock</td><td>Order what the app says</td><td>Share of real demand served</td><td class="pacc"><b>99.8%</b><span class="pbar"><i style="--w:99.8%"></i></span></td>',
   t477: '<td class="pf">"Stock is healthy" calls</td><td>No need to order this week</td><td>Stock lasted until a delivery could arrive</td><td class="pacc"><b>99.7%</b><span class="pbar"><i style="--w:99.7%"></i></span></td>',
-  t478: '<td class="pf">When each product needs reordering</td><td>The week stock reaches its reorder point, up to 2 weeks ahead</td><td>The week it really did</td><td class="pacc"><b>95.0% within a week (3 to 4 weeks ahead: 64.1%)</b><span class="pbar"><i style="--w:95.0%"></i></span></td>',
-  t479: '<td class="pf">Yearly cost of running stock</td><td>3,300 USD</td><td>3,300 USD</td><td class="pacc"><b>99.2%</b><span class="pbar"><i style="--w:99.2%"></i></span></td>',
-  t480: '<td class="pf">Profit at risk</td><td>366 USD</td><td>324 USD</td><td class="pacc"><b>73.1% (each run scored on its own)</b><span class="pbar"><i style="--w:73.1%"></i></span></td>',
-  t482: '<td class="pf">Supplier delivery times, learned</td><td>Learned from recorded deliveries</td><td>Each supplier\'s real average</td><td class="pacc"><b>95.3%</b><span class="pbar"><i style="--w:95.3%"></i></span></td>',
+  t478: '<td class="pf">When each product needs reordering</td><td>The week stock reaches its reorder point, up to 2 weeks ahead</td><td>The week it really did</td><td class="pacc"><b>95.9% within a week (3 to 4 weeks ahead: 60.7%)</b><span class="pbar"><i style="--w:95.9%"></i></span></td>',
+  t479: '<td class="pf">Yearly cost of running stock</td><td>3,300 USD</td><td>3,300 USD</td><td class="pacc"><b>99.3%</b><span class="pbar"><i style="--w:99.3%"></i></span></td>',
+  t480: '<td class="pf">Profit at risk</td><td>353 USD</td><td>405 USD</td><td class="pacc"><b>79.3% (each run scored on its own)</b><span class="pbar"><i style="--w:79.3%"></i></span></td>',
+  t482: '<td class="pf">Supplier delivery times, learned</td><td>Learned from recorded deliveries</td><td>Each supplier\'s real average</td><td class="pacc"><b>95.6%</b><span class="pbar"><i style="--w:95.6%"></i></span></td>',
   t483: '<td class="pf">Dead stock flags</td><td>Product has stopped selling</td><td>It stayed stopped</td><td class="pacc"><b>100%</b><span class="pbar"><i style="--w:100.0%"></i></span></td>',
-  t705: '<td class="pf">"Too much stock" warnings</td><td>More than 4 months of stock</td><td>It really would have lasted that long</td><td class="pacc"><b>100%</b><span class="pbar"><i style="--w:100.0%"></i></span></td>',
+  t705: '<td class="pf">"Too much stock" warnings</td><td>More than 4 months of stock</td><td>It really would have lasted that long</td><td class="pacc"><b>99.9%</b><span class="pbar"><i style="--w:99.9%"></i></span></td>',
   t484: '<td class="pf">Revenue for 2015</td><td>92,200 USD</td><td>77,000 USD</td><td class="pacc"><b>80.3%</b><span class="pbar"><i style="--w:80.3%"></i></span></td>',
   t485: '<td class="pf">Gross profit for 2015</td><td>41,500 USD</td><td>34,700 USD</td><td class="pacc"><b>80.3%</b><span class="pbar"><i style="--w:80.3%"></i></span></td>',
-  t486: '<td class="pf">Safety stock promise</td><td>95% of order cycles without running out</td><td>99.4% of cycles</td><td class="pacc"><b>Kept: 99.4% (target 95%)</b><span class="pbar"><i style="--w:99.4%"></i></span></td>',
+  t486: '<td class="pf">Safety stock promise</td><td>95% of order cycles without running out</td><td>99.3% of cycles</td><td class="pacc"><b>Kept: 99.3% (target 95%)</b><span class="pbar"><i style="--w:99.3%"></i></span></td>',
   t487: '<td class="pf">Cash flow and carton rounding</td><td>Payments due, and order sizes</td><td>Payments made, supplier rules</td><td class="pacc"><b>100%</b><span class="pbar"><i style="--w:100.0%"></i></span></td>',
-  t488: '<td class="pf">Each product, month by month</td><td>Next month for each of 40 products</td><td>What each really sold</td><td class="pacc"><b>72.7% (3 month average: 72.8%)</b><span class="pbar"><i style="--w:72.7%"></i></span></td>',
+  t488: '<td class="pf">Each product, month by month</td><td>Next month for each of 40 products</td><td>What each really sold</td><td class="pacc"><b>72.5% (3 month average: 72.8%)</b><span class="pbar"><i style="--w:72.5%"></i></span></td>',
   t489: '<td class="pf">Revenue ranking A, B, C</td><td>Class from 2014</td><td>Class on real 2015 revenue</td><td class="pacc"><b>67.5%</b><span class="pbar"><i style="--w:67.5%"></i></span></td>',
   t490: '<td class="pf">Predictability X, Y, Z</td><td>Class from 2014</td><td>Class on real 2015 sales</td><td class="pacc lo"><b>62.5% exact, 92.5% within one class</b><span class="pbar"><i style="--w:62.5%"></i></span></td>',
   t491: '<td class="pf">Days of cover</td><td>How long current stock will last</td><td>How long it really lasted</td><td class="pacc"><b>68.6%</b><span class="pbar"><i style="--w:68.6%"></i></span></td>',
@@ -2052,7 +2109,7 @@ var SITE_EN = {
   t15: 'اتصنع في القاهرة',
   t16: 'اعرف بالظبط تطلب إيه، وإمتى.',
   t17: 'محلات صغيرة كتير شاطرة في البيع وبتخمن في الشراء. الأداة دي بتشيل التخمين: تطلب كام قطعة، من أي مورد، في أنهي يوم، لكل منتج بتبيعه.',
-  t18: '<a class="btn btn-primary btn-lg" data-go="pricing" href="#">ابدأ تجربتك المجانية</a>\n<a class="btn btn-primary btn-lg" href="/demo/">اتفرج على الأداة</a>',
+  t18: '<a class="btn btn-primary btn-lg" data-go="pricing" href="#pricing">ابدأ تجربتك المجانية</a>\n<a class="btn btn-primary btn-lg" href="/demo/">اتفرج على الأداة</a>',
   t19: 'بيشتغل في المتصفح. عربي وإنجليزي مع بعض. بالجنيه المصري.',
   t20: '<b>99.7%</b><small>من الطلب الحقيقي اتلبى من المخزون في المتوسط، في محاكاة على 20 سنة مبيعات حقيقية من فروع وول مارت بطلبات الأداة</small>',
   t21: '<b>14 يوم</b><small>تجربة مجانية على الأساسية وPro (5 أيام على Store). محتاج كارت، ومفيش خصم لحد ما التجربة تخلص.</small>',
@@ -2080,10 +2137,10 @@ var SITE_EN = {
   t44: '04',
   t45: 'بيديك طلبية جاهزة تبعتها النهارده',
   t46: 'التوصيات متجمعة حسب المورد، فتبعت طلبية واحدة مجمعة بدل رسالة لكل منتج. واللي قرب ميعاده بينضم لنفس التوصيلة. وكمان لوحة متابعة في صفحة واحدة: الفلوس المجمدة، الربح المتوقع، واللي محتاج تتصرف فيه النهارده.',
-  t47: '<a class="btn btn-ghost" data-go="how" href="#">شوف كل ميزة بالتفصيل</a>',
+  t47: '<a class="btn btn-ghost" data-go="how" href="#how">شوف كل ميزة بالتفصيل</a>',
   t54: 'بلاش تخمين اللي هتشتريه',
   t55: 'تجربة مجانية على كل باقة. الخصم بس لما تخلص. تقدر تلغي قبلها في أي وقت.',
-  t56: '<a class="btn btn-primary btn-lg" data-go="pricing" href="#">شوف الأسعار</a>',
+  t56: '<a class="btn btn-primary btn-lg" data-go="pricing" href="#pricing">شوف الأسعار</a>',
   t200: 'إزاي بيشتغل',
   t201: 'تظبطه مرة واحدة في نص يوم. عشر دقايق في الأسبوع بعد كده.',
   t202: 'من غير تثبيت أي برنامج، ومن غير ما يترابط بمحلك. تسجل دخول بإيميلك وتكتب أرقام عندك بالفعل.',
@@ -2171,7 +2228,7 @@ var SITE_EN = {
   t719: 'طلب اتلبى من المخزون',
   t720: 'طلبات في السنة',
   t721: 'متوسط البضاعة اللي عندك',
-  t722: '<b>127 طلب صغير في السنة</b>، لأن كل منتج بيتطلب لوحده لما يقرب يخلص. الأداة بتخلي عندك <b>بضاعة أكتر</b> عن قصد، وبتطلب <b>28 مرة</b> بس، وبرضه أرخص بكتير.',
+  t722: '<b>128 طلب صغير في السنة</b>، لأن كل منتج بيتطلب لوحده لما يقرب يخلص. الأداة بتخلي عندك <b>بضاعة أكتر</b> عن قصد، وبتطلب <b>28 مرة</b> بس، وبرضه أرخص بكتير.',
   t723: '<b>الشهر اللي فات مش الشهر الجاي.</b> بتخزن بضاعة أكتر من الأداة بحوالي <b>النص</b>، و<i>برضه</i> بتضيع مبيعات أكتر.',
   t724: '<b>رخيصة في التخزين بس قليلة.</b> حوالي <b>بيعة من كل 20</b> بتضيع علشان الرف فاضي.',
   t725: '<b>دي أحسن طريقة بسيطة لقيناها.</b> والأداة برضه أرخص، بـ <b>طلبات أقل</b> و<b>رفوف فاضية أقل</b>.',
@@ -2205,6 +2262,22 @@ var SITE_EN = {
   t753: 'بتعمل حساب رمضان والعيد؟',
   t754: 'آه. رمضان بييجي بدري حوالي 11 يوم كل سنة، فالأداة بتمشي ورا ميعاده مش ورا الشهر. لو عندك مبيعات سنتين بتتعلم رمضان بيزود عندك قد إيه، ولو أقل بتبدأ من شكل جاهز. وكمان بتقولك آخر يوم آمن تطلب فيه من كل مورد. وبصراحة: قدرنا نجرب ده على مواسم رمضان متألفة بس، لأننا ملقيناش بيانات مبيعات منشورة لمحل مصري.',
   t755: 'النهارده آخر يوم آمن',
+  t756: 'محل مصري، خطوة بخطوة',
+  t757: 'من «اطلب النهارده» لرف مليان في العيد',
+  t758: 'امشي مع قفطان واحد في محل هدوم في القاهرة <b>إحنا مألفينه</b>. المحل ومبيعاته مش حقيقيين. <b>بس كل قرار هو قرار الأداة نفسها.</b>',
+  t759: 'قفطان مطرز',
+  t760: 'بيتباع بـ 950 جنيه · المورد محتاج 21 يوم',
+  t761: 'القفاطين على الرف، يوم بيوم',
+  t762: 'من رمضان للعيد',
+  t763: '<b>24 ديسمبر: «اطلب النهارده»</b><span>فاضل 38، فالأداة بتقول اطلب <em>67</em>. محدش قالها إن المنتج ده بيتباع في رمضان. هي شافت ده في مبيعات سنتين: <em>97</em> اتباعوا في شهر العيد اللي فات، قصاد <em>39</em> في يناير.</span>',
+  t764: '<b>14 يناير: الطلبية وصلت</b><span>الرف كان نزل لـ <em>18</em>. دلوقتي عليه <em>85</em>. والأداة بتزود <em>40</em> كمان على طلبية المورد ده كان باعتها كده كده.</span>',
+  t765: '<b>8 فبراير: رمضان بدأ</b><span><em>89</em> على الرف وفي كمان في الطريق. الأداة بتشتري على خطوات، <em>40</em> وبعدين <em>35</em>، علشان فلوسك ماتتحبسش في تخمين واحد كبير.</span>',
+  t766: '<b>10 مارس: العيد</b><span><em>165</em> اتباعوا، ومفيش زبون رجع فاضي، وفاضل <em>20</em>. والطلبية الجاية، <em>56</em>، هتوصل بعد الزحمة، فمحسوبة على أسابيع أهدى.</span>',
+  t767: '<b>وبصراحة:</b> المحل ده بيوريك الأداة بتشتغل <i>إزاي</i>. مش دليل إنها بتشتغل. الدليل في الجزء اللي بعده: <b>مبيعات حقيقية من محلات حقيقية</b>.',
+  t768: 'مثال من تأليفنا',
+  t769: '<a class="btn btn-primary" href="/demo/">جرب محل زي ده في العرض التجريبي</a> <a class="btn btn-ghost" data-go="proof" href="#proof">شوف التجارب على محلات حقيقية</a>',
+  t770: 'لازم أكتب مبيعات سنة بإيدي؟',
+  t771: 'لأ. نزّل ملف الطلبات من Shopify أو WooCommerce، أو احفظ مبيعات الكاشير Excel أو CSV، واستورد الملف. الأداة بتجمع بعت كام قطعة من كل منتج في كل شهر، وبتشيل الطلبات الملغية والمرتجعة، وبتوريك كل حاجة قبل ما تحفظ. أسامي زباينك وتليفوناتهم وعناوينهم بتفضل على جهازك. جربناها على 25,452 إجمالي شهري من مبيعات حقيقية مكتوبة بشكل الملفات دي، وكلهم طلعوا مظبوطين.',
   t313: 'ابدأ تجربة مجانية 5 أيام',
   t314: 'تجربة مجانية على كل باقة',
   t315: 'محتاج كارت علشان تبدأ. مفيش أي خصم لحد ما التجربة تخلص، وتقدر توقفها أونلاين قبلها.',
@@ -2239,11 +2312,11 @@ var SITE_EN = {
   t349: 'الدفع اتم',
   t350: 'افتح الأداة وسجل دخول بالإيميل اللي دفعت بيه: هنبعتلك كود من 6 أرقام، وباقتك شغالة بالفعل.',
   t351: 'في حاجة مش مظبوطة؟ ابعتلنا على واتساب وإحنا نظبطها.',
-  t352: '<a class="btn btn-ghost" data-go="home" href="#">ارجع للموقع</a>',
+  t352: '<a class="btn btn-ghost" data-go="home" href="#home">ارجع للموقع</a>',
   t409: '<strong style="color:var(--ink);display:block;margin-bottom:6px">اطلب صح</strong>\n        تخطيط الطلب والشراء، اتصنع في القاهرة لماركات مصرية.',
   t410: 'اللي بنقدمه',
   t411: 'إزاي بيشتغل',
-  t412: 'مثال حقيقي',
+  t412: 'تجارب على محلات حقيقية',
   t413: 'الأسعار',
   t414: 'الأسئلة الشائعة',
   t415: 'سياسة الخصوصية',
@@ -2251,7 +2324,7 @@ var SITE_EN = {
   t417: 'النتايج في الموقع ده جاية من تجارب على بيانات مبيعات حقيقية مفتوحة (بيانات Walmart M5) والافتراضات مكتوبة جنبها، مش من حسابات عملاء متدققة. المنتج ده دعم قرار لشراء المخزون. مش بيضمن أي نتيجة بيزنس.',
   t424: 'واتساب \u2066+20 109 009 9849\u2069',
   t425: 'اتفرج على الأداة الأول',
-  t428: 'استيراد المنتجات من Excel أو CSV',
+  t428: 'استورد مبيعاتك من Shopify أو WooCommerce أو Excel أو CSV',
   t429: 'متابعة الطلبيات بمدد التوريد الحقيقية',
   t430: 'تقرير دقة التوقع',
   t431: 'مشترك بالفعل؟ سجل دخول',
@@ -2268,12 +2341,12 @@ var SITE_EN = {
   t631: 'شهر كامل من إعادة الطلب، مظبوط',
   t630: 'اعمل سكرول وشوف الرف بيتملى',
   t641: 'الأداة، توقع السنة كلها معمول في ديسمبر 2014',
-  t640: 'ونفس المعادلات اتجربت على العشر فروع في البيانات (20 سنة فرع)، فهي مش متظبطة على الفرعين اللي قدامك بس. متوسط الـ 20: صح بنسبة 91.8% للمحل كله كل شهر، و99.7% من الطلب الحقيقي اتلبى.',
+  t640: 'ونفس المعادلات اتجربت على العشر فروع في البيانات (20 سنة فرع)، فهي مش متظبطة على الفرعين اللي قدامك بس. متوسط الـ 20: صح بنسبة 91.9% للمحل كله كل شهر، و99.7% من الطلب الحقيقي اتلبى.',
   t642: 'المدى اللي الأداة حددته من الأول (معمول بحيث حوالي 8 من كل 10 شهور يقعوا جواه)',
   t643: 'المدى المتوقع',
   t644: '<td class="pf">المدى المتوقع، كل شهر في 2015</td><td>أقل وأعلى رقم لكل شهر، معمول في ديسمبر 2014</td><td>المبيعات الشهرية الحقيقية</td><td class="pacc"><b>9 من 12 شهر جواه</b><span class="pbar"><i style="--w:75.0%"></i></span></td>',
   t645: '<td class="pf">المدى المتوقع، كل شهر في 2015</td><td>أقل وأعلى رقم لكل شهر، معمول في ديسمبر 2014</td><td>المبيعات الشهرية الحقيقية</td><td class="pacc"><b>10 من 12 شهر جواه</b><span class="pbar"><i style="--w:83.3%"></i></span></td>',
-  t646: '<strong>ليه خط السنة أعلى من الحقيقي.</strong> مبيعات الفرع ده نزلت 2.8% من 2013 لـ 2014، وبعدين وقعت 19.3% في 2015، ومفيش حاجة في تاريخه كانت بتقول كده. توقع السنة كلها اللي اتعمل في ديسمبر طلع أعلى من الحقيقي بـ 15.4%، و9 من 12 شهر حقيقي وقعوا جوه المدى بتاعها. التوقع الشهري صحح نفسه مع كل شهر مبيعات جديد: شهر بشهر كان صح بنسبة 93.1%، و99.8% من الطلب الحقيقي اتلبى من المخزون. الأسعار تقريبا متغيرتش، والبيانات مفيهاش العروض ولا المناسبات ولا الجو. وفي محل شهوره المزدحمة بتتكرر كل سنة، زي رمضان والعيد والمدارس والشتا، الأداة بتتعلم الشكل ده وبتمشي عليه.',
+  t646: '<strong>ليه خط السنة أعلى من الحقيقي.</strong> مبيعات الفرع ده نزلت 2.8% من 2013 لـ 2014، وبعدين وقعت 19.3% في 2015، ومفيش حاجة في تاريخه كانت بتقول كده. توقع السنة كلها اللي اتعمل في ديسمبر طلع أعلى من الحقيقي بـ 15.4%، و9 من 12 شهر حقيقي وقعوا جوه المدى بتاعها. التوقع الشهري صحح نفسه مع كل شهر مبيعات جديد: شهر بشهر كان صح بنسبة 92.9%، و99.8% من الطلب الحقيقي اتلبى من المخزون. الأسعار تقريبا متغيرتش، والبيانات مفيهاش العروض ولا المناسبات ولا الجو. وفي محل شهوره المزدحمة بتتكرر كل سنة، زي رمضان والعيد والمدارس والشتا، الأداة بتتعلم الشكل ده وبتمشي عليه.',
   t647: 'بتتعلم محلك',
   t648: 'بتتعلم من محلك انت وانت بتستخدمها.',
   t649: '<b>مواسمك</b><span>اديها مبيعات سنتين وهي تلاقي شهور الزحمة والهدوء لكل منتج، وبتعتمد عليه على قد ما السنتين متفقين.</span>',
@@ -2284,12 +2357,12 @@ var SITE_EN = {
   t655: '<td class="pf">إجمالي ربح 2015</td><td>21,500 دولار</td><td>20,300 دولار</td><td class="pacc"><b>94.1%</b><span class="pbar"><i style="--w:94.1%"></i></span></td>',
   t684: 'أهلا، عندي سؤال عن اطلب صح.',
   t682: 'كل يوم أحد الصبح، إيميل فيه تطلب إيه الأسبوع ده، وإيه اللي جاي، والبرنامج اتعلم إيه عن محلك، معمول من بياناتك المحفوظة. موجود في باقة Pro وStore. تقدر تقفله من الإعدادات أو من اللينك اللي في الإيميل.',
-  t696: 'لما طلبات الأسبوع تبقى أغلى من الكاش اللي معاك، بتختار تشتري أنهي قطع علشان الفلوس تروح في المكان اللي بيحمي أكبر ربح لحد ما الطلب الجاي يوصل، وبتحط الكميات دي على طول في رسايل الموردين. على سنتين حقيقيتين من وول مارت، ضيعت ربح أقل بـ 69% و74% من شراء الطلبات الأكثر استعجالا كاملة. وهي جزء من باقة Store.',
+  t696: 'لما طلبات الأسبوع تبقى أغلى من الكاش اللي معاك، بتختار تشتري أنهي قطع علشان الفلوس تروح في المكان اللي بيحمي أكبر ربح لحد ما الطلب الجاي يوصل، وبتحط الكميات دي على طول في رسايل الموردين. على سنتين حقيقيتين من وول مارت، ضيعت ربح أقل بـ 63% و77% من شراء الطلبات الأكثر استعجالا كاملة. وهي جزء من باقة Store.',
   t695: 'خطة الميزانية بتعمل إيه؟',
   t694: 'الطريقة: كل يوم أحد المحل كان معاه 80% من متوسط الكاش الأسبوعي اللي الأداة بتصرفه من غير حد، والكاش اللي ماتصرفش بيترحل للأسبوع اللي بعده. خطة الميزانية اتقارنت بشراء الطلبات الأكثر استعجالا كاملة (اطلب النهارده الأول، بعدين فئة الإيراد، بعدين القيمة) وبتقليل كل طلب بنفس النسبة. الربح الضايع هو هامش المبيعات اللي راحت علشان البضاعة خلصت. خطة الكاش: التوقع اللي اتعمل أول كل شهر في 2015 قصاد اللي الطلبات اتكلفته فعلا. متوسط 10 تجارب، بنفس المنتجات والموردين والتكاليف بتوع التجربة 1 و2، والـ 20 سنة فرع كلها بـ 3 تجارب لكل واحدة.',
-  t693: '<strong>بصراحة:</strong> لما الكاش يقل، تقليل كل طلب بنفس النسبة كمان أحسن من شراء الأكثر استعجالا الأول. وقصاد التقليل بالتساوي، خطة الميزانية ضيعت ربح أقل بـ 48% في كاليفورنيا و63% في ويسكونسن. وعلى الـ 20 سنة فرع كلها، ضيعت ربح أقل بـ 73% من الأكثر استعجالا الأول، وأقل بـ 65% من التقليل بالتساوي. ده مش سحر: بـ 80% من الكاش اتلبى 95.3% من الطلب في كاليفورنيا و94.9% في ويسكونسن، قصاد 99.8% و99.4% بالكاش كامل. خطة الكاش أقوى في إجمالي الـ 3 شهور والشهر الجاي (صح بنسبة 84% في ويسكونسن و82% في كاليفورنيا)؛ الشهر التاني والتالت لوحدهم طلعوا صح بنسبة 72% و68% في ويسكونسن، و68% و65% في كاليفورنيا.',
-  t691: '<b><bdi>89%</bdi> لـ <bdi>91%</bdi></b><span>قد إيه تقدير الأداة لفلوس البضاعة في الـ 3 شهور الجاية قرب من اللي اتصرف فعلا</span>',
-  t689: '<b><bdi>69%</bdi> لـ <bdi>74%</bdi></b><span>ربح ضايع أقل بسبب نقص البضاعة لما الكاش غطى 80% بس من الطلبات، مقارنة بشراء الطلبات الأكثر استعجالا الأول</span>',
+  t693: '<strong>بصراحة:</strong> لما الكاش يقل، تقليل كل طلب بنفس النسبة كمان أحسن من شراء الأكثر استعجالا الأول. وقصاد التقليل بالتساوي، خطة الميزانية ضيعت ربح أقل بـ 45% في كاليفورنيا و68% في ويسكونسن. وعلى الـ 20 سنة فرع كلها، ضيعت ربح أقل بـ 72% من الأكثر استعجالا الأول، وأقل بـ 63% من التقليل بالتساوي. ده مش سحر: بـ 80% من الكاش اتلبى 94.3% من الطلب في كاليفورنيا و95.7% في ويسكونسن، قصاد 99.8% و99.4% بالكاش كامل. خطة الكاش أقوى في إجمالي الـ 3 شهور والشهر الجاي (صح بنسبة 79% في ويسكونسن و82% في كاليفورنيا)؛ الشهر التاني والتالت لوحدهم طلعوا صح بنسبة 61% و74% في ويسكونسن، و77% و73% في كاليفورنيا.',
+  t691: '<b><bdi>90%</bdi> لـ <bdi>92%</bdi></b><span>قد إيه تقدير الأداة لفلوس البضاعة في الـ 3 شهور الجاية قرب من اللي اتصرف فعلا</span>',
+  t689: '<b><bdi>63%</bdi> لـ <bdi>77%</bdi></b><span>ربح ضايع أقل بسبب نقص البضاعة لما الكاش غطى 80% بس من الطلبات، مقارنة بشراء الطلبات الأكثر استعجالا الأول</span>',
   t688: 'نفس الطريقة: الأداة شافت 2013 و2014 بس، وبعدين مشيت في 2015 الحقيقية بكاش أقل من اللي طلباتها محتاجاه.',
   t687: 'التجربة 3: أدوات Store، على نفس سنتين وول مارت',
   t686: 'فلوس البضاعة للـ 3 شهور الجاية',
@@ -2320,23 +2393,23 @@ var SITE_EN = {
   t658: 'وفر 17%',
   t657: 'سنوي',
   t656: 'شهري',
-  t654: '<td class="pf">الربح المعرض للخطر</td><td>132 دولار</td><td>215 دولار</td><td class="pacc"><b>68.1% (كل تجربة بتتقاس لوحدها)</b><span class="pbar"><i style="--w:68.1%"></i></span></td>',
+  t654: '<td class="pf">الربح المعرض للخطر</td><td>163 دولار</td><td>163 دولار</td><td class="pacc"><b>78.3% (كل تجربة بتتقاس لوحدها)</b><span class="pbar"><i style="--w:78.3%"></i></span></td>',
   t582: '<td class="pf">إيراد 2015</td><td>47,700 دولار</td><td>45,100 دولار</td><td class="pacc"><b>94.1%</b><span class="pbar"><i style="--w:94.1%"></i></span></td>',
-  t581: '<td class="pf">أيام التغطية</td><td>المخزون الحالي هيكفي قد إيه</td><td>كفى قد إيه فعلا</td><td class="pacc lo"><b>63.8%</b><span class="pbar"><i style="--w:63.8%"></i></span></td>',
-  t580: '<td class="pf">إمتى كل منتج محتاج يتطلب</td><td>الأسبوع اللي المخزون يوصل فيه لنقطة الطلب، لحد أسبوعين قدام</td><td>الأسبوع اللي وصلها فعلا</td><td class="pacc"><b>94.6% في حدود أسبوع (من 3 لـ 4 أسابيع قدام: 72.8%)</b><span class="pbar"><i style="--w:94.6%"></i></span></td>',
-  t579: '<td class="pf">كل منتج، شهر بشهر</td><td>الشهر الجاي لكل منتج من الـ 40</td><td>اللي كل واحد باعه فعلا</td><td class="pacc"><b>70.1% (متوسط تلات شهور: 67.2%)</b><span class="pbar"><i style="--w:70.1%"></i></span></td>',
+  t581: '<td class="pf">أيام التغطية</td><td>المخزون الحالي هيكفي قد إيه</td><td>كفى قد إيه فعلا</td><td class="pacc lo"><b>63.9%</b><span class="pbar"><i style="--w:63.9%"></i></span></td>',
+  t580: '<td class="pf">إمتى كل منتج محتاج يتطلب</td><td>الأسبوع اللي المخزون يوصل فيه لنقطة الطلب، لحد أسبوعين قدام</td><td>الأسبوع اللي وصلها فعلا</td><td class="pacc"><b>91.6% في حدود أسبوع (من 3 لـ 4 أسابيع قدام: 72.6%)</b><span class="pbar"><i style="--w:91.6%"></i></span></td>',
+  t579: '<td class="pf">كل منتج، شهر بشهر</td><td>الشهر الجاي لكل منتج من الـ 40</td><td>اللي كل واحد باعه فعلا</td><td class="pacc"><b>70.3% (متوسط تلات شهور: 67.2%)</b><span class="pbar"><i style="--w:70.3%"></i></span></td>',
   t578: '<td class="pf">توقع السنة كلها، معمول في ديسمبر 2014</td><td>15,412 قطعة</td><td>14,646 قطعة</td><td class="pacc"><b>94.8%</b><span class="pbar"><i style="--w:94.8%"></i></span></td>',
   t577: '<td class="pf">ترتيب الإيراد A وB وC</td><td>الفئة من 2014</td><td>الفئة على إيراد 2015 الحقيقي</td><td class="pacc"><b>80%</b><span class="pbar"><i style="--w:80.0%"></i></span></td>',
   t576: '<td class="pf">ثبات البيع X وY وZ</td><td>الفئة من 2014</td><td>الفئة على مبيعات 2015 الحقيقية</td><td class="pacc lo"><b>47.5% بالظبط، 95% في حدود فئة واحدة</b><span class="pbar"><i style="--w:47.5%"></i></span></td>',
-  t575: '<td class="pf">وعد مخزون الأمان</td><td>95% من دورات الطلب من غير ما المخزون يخلص</td><td>98.0% من الدورات</td><td class="pacc"><b>اتحقق: 98.0% (الهدف 95%)</b><span class="pbar"><i style="--w:98.0%"></i></span></td>',
+  t575: '<td class="pf">وعد مخزون الأمان</td><td>95% من دورات الطلب من غير ما المخزون يخلص</td><td>98.1% من الدورات</td><td class="pacc"><b>اتحقق: 98.1% (الهدف 95%)</b><span class="pbar"><i style="--w:98.1%"></i></span></td>',
   t574: '<td class="pf">التدفق النقدي والتقريب للكرتونة</td><td>المدفوعات وأحجام الطلب</td><td>المدفوعات الفعلية وشروط الموردين</td><td class="pacc"><b>100%</b><span class="pbar"><i style="--w:100.0%"></i></span></td>',
-  t573: '<td class="pf">تكلفة تشغيل المخزون في السنة</td><td>2,300 دولار</td><td>2,200 دولار</td><td class="pacc"><b>96.5%</b><span class="pbar"><i style="--w:96.5%"></i></span></td>',
+  t573: '<td class="pf">تكلفة تشغيل المخزون في السنة</td><td>2,300 دولار</td><td>2,300 دولار</td><td class="pacc"><b>97.8%</b><span class="pbar"><i style="--w:97.8%"></i></span></td>',
   t571: '<td class="pf">مدة توريد الموردين، متعلمة</td><td>متعلمة من التوريدات المسجلة</td><td>المتوسط الحقيقي لكل مورد</td><td class="pacc"><b>94.8%</b><span class="pbar"><i style="--w:94.8%"></i></span></td>',
   t570: '<td class="pf">تنبيه البضاعة الراكدة</td><td>المنتج وقف بيع</td><td>منتج واحد هدي خمس شهور واتنبه عليه؛ وبعدها رجع يتباع</td><td class="pacc lo"><b>إنذار كاذب واحد</b><span class="pbar"><i style="--w:0%"></i></span></td>',
-  t704: '<td class="pf">تنبيه "عندك بضاعة زيادة"</td><td>مخزون يكفي أكتر من 4 شهور</td><td>كان هيكفي المدة دي فعلا</td><td class="pacc"><b>76.7%</b><span class="pbar"><i style="--w:76.7%"></i></span></td>',
+  t704: '<td class="pf">تنبيه "عندك بضاعة زيادة"</td><td>مخزون يكفي أكتر من 4 شهور</td><td>كان هيكفي المدة دي فعلا</td><td class="pacc"><b>88.9%</b><span class="pbar"><i style="--w:88.9%"></i></span></td>',
   t569: '<td class="pf">قرار "المخزون كويس"</td><td>مش محتاج تطلب الأسبوع ده</td><td>المخزون كفى لحد ما توريد يلحق يوصل</td><td class="pacc"><b>99.1%</b><span class="pbar"><i style="--w:99.1%"></i></span></td>',
   t568: '<td class="pf">الزباين اللي اتخدموا من المخزون</td><td>اطلب اللي الأداة بتقوله</td><td>نسبة الطلب الحقيقي اللي اتلبى</td><td class="pacc"><b>99.4%</b><span class="pbar"><i style="--w:99.4%"></i></span></td>',
-  t567: '<td class="pf">مبيعات المحل، شهر بشهر</td><td>الشهر الجاي، بيتحدث كل شهر</td><td>المبيعات الشهرية الحقيقية</td><td class="pacc"><b>92.9% (نفس الشهر السنة اللي فاتت: 88.1%)</b><span class="pbar"><i style="--w:92.9%"></i></span></td>',
+  t567: '<td class="pf">مبيعات المحل، شهر بشهر</td><td>الشهر الجاي، بيتحدث كل شهر</td><td>المبيعات الشهرية الحقيقية</td><td class="pacc"><b>93.3% (نفس الشهر السنة اللي فاتت: 88.1%)</b><span class="pbar"><i style="--w:93.3%"></i></span></td>',
   t566: 'القطع المباعة في الشهر، 40 منتج، 2015',
   t697: 'التجربة 2: فرع وول مارت CA_3، كاليفورنيا، كل النتايج',
   t699: 'لحد 10 موردين',
@@ -2344,9 +2417,9 @@ var SITE_EN = {
   t565: 'التجربة 1: فرع وول مارت WI_2، ويسكونسن، كل النتايج',
   t564: 'شوف كل نتايج التجربة 2',
   t559: 'المصدر: بيانات مسابقة M5 Forecasting Accuracy، فرع CA_3 (كاليفورنيا): مكريداكيس وسبيليوتيس وأسيماكوبولوس، جامعة نيقوسيا (M Open Forecasting Center)، والبيانات من وول مارت؛ Kaggle، 2020، <a href="https://www.kaggle.com/c/m5-forecasting-accuracy" target="_blank" rel="noopener">kaggle.com/c/m5-forecasting-accuracy</a>. ورقة الطريقة: <a href="https://doi.org/10.1016/j.ijforecast.2021.11.013" target="_blank" rel="noopener">المجلة الدولية للتوقع، 2022</a>. النسخة المستخدمة: <a href="https://github.com/Nixtla/m5-forecasts" target="_blank" rel="noopener">النسخة العامة من Nixtla</a>. مستخدمة حسب شروط مسابقة Kaggle: بنعرض النتايج بس هنا، مش البيانات الخام. نفس طريقة التجربة 1. مش تابعين لوول مارت ولا معتمدين منها.',
-  t558: '<strong>فين بتقصر.</strong> توقع السنة كلها 84.6%، وهو أضعف رقم كبير هنا. وست نتايج تحت 80%: الربح المعرض للخطر (73.1%)، وكل منتج شهر بشهر (72.7%، زي متوسط تلات شهور 72.8%، لأن المنتج الواحد بيتباع على دفعات)، وأيام التغطية (68.6%)، وترتيب الإيراد (67.5%)، وفئة الثبات (62.5% بالظبط، و92.5% في حدود فئة واحدة)، وهل المنتج هيكبر ولا هيقل السنة الجاية (50%، زي رمي العملة، فالأداة بتعرضه كاتجاه السنة اللي فاتت مش كوعد). وعلى مستوى المحل كله شهر بشهر، الأداة كانت أحسن من تكرار السنة اللي فاتت هنا (93.1% قصاد 76.2%)، وفي ويسكونسن (92.9% قصاد 88.1%)، وعلى الـ 20 سنة فرع كلها (91.8% قصاد 80.9%).',
+  t558: '<strong>فين بتقصر.</strong> توقع السنة كلها 84.6%، وهو أضعف رقم كبير هنا. وست نتايج تحت 80%: الربح المعرض للخطر (79.3%)، وكل منتج شهر بشهر (72.5%، زي متوسط تلات شهور 72.8%، لأن المنتج الواحد بيتباع على دفعات)، وأيام التغطية (68.6%)، وترتيب الإيراد (67.5%)، وفئة الثبات (62.5% بالظبط، و92.5% في حدود فئة واحدة)، وهل المنتج هيكبر ولا هيقل السنة الجاية (50%، زي رمي العملة، فالأداة بتعرضه كاتجاه السنة اللي فاتت مش كوعد). وعلى مستوى المحل كله شهر بشهر، الأداة كانت أحسن من تكرار السنة اللي فاتت هنا (92.9% قصاد 76.2%)، وفي ويسكونسن (93.3% قصاد 88.1%)، وعلى الـ 20 سنة فرع كلها (91.9% قصاد 80.9%).',
   t555: '<b>99.8%</b><span>من الطلب الحقيقي اتلبى من المخزون، في محاكاة على مبيعات حقيقية لفرع وول مارت بطلبات الأداة</span>',
-  t554: '<b>93.1%</b><span>قد إيه توقع الأداة قرب من اللي المحل باعه فعلا، كل شهر في 2015</span>',
+  t554: '<b>92.9%</b><span>قد إيه توقع الأداة قرب من اللي المحل باعه فعلا، كل شهر في 2015</span>',
   t553: 'مبيعات يومية حقيقية لـ 40 منتج هوايات وأدوات منزلية من فرع وول مارت CA_3 في كاليفورنيا: نفس البيانات المفتوحة ونفس السنين، بس فرع وولاية وجو مختلفين. الأداة شافت 2013 و2014 بس، وبعدين خططت 2015، بالظبط زي التجربة 1.',
   t552: 'التجربة 2: فرع وول مارت في كاليفورنيا',
   t551: 'فرع تاني في ولاية تانية، وبعدين أدوات Store.',
@@ -2362,16 +2435,16 @@ var SITE_EN = {
   t534: 'اللي اتباع فعلا',
   t533: 'قد إيه توقعات الأداة قربت من المبيعات الحقيقية، شهر بشهر، في فرع وول مارت حقيقي في 2015',
   t532: 'محل حقيقي، سنة حقيقية',
-  t531: '<a class="btn btn-primary" data-go="proof" href="#">شوف المثال الحقيقي</a>',
-  t530: 'إدينا الأداة سنتين مبيعات حقيقية من فرع وول مارت، وهي توقعت التالتة: 10 من 12 شهر وقعوا جوه المدى اللي حددته من الأول، وشهر بشهر كانت دقتها 92.9% للمحل كله.',
+  t531: '<a class="btn btn-primary" data-go="proof" href="#proof">شوف التجارب على محلات حقيقية</a>',
+  t530: 'إدينا الأداة سنتين مبيعات حقيقية من فرع وول مارت، وهي توقعت التالتة: 10 من 12 شهر وقعوا جوه المدى اللي حددته من الأول، وشهر بشهر كانت دقتها 93.3% للمحل كله.',
   t529: 'شوفها شغالة على محل حقيقي',
   t528: 'المصدر: بيانات مسابقة M5 Forecasting Accuracy، فرع WI_2 (ويسكونسن): مكريداكيس وسبيليوتيس وأسيماكوبولوس، جامعة نيقوسيا (M Open Forecasting Center)، والبيانات من وول مارت؛ Kaggle، 2020، <a href="https://www.kaggle.com/c/m5-forecasting-accuracy" target="_blank" rel="noopener">kaggle.com/c/m5-forecasting-accuracy</a>. ورقة الطريقة: <a href="https://doi.org/10.1016/j.ijforecast.2021.11.013" target="_blank" rel="noopener">المجلة الدولية للتوقع، 2022</a>. النسخة المستخدمة: <a href="https://github.com/Nixtla/m5-forecasts" target="_blank" rel="noopener">النسخة العامة من Nixtla</a>. مستخدمة حسب شروط مسابقة Kaggle: بنعرض النتايج بس هنا، مش البيانات الخام. مش تابعين لوول مارت ولا معتمدين منها.',
   t526: '<b>99.4%</b><span>من الطلب الحقيقي اتلبى من المخزون، في محاكاة على مبيعات حقيقية لفرع وول مارت بطلبات الأداة</span>',
   t525: '<b>10 من 12</b><span>شهر المبيعات الحقيقية فيهم وقعت جوه المدى (من أقل لأعلى رقم) اللي الأداة حددته قبلها بسنة</span>',
-  t524: '<b>92.9%</b><span>قد إيه توقع الأداة قرب من اللي المحل باعه فعلا، كل شهر في 2015</span>',
+  t524: '<b>93.3%</b><span>قد إيه توقع الأداة قرب من اللي المحل باعه فعلا، كل شهر في 2015</span>',
   t523: 'مبيعات يومية حقيقية من فرع وول مارت في ويسكونسن، من بيانات M5 المفتوحة. الأداة شافت 2013 و2014 بس، وبعدين خططت لـ 2015.',
   t522: 'إدينا الأداة ماضي محل حقيقي. وهي توقعت السنة اللي بعدها.',
-  t521: 'مثال حقيقي',
+  t521: 'جربناها إزاي',
   t520: 'الأداة، الشهر الجاي، بيتحدث كل شهر',
   t519: 'الأداة، توقع السنة كلها معمول في ديسمبر 2014',
   t518: 'اللي المحل باعه فعلا',
@@ -2393,23 +2466,23 @@ var SITE_EN = {
   t469: 'الأداة توقعت',
   t470: 'اللي حصل فعلا',
   t471: 'قد إيه التوقع كان قريب (100% = مظبوط)',
-  t472: '<strong>بصراحة:</strong> دي النتايج اللي لسه تحت 80%: كل منتج شهر بشهر (70.1%، أحسن شوية من متوسط تلات شهور 67.2%، لأن المنتج الواحد بيتباع على دفعات)، وتنبيه "عندك بضاعة زيادة" (76.7%)، والربح المعرض للخطر (68.1%، على مبلغ صغير حوالي 215 دولار في السنة)، وأيام التغطية (63.8%)، وبيكبر ولا بيقل (62.5%)، وفئة الثبات (47.5% بالظبط، و95% في حدود فئة واحدة). مبيعات الفرع ده نزلت 9.3% من 2013 لـ 2014، وبعدين نزلت كمان 10.6% في 2015. الأداة توقعت إن النزول هيهدى، فتوقع السنة كلها طلع أعلى من الحقيقي بـ 5.2%؛ ومع كده 10 من 12 شهر فضلوا جوه المدى بتاعها، و99.4% من الطلب الحقيقي اتلبى من المخزون. ومنتج واحد هدي خمس شهور واتنبه عليه كبضاعة راكدة، وبعدها رجع يتباع.',
+  t472: '<strong>بصراحة:</strong> دي النتايج اللي لسه تحت 80%: كل منتج شهر بشهر (70.3%، أحسن شوية من متوسط تلات شهور 67.2%، لأن المنتج الواحد بيتباع على دفعات)، والربح المعرض للخطر (78.3%، على مبلغ صغير حوالي 163 دولار في السنة)، وأيام التغطية (63.9%)، وبيكبر ولا بيقل (62.5%)، وفئة الثبات (47.5% بالظبط، و95% في حدود فئة واحدة). مبيعات الفرع ده نزلت 9.3% من 2013 لـ 2014، وبعدين نزلت كمان 10.6% في 2015. الأداة توقعت إن النزول هيهدى، فتوقع السنة كلها طلع أعلى من الحقيقي بـ 5.2%؛ ومع كده 10 من 12 شهر فضلوا جوه المدى بتاعها، و99.4% من الطلب الحقيقي اتلبى من المخزون. ومنتج واحد هدي خمس شهور واتنبه عليه كبضاعة راكدة، وبعدها رجع يتباع.',
   t473: 'الطريقة: نفس التجربة 1. الأداة خدت 2013 و2014 بس، وبعدين اتستخدمت أسبوع بأسبوع طول 2015، على 40 منتج هوايات وأدوات منزلية اتختاروا عشوائي (ببذرة ثابتة) من اللي اتباعوا كل شهر في 2013 و2014، وتلات موردين مفترضين (7 و14 و21 يوم، بتأخير عشوائي)، وتكلفة 55% من سعر البيع. متوسط 40 تجربة، وكل تجربة بتتقاس لوحدها. النتايج بالدولار الأمريكي.',
   t474: '<td class="pf">توقع السنة كلها، معمول في ديسمبر 2014</td><td>22,321 قطعة</td><td>19,339 قطعة</td><td class="pacc"><b>84.6%</b><span class="pbar"><i style="--w:84.6%"></i></span></td>',
-  t475: '<td class="pf">مبيعات المحل، شهر بشهر</td><td>الشهر الجاي، بيتحدث كل شهر</td><td>المبيعات الشهرية الحقيقية</td><td class="pacc"><b>93.1% (نفس الشهر السنة اللي فاتت: 76.2%)</b><span class="pbar"><i style="--w:93.1%"></i></span></td>',
+  t475: '<td class="pf">مبيعات المحل، شهر بشهر</td><td>الشهر الجاي، بيتحدث كل شهر</td><td>المبيعات الشهرية الحقيقية</td><td class="pacc"><b>92.9% (نفس الشهر السنة اللي فاتت: 76.2%)</b><span class="pbar"><i style="--w:92.9%"></i></span></td>',
   t476: '<td class="pf">الزباين اللي اتخدموا من المخزون</td><td>اطلب اللي الأداة بتقوله</td><td>نسبة الطلب الحقيقي اللي اتلبى</td><td class="pacc"><b>99.8%</b><span class="pbar"><i style="--w:99.8%"></i></span></td>',
   t477: '<td class="pf">قرار "المخزون كويس"</td><td>مش محتاج تطلب الأسبوع ده</td><td>المخزون كفى لحد ما توريد يلحق يوصل</td><td class="pacc"><b>99.7%</b><span class="pbar"><i style="--w:99.7%"></i></span></td>',
-  t478: '<td class="pf">إمتى كل منتج محتاج يتطلب</td><td>الأسبوع اللي المخزون يوصل فيه لنقطة الطلب، لحد أسبوعين قدام</td><td>الأسبوع اللي وصلها فعلا</td><td class="pacc"><b>95.0% في حدود أسبوع (من 3 لـ 4 أسابيع قدام: 64.1%)</b><span class="pbar"><i style="--w:95.0%"></i></span></td>',
-  t479: '<td class="pf">تكلفة تشغيل المخزون في السنة</td><td>3,300 دولار</td><td>3,300 دولار</td><td class="pacc"><b>99.2%</b><span class="pbar"><i style="--w:99.2%"></i></span></td>',
-  t480: '<td class="pf">الربح المعرض للخطر</td><td>366 دولار</td><td>324 دولار</td><td class="pacc"><b>73.1% (كل تجربة بتتقاس لوحدها)</b><span class="pbar"><i style="--w:73.1%"></i></span></td>',
-  t482: '<td class="pf">مدة توريد الموردين، متعلمة</td><td>متعلمة من التوريدات المسجلة</td><td>المتوسط الحقيقي لكل مورد</td><td class="pacc"><b>95.3%</b><span class="pbar"><i style="--w:95.3%"></i></span></td>',
+  t478: '<td class="pf">إمتى كل منتج محتاج يتطلب</td><td>الأسبوع اللي المخزون يوصل فيه لنقطة الطلب، لحد أسبوعين قدام</td><td>الأسبوع اللي وصلها فعلا</td><td class="pacc"><b>95.9% في حدود أسبوع (من 3 لـ 4 أسابيع قدام: 60.7%)</b><span class="pbar"><i style="--w:95.9%"></i></span></td>',
+  t479: '<td class="pf">تكلفة تشغيل المخزون في السنة</td><td>3,300 دولار</td><td>3,300 دولار</td><td class="pacc"><b>99.3%</b><span class="pbar"><i style="--w:99.3%"></i></span></td>',
+  t480: '<td class="pf">الربح المعرض للخطر</td><td>353 دولار</td><td>405 دولار</td><td class="pacc"><b>79.3% (كل تجربة بتتقاس لوحدها)</b><span class="pbar"><i style="--w:79.3%"></i></span></td>',
+  t482: '<td class="pf">مدة توريد الموردين، متعلمة</td><td>متعلمة من التوريدات المسجلة</td><td>المتوسط الحقيقي لكل مورد</td><td class="pacc"><b>95.6%</b><span class="pbar"><i style="--w:95.6%"></i></span></td>',
   t483: '<td class="pf">تنبيه البضاعة الراكدة</td><td>المنتج وقف بيع</td><td>فضل واقف فعلا</td><td class="pacc"><b>100%</b><span class="pbar"><i style="--w:100.0%"></i></span></td>',
-  t705: '<td class="pf">تنبيه "عندك بضاعة زيادة"</td><td>مخزون يكفي أكتر من 4 شهور</td><td>كان هيكفي المدة دي فعلا</td><td class="pacc"><b>100%</b><span class="pbar"><i style="--w:100.0%"></i></span></td>',
+  t705: '<td class="pf">تنبيه "عندك بضاعة زيادة"</td><td>مخزون يكفي أكتر من 4 شهور</td><td>كان هيكفي المدة دي فعلا</td><td class="pacc"><b>99.9%</b><span class="pbar"><i style="--w:99.9%"></i></span></td>',
   t484: '<td class="pf">إيراد 2015</td><td>92,200 دولار</td><td>77,000 دولار</td><td class="pacc"><b>80.3%</b><span class="pbar"><i style="--w:80.3%"></i></span></td>',
   t485: '<td class="pf">إجمالي ربح 2015</td><td>41,500 دولار</td><td>34,700 دولار</td><td class="pacc"><b>80.3%</b><span class="pbar"><i style="--w:80.3%"></i></span></td>',
-  t486: '<td class="pf">وعد مخزون الأمان</td><td>95% من دورات الطلب من غير ما المخزون يخلص</td><td>99.4% من الدورات</td><td class="pacc"><b>اتحقق: 99.4% (الهدف 95%)</b><span class="pbar"><i style="--w:99.4%"></i></span></td>',
+  t486: '<td class="pf">وعد مخزون الأمان</td><td>95% من دورات الطلب من غير ما المخزون يخلص</td><td>99.3% من الدورات</td><td class="pacc"><b>اتحقق: 99.3% (الهدف 95%)</b><span class="pbar"><i style="--w:99.3%"></i></span></td>',
   t487: '<td class="pf">التدفق النقدي والتقريب للكرتونة</td><td>المدفوعات وأحجام الطلب</td><td>المدفوعات الفعلية وشروط الموردين</td><td class="pacc"><b>100%</b><span class="pbar"><i style="--w:100.0%"></i></span></td>',
-  t488: '<td class="pf">كل منتج، شهر بشهر</td><td>الشهر الجاي لكل منتج من الـ 40</td><td>اللي كل واحد باعه فعلا</td><td class="pacc"><b>72.7% (متوسط تلات شهور: 72.8%)</b><span class="pbar"><i style="--w:72.7%"></i></span></td>',
+  t488: '<td class="pf">كل منتج، شهر بشهر</td><td>الشهر الجاي لكل منتج من الـ 40</td><td>اللي كل واحد باعه فعلا</td><td class="pacc"><b>72.5% (متوسط تلات شهور: 72.8%)</b><span class="pbar"><i style="--w:72.5%"></i></span></td>',
   t489: '<td class="pf">ترتيب الإيراد A وB وC</td><td>الفئة من 2014</td><td>الفئة على إيراد 2015 الحقيقي</td><td class="pacc"><b>67.5%</b><span class="pbar"><i style="--w:67.5%"></i></span></td>',
   t490: '<td class="pf">ثبات البيع X وY وZ</td><td>الفئة من 2014</td><td>الفئة على مبيعات 2015 الحقيقية</td><td class="pacc lo"><b>62.5% بالظبط، 92.5% في حدود فئة واحدة</b><span class="pbar"><i style="--w:62.5%"></i></span></td>',
   t491: '<td class="pf">أيام التغطية</td><td>المخزون الحالي هيكفي قد إيه</td><td>كفى قد إيه فعلا</td><td class="pacc"><b>68.6%</b><span class="pbar"><i style="--w:68.6%"></i></span></td>',
@@ -2564,7 +2637,7 @@ var WHATSAPP = "201090099849";
 
 (function(){
   var pages = ["home","how","thanks","privacy","terms","cookies","refunds"];
-  var inHome = {provide:"s-what", proof:"s-example", example:"s-example", pricing:"s-pricing", faq:"s-faq", problem:"s-problem"};
+  var inHome = {provide:"s-what", proof:"s-example", example:"s-shop", shop:"s-shop", pricing:"s-pricing", faq:"s-faq", problem:"s-problem"};
   function go(name, push){
     var sec = inHome[name], page = sec ? "home" : (pages.indexOf(name) === -1 ? "home" : name);
     pages.forEach(function(p){ var el = document.getElementById("p-"+p); if(el) el.classList.toggle("on", p === page); });
@@ -2689,9 +2762,9 @@ var WHATSAPP = "201090099849";
     if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) { fn(); return; }
     new IntersectionObserver(function (es, ob) { es.forEach(function (e) { if (e.isIntersecting) { ob.disconnect(); fn(); } }); }, { threshold: .3 }).observe(el);
   }
-  /* your way against the app: yearly averages from tools/tests/results/habits_v36.txt (ordering, keeping, lost, served %, orders, stock) */
-  var H = { alert: [3160, 767, 773, 96.1, 127, 3069, 't722'], last: [1638, 2220, 170, 99.3, 36, 8878, 't723'], two: [1340, 823, 1151, 94.9, 35, 3294, 't724'], three: [1367, 1411, 282, 99.0, 36, 5644, 't725'] },
-    A = [1068, 1450, 73, 99.7, 28, 5802], MAX = 4800, pick = 'alert', shown = false;
+  /* your way against the app: yearly averages from tools/tests/results/habits_v37.txt (ordering, keeping, lost, served %, orders, stock) */
+  var H = { alert: [3176, 766, 763, 96.1, 128, 3065, 't722'], last: [1638, 2207, 173, 99.3, 36, 8830, 't723'], two: [1343, 823, 1159, 94.9, 36, 3291, 't724'], three: [1368, 1411, 276, 99.0, 36, 5643, 't725'] },
+    A = [1068, 1440, 79, 99.7, 28, 5761], MAX = 4800, pick = 'alert', shown = false;
   var card = document.getElementById('hbCard'), opts = [].slice.call(document.querySelectorAll('[data-hb]'));
   var tot = function (r) { return r[0] + r[1] + r[2]; }, usd = function (v) { v = (Math.round(v / 10) * 10).toLocaleString('en-US'); return LANG === 'ar' ? v + ' دولار' : v + ' USD'; };
   function bars(who, r) {
