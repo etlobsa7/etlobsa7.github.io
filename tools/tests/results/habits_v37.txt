@@ -1,0 +1,30 @@
+The app against simple ordering habits: 20 Walmart store-years, product seed 2015, 40 products each, 2 runs, engine v37.
+Yearly averages per shop, US dollars. TOTAL = ordering + holding + profit lost to empty shelves.
+
+One order costs 20 USD plus 10% per product on it; holding stock costs 25% of its value a year:
+app        served 99.71% deliveries 28 lines 250 ordering 1068 holding 1440 lost 79 TOTAL 2587 stock 5761
+topup3     served 98.98% deliveries 36 lines 324 ordering 1368 holding 1411 lost 276 TOTAL 3055 stock 5643
+topup2     served 94.87% deliveries 36 lines 316 ordering 1343 holding 823 lost 1159 TOTAL 3325 stock 3291
+lastmonth  served 99.31% deliveries 36 lines 459 ordering 1638 holding 2207 lost 173 TOTAL 4018 stock 8830
+topup4     served 99.72% deliveries 36 lines 317 ordering 1353 holding 2037 lost 95 TOTAL 3485 stock 8147
+topup15    served 86.11% deliveries 34 lines 300 ordering 1278 holding 559 lost 2986 TOTAL 4823 stock 2235
+alert      served 96.12% deliveries 128 lines 308 ordering 3176 holding 766 lost 763 TOTAL 4706 stock 3065
+twomonths  served 95.36% deliveries 124 lines 274 ordering 3029 holding 724 lost 1109 TOTAL 4862 stock 2895
+
+Other costs (oc5 = an order costs 5 USD, oc10, oc40; hold40 = holding costs 40% a year):
+oc5 app        served 99.50% deliveries 58 lines 415 ordering 499 holding 1035 lost 133 TOTAL 1667 stock 4141
+oc5 topup3     served 98.92% deliveries 36 lines 332 ordering 346 holding 1393 lost 295 TOTAL 2034 stock 5572
+oc5 topup2     served 94.44% deliveries 36 lines 334 ordering 347 holding 798 lost 1194 TOTAL 2340 stock 3193
+oc5 alert      served 95.96% deliveries 133 lines 325 ordering 826 holding 740 lost 796 TOTAL 2362 stock 2958
+oc10 app        served 99.62% deliveries 40 lines 326 ordering 728 holding 1206 lost 101 TOTAL 2036 stock 4825
+oc10 topup3     served 98.96% deliveries 36 lines 330 ordering 690 holding 1401 lost 283 TOTAL 2373 stock 5603
+oc10 topup2     served 94.72% deliveries 36 lines 328 ordering 687 holding 806 lost 1172 TOTAL 2666 stock 3224
+oc10 alert      served 95.82% deliveries 131 lines 318 ordering 1628 holding 747 lost 819 TOTAL 3194 stock 2986
+oc40 app        served 99.77% deliveries 21 lines 189 ordering 1584 holding 1767 lost 50 TOTAL 3401 stock 7067
+oc40 topup3     served 99.03% deliveries 36 lines 312 ordering 2689 holding 1429 lost 278 TOTAL 4396 stock 5715
+oc40 topup2     served 95.20% deliveries 34 lines 299 ordering 2563 holding 859 lost 1108 TOTAL 4530 stock 3434
+oc40 alert      served 96.21% deliveries 124 lines 292 ordering 6125 holding 808 lost 745 TOTAL 7679 stock 3234
+hold40 app        served 99.66% deliveries 36 lines 300 ordering 1321 holding 2038 lost 93 TOTAL 3452 stock 5095
+hold40 topup3     served 98.95% deliveries 36 lines 328 ordering 1376 holding 2243 lost 283 TOTAL 3902 stock 5609
+hold40 topup2     served 94.67% deliveries 36 lines 325 ordering 1367 holding 1296 lost 1177 TOTAL 3840 stock 3239
+hold40 alert      served 95.97% deliveries 131 lines 315 ordering 3246 holding 1199 lost 811 TOTAL 5256 stock 2997

@@ -1048,6 +1048,40 @@ html[lang="ar"] .side .nav-row .nav-label,html[lang="ar"] .side .nav-row .bar-ta
 }
 .cfbar[style*="width:0%"]{display:none}
 
+/* purchase plan and compare window on phones: one card per product, how many to order always in sight */
+.overlay{grid-template-columns:minmax(0,1fr)}
+.dialog{min-width:0}
+@media (max-width:760px){
+  .t.po-t thead,.cmp-t thead{display:none}
+  .t.po-t,.t.po-t tbody,.t.po-t tr,.t.po-t td,.cmp-t,.cmp-t tbody,.cmp-t tr,.cmp-t td{display:block}
+  .tbl-wrap:has(> .bp-t){max-height:none}
+  .t.po-t tr{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:8px 14px;align-items:start;padding:14px;border-bottom:1px solid var(--line-2)}
+  .t.po-t tr:last-child{border-bottom:0}
+  .t.po-t td{padding:0;border:0;text-align:start;white-space:normal}
+  .t.po-t td.num{white-space:nowrap}
+  .t.po-t td.name{grid-area:1/1/2/4;font-size:15px}
+  .t.po-t td.c-vd,.t.po-t td.c-sup{grid-area:2/1/3/4}
+  .t.po-t td.c-sup{color:var(--muted);font-size:13px}
+  .t.po-t td.c-q{grid-area:1/4/3/5;text-align:end;min-width:64px}
+  .t.po-t td.c-q b{font-size:24px;line-height:1.1;color:var(--ink)}
+  .t.po-t td.c-st{grid-column:3/5;justify-self:end;align-self:end}
+  .t.po-t td[data-l]::before,.cmp-t td[data-l]::before{content:attr(data-l);display:block;font-size:12px;color:var(--muted);font-weight:400;margin-bottom:1px}
+  .cmp-t tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px;padding:14px;border-bottom:1px solid var(--line-2)}
+  .cmp-t tr.current{background:var(--accent-bg)}
+  .cmp-t tr.current td{background:transparent}
+  .cmp-t td{padding:0;border:0;text-align:start !important}
+  .cmp-t td:first-child,.cmp-t td.c-use{grid-column:1/-1}
+  .cmp-t td.c-use:empty{display:none}
+  .dialog{padding:20px 18px}
+  .t.ord td[data-l]::before,.t.up-cards td[data-l]::before{font-size:12px !important}
+  .linkbtn{min-height:34px}
+  .gchip{min-height:36px}
+  .iconbtn{min-width:36px;min-height:36px}
+  .topbar .lang,.topbar .ghost,.topbar .themebtn{min-height:36px}
+  .months label{font-size:12px !important}
+  .plantag{font-size:12px !important}
+  .legal-links a{padding:6px 0}
+}
 /* ---------- touch, press and motion ---------- */
 @media (prefers-reduced-transparency:reduce){.topbar,.side{background:var(--bg) !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}}
 /* inputs at 16px on touch screens so the page never zooms in */
@@ -1251,7 +1285,7 @@ html[lang="ar"] .pagehelp i{font-style:normal;text-decoration:underline;text-und
 <!-- ============ SIGN IN ============ -->
 <div id="login" class="login" hidden>
   <header class="topbar">
-    <a class="mark" href="#" onclick="return false">
+    <a class="mark" href="/">
       <svg class="markico" width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" style="fill:var(--ink)"/><path d="M16.0 7.4 L18.3 13.4 L24.7 13.8 L19.7 17.8 L21.4 24.0 L16.0 20.5 L10.6 24.0 L12.3 17.8 L7.3 13.8 L13.7 13.4Z" style="fill:var(--bg)"/></svg>
       <div><b class="appname">Etlob Sa7</b><span data-t="login.tag">Demand planning for Egypt</span></div>
     </a>
@@ -1300,7 +1334,7 @@ html[lang="ar"] .pagehelp i{font-style:normal;text-decoration:underline;text-und
 <!-- ============ PLAN NEEDED ============ -->
 <div id="paywall" class="login" hidden>
   <header class="topbar">
-    <a class="mark" href="#" onclick="return false">
+    <a class="mark" href="/">
       <svg class="markico" width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" style="fill:var(--ink)"/><path d="M16.0 7.4 L18.3 13.4 L24.7 13.8 L19.7 17.8 L21.4 24.0 L16.0 20.5 L10.6 24.0 L12.3 17.8 L7.3 13.8 L13.7 13.4Z" style="fill:var(--bg)"/></svg>
       <div><b class="appname">Etlob Sa7</b><span data-t="login.tag">Demand planning for Egypt</span></div>
     </a>
@@ -1322,7 +1356,7 @@ html[lang="ar"] .pagehelp i{font-style:normal;text-decoration:underline;text-und
 <!-- ============ APP ============ -->
 <div id="app" class="app" hidden>
   <header class="topbar">
-    <a class="mark" href="#" onclick="return false">
+    <a class="mark" href="/">
       <svg class="markico" width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" style="fill:var(--ink)"/><path d="M16.0 7.4 L18.3 13.4 L24.7 13.8 L19.7 17.8 L21.4 24.0 L16.0 20.5 L10.6 24.0 L12.3 17.8 L7.3 13.8 L13.7 13.4Z" style="fill:var(--bg)"/></svg>
       <div><b class="appname">Etlob Sa7</b><span data-t="login.tag">Demand planning for Egypt</span></div>
     </a>
@@ -1424,6 +1458,8 @@ en: {
   'login.titleTrial': 'Start your free trial',
   'login.ledeTrial': 'Pick a plan and enter your email. Next you add your card on Paymob: nothing is charged until the trial ends, and you can cancel before then. Then you sign in.',
   'login.sendTrial': 'Continue to card details',
+  'login.ledeOff': 'Pick a plan and enter your email. Card payments are switching on very soon, so for now we start your trial by hand: the next step opens WhatsApp with the message already written.',
+  'login.sendOff': 'Continue',
   'login.checking': 'Checking your payment with Paymob...',
   'login.paidOk': 'Card saved. Your free {plan} trial runs until {date}, then {price} {per}. Send yourself a code to sign in.',
   'login.paidFix': 'Typed the wrong email on the card page? Correct it above, then send the code.',
@@ -1506,7 +1542,7 @@ en: {
   'cp.title': 'Cash needed for stock, next 3 months',
   'bp.lockP': 'The Store plan works out exactly which units to buy with the cash you have, to protect the most profit.',
   'bp.lockT': 'Short on cash?',
-  'bp.tested': 'Tested on 20 real Walmart store-years the app never saw: with cash for 80% of the suggested orders every week, this plan lost 73% less profit than buying the most urgent orders in full first, and 65% less than cutting every order by the same share.',
+  'bp.tested': 'Tested on 20 real Walmart store-years the app never saw: with cash for 80% of the suggested orders every week, this plan lost 72% less profit than buying the most urgent orders in full first, and 63% less than cutting every order by the same share.',
   'bp.use': 'Use these quantities in the supplier orders below',
   'bp.st.later': 'Next week',
   'bp.st.part': 'Part',
@@ -1541,6 +1577,7 @@ en: {
   'bill.test': 'Test mode: use a Paymob test card. No real money moves.',
   'bill.off': 'Card payments are switching on very soon. Until then, message us on WhatsApp and we will set up your plan by hand.',
   'bill.wa': 'Message us on WhatsApp',
+  'bill.waText': 'Hello, I would like to start a free trial of Etlob Sa7, {plan}. My email: {email}',
   'bill.stTrial': 'Free trial of the {plan} until {date} ({left}). Then {price} {per}, charged automatically to your card.',
   'bill.stActive': '{plan}: {price} {per}. Next payment on {date}.',
   'bill.stPaid': '{plan}, paid until {date}.',
@@ -1680,8 +1717,8 @@ en: {
   'gr.legend': 'Solid line is what you sold. Dashed line is the forecast. A ring marks the day each product reaches its reorder point.',
   'gr.now': 'Today',
   'why.title': 'Why',
-  'why.CRITICAL': 'You have {ip} in stock and on order. That is at or below the {ss} safety buffer, so you are already exposed. At {rate} a day, {lt} days of supplier waiting plus a week until your next check needs {rop} on the shelf.',
-  'why.ORDER': 'You have {ip} in stock and on order, and the reorder point is {rop}. At {rate} a day, stock takes {lt} days to arrive and your next check is a week away, so ordering now means it lands before the {ss} safety buffer is touched.',
+  'why.CRITICAL': 'You have {ip} in stock and on order. That is at or below the {ss} safety buffer, so you are already exposed. You are about to sell {rate} a day, so {lt} days of supplier waiting plus a week until your next check needs {rop} on the shelf.',
+  'why.ORDER': 'You have {ip} in stock and on order, and the reorder point is {rop}. You are about to sell {rate} a day, stock takes {lt} days to arrive and your next check is a week away, so ordering now means it lands before the {ss} safety buffer is touched.',
   'why.JOIN': 'You have {ip}, still above the {rop} reorder point, but it would need ordering in about {days} days. You are ordering from {s} now anyway, so adding {q} to the same delivery saves paying for another one.',
   'why.OK': 'You have {ip}, comfortably above the {rop} reorder point. Selling about {rate} a day now, and allowing for your season ahead, you have about {days} days before this needs ordering.',
   'why.OVER': 'You have {cover} days of cover, past the {limit} days this product should ever need. About {excess} units and {value} of cash are sitting still here.',
@@ -1793,7 +1830,7 @@ en: {
   'start.limits': 'What this does not do',
   'start.l1': 'It cannot forecast a brand-new product. Order those on judgement for the first six months.',
   'start.l2': 'Under 12 months of history, the season shape and the trend figure switch off for that product. With two years of history it learns the season from your own sales.',
-  'start.l3': 'Ramadan moves about 11 days earlier every year. Review that season shape once a year.',
+  'start.l3': 'With two years of sales it also finds which products get busier around Ramadan and moves that with the date. With one year, pick the Ramadan and Eid shape yourself for those products.',
   'start.l4': 'It plans purchases. It is not accounting, a POS or a barcode system.',
   'start.sample': 'Want to look around first?',
   'start.samplep': 'Load a small sample shop to see every page filled in. It replaces what is in your workspace.',
@@ -2308,6 +2345,7 @@ en: {
   'dem.kFc': 'Forecast',
   'dem.kRange': 'Expected range: about 8 months in 10 land inside it',
   'dem.learned': 'learned from your sales',
+  'dem.ram': 'busier around Ramadan, found in your sales',
   'dem.profile': 'your chosen shape',
   'learn.title': 'What the app has learned about your shop',
   'learn.months': 'Sales history it uses',
@@ -2374,7 +2412,7 @@ en: {
   'c.K_BELOWSS': 'Already below safety stock.',
   'c.P_NONE': 'No season shape chosen.',
   'c.P_MISSING': 'Its season shape was deleted.',
-  'c.P_FLATSWING': 'Marked flat, but sales swing a lot. Is it seasonal?',
+  'c.P_FLATSWING': 'Marked flat, but sales swing a lot. If it peaks around Ramadan or in a season, pick that shape.',
   'c.P_WEAKSHAPE': 'Sales did not follow the chosen season shape last year, so the forecast applies it only partly. Check the shape.',
   'c.F_SPIKE': 'One month is far above the rest. Remove any one-off order.',
   'c.F_Z': 'Erratic even with the season removed. Use your judgement too.',
@@ -2460,6 +2498,8 @@ ar: {
   'login.titleTrial': 'ابدأ تجربتك المجانية',
   'login.ledeTrial': 'اختار الباقة واكتب إيميلك. بعدها تضيف كارتك على Paymob: مفيش أي خصم لحد ما التجربة تخلص، وتقدر تلغي قبلها. وبعدين تسجل دخول.',
   'login.sendTrial': 'كمّل لبيانات الكارت',
+  'login.ledeOff': 'اختار الباقة واكتب إيميلك. الدفع بالكارت هيشتغل قريب جدا، فدلوقتي إحنا بنبدألك التجربة بإيدينا: الخطوة الجاية بتفتح واتساب والرسالة مكتوبة جاهزة.',
+  'login.sendOff': 'كمّل',
   'login.checking': 'بنتأكد من الدفع مع Paymob...',
   'login.paidOk': 'الكارت اتسجل. تجربتك المجانية لباقة {plan} شغالة لحد {date}، وبعدها {price} {per}. ابعت لنفسك رمز علشان تدخل.',
   'login.paidFix': 'كتبت إيميل غلط في صفحة الكارت؟ صححه فوق وبعدين ابعت الرمز.',
@@ -2542,7 +2582,7 @@ ar: {
   'cp.title': 'فلوس البضاعة، الـ 3 شهور الجاية',
   'bp.lockP': 'باقة Store بتحسبلك بالظبط تشتري أنهي قطع بالكاش اللي معاك علشان تحمي أكبر ربح.',
   'bp.lockT': 'الكاش مش مكفي؟',
-  'bp.tested': 'اتجربت على 20 سنة فرع حقيقية من وول مارت الأداة ماشافتهاش: بكاش يكفي 80% من الطلبات المقترحة كل أسبوع، الخطة دي ضيعت ربح أقل بـ 73% من شراء الأكثر استعجالا كامل الأول، وأقل بـ 65% من تقليل كل طلب بنفس النسبة.',
+  'bp.tested': 'اتجربت على 20 سنة فرع حقيقية من وول مارت الأداة ماشافتهاش: بكاش يكفي 80% من الطلبات المقترحة كل أسبوع، الخطة دي ضيعت ربح أقل بـ 72% من شراء الأكثر استعجالا كامل الأول، وأقل بـ 63% من تقليل كل طلب بنفس النسبة.',
   'bp.use': 'استخدم الكميات دي في طلبات الموردين تحت',
   'bp.st.later': 'الأسبوع الجاي',
   'bp.st.part': 'جزء',
@@ -2577,6 +2617,7 @@ ar: {
   'bill.test': 'وضع تجريبي: استخدم كارت تجريبي من Paymob. مفيش فلوس حقيقية بتتحرك.',
   'bill.off': 'الدفع بالكارت هيشتغل قريب جدا. لحد كده، ابعتلنا على واتساب وإحنا نفعّلك الباقة بإيدينا.',
   'bill.wa': 'ابعتلنا على واتساب',
+  'bill.waText': 'أهلا، عايز أبدأ تجربة مجانية من اطلب صح، {plan}. إيميلي: {email}',
   'bill.stTrial': 'تجربة مجانية: {plan} لحد {date} ({left}). وبعدها {price} {per} بتتخصم أوتوماتيك من كارتك.',
   'bill.stActive': '{plan}: {price} {per}. الدفعة الجاية يوم {date}.',
   'bill.stPaid': '{plan}، مدفوعة لحد {date}.',
@@ -2716,8 +2757,8 @@ ar: {
   'gr.legend': 'الخط المتصل هو اللي بعته. الخط المتقطع هو التوقع. الدايرة بتعلّم اليوم اللي كل منتج هيوصل فيه نقطة إعادة الطلب.',
   'gr.now': 'النهارده',
   'why.title': 'ليه',
-  'why.CRITICAL': 'عندك {ip} موجود وفي الطريق. ده عند حد الأمان {ss} أو تحته، يعني انت فعلا مكشوف. بمعدل {rate} في اليوم، انتظار المورد {lt} يوم وأسبوع لحد مراجعتك الجاية محتاجين {rop} على الرف.',
-  'why.ORDER': 'عندك {ip} موجود وفي الطريق، ونقطة إعادة الطلب {rop}. بمعدل {rate} في اليوم، البضاعة بتاخد {lt} يوم توصل ومراجعتك الجاية بعد أسبوع، فالطلب دلوقتي معناه إنها هتوصل قبل ما تلمس حد الأمان {ss}.',
+  'why.CRITICAL': 'عندك {ip} موجود وفي الطريق. ده عند حد الأمان {ss} أو تحته، يعني انت فعلا مكشوف. هتبيع حوالي {rate} في اليوم الفترة الجاية، فانتظار المورد {lt} يوم وأسبوع لحد مراجعتك الجاية محتاجين {rop} على الرف.',
+  'why.ORDER': 'عندك {ip} موجود وفي الطريق، ونقطة إعادة الطلب {rop}. هتبيع حوالي {rate} في اليوم الفترة الجاية، والبضاعة بتاخد {lt} يوم توصل ومراجعتك الجاية بعد أسبوع، فالطلب دلوقتي معناه إنها هتوصل قبل ما تلمس حد الأمان {ss}.',
   'why.JOIN': 'عندك {ip}، لسه فوق نقطة إعادة الطلب {rop}، بس كان هيحتاج يتطلب بعد حوالي {days} يوم. انت كده كده بتطلب من {s} دلوقتي، فلو زودت {q} على نفس التوصيلة توفر تمن توصيلة تانية.',
   'why.OK': 'عندك {ip}، أعلى من نقطة إعادة الطلب {rop} براحة. بتبيع حوالي {rate} في اليوم دلوقتي، ومع حساب موسمك الجاي فاضلك حوالي {days} يوم قبل ما ده يحتاج طلب.',
   'why.OVER': 'عندك تغطية {cover} يوم، أكتر من الـ {limit} يوم اللي المنتج ده ممكن يحتاجهم. يعني حوالي {excess} قطعة و{value} فلوس واقفة هنا.',
@@ -2812,7 +2853,7 @@ ar: {
   'start.s3': 'الموردين',
   'start.s3p': 'مدة التوريد، ممكن يتأخر قد إيه، أقل كمية، وعدد القطع في الكرتونة.',
   'start.s4': 'المنتجات',
-  'start.s4p': 'مبيعات كل شهر، التكلفة، السعر، المخزون الموجود واللي في الطريق. دوس «استورد ملف» وهاتهم من Shopify أو WooCommerce أو Excel. 3 شهور كفاية للبداية، وسنة أو أكتر أحسن، وسنتين بيخلوا الأداة تتعلم مواسمك.',
+  'start.s4p': 'مبيعات كل شهر، التكلفة، السعر، المخزون الموجود واللي في الطريق. دوس «استورد ملف» وهاتهم من Shopify أو WooCommerce أو Excel.‏ 3 شهور كفاية للبداية، وسنة أو أكتر أحسن، وسنتين بيخلوا الأداة تتعلم مواسمك.',
   'start.s5': 'فحص البيانات',
   'start.s5p': 'صلّح كل صف أحمر قبل ما تعتمد على أي طلبية.',
   'start.s6': 'خطة الشراء',
@@ -2828,7 +2869,7 @@ ar: {
   'start.limits': 'حاجات الأداة مش بتعملها',
   'start.l1': 'مش بتتوقع منتج جديد خالص. اطلبه بتقديرك أول 6 شهور.',
   'start.l2': 'لو تاريخ المنتج أقل من 12 شهر، شكل الموسم ورقم الاتجاه بيتقفلوا للمنتج ده. ولو عنده سنتين، الأداة بتتعلم الموسم من مبيعاتك انت.',
-  'start.l3': 'رمضان بييجي بدري حوالي 11 يوم كل سنة. راجع شكل الموسم ده مرة في السنة.',
+  'start.l3': 'لو عندك مبيعات سنتين، التطبيق كمان بيعرف أنهي منتجات بتزيد حوالين رمضان وبيحركها مع ميعاده. لو سنة واحدة، اختار شكل رمضان والعيد للمنتجات دي بنفسك.',
   'start.l4': 'دي أداة لتخطيط الشراء. مش برنامج حسابات ولا كاشير ولا باركود.',
   'start.sample': 'عايز تتفرج الأول؟',
   'start.samplep': 'حمّل محل تجريبي صغير علشان تشوف كل الصفحات مليانة. ده هيستبدل البيانات اللي عندك.',
@@ -3334,6 +3375,7 @@ ar: {
   'dem.kFc': 'التوقع',
   'dem.kRange': 'المدى المتوقع: حوالي 8 شهور من 10 بتيجي جواه',
   'dem.learned': 'متعلم من مبيعاتك',
+  'dem.ram': 'بيزيد حوالين رمضان، باين من مبيعاتك',
   'dem.profile': 'الشكل اللي اخترته',
   'learn.title': 'الأداة اتعلمت إيه عن محلك',
   'learn.months': 'تاريخ المبيعات اللي بتستخدمه',
@@ -3398,7 +3440,7 @@ ar: {
   'c.K_BELOWSS': 'المخزون تحت حد الأمان فعلا.',
   'c.P_NONE': 'مفيش شكل موسم متحدد.',
   'c.P_MISSING': 'شكل الموسم بتاعه اتمسح.',
-  'c.P_FLATSWING': 'متسجل ثابت بس المبيعات بتتغير جامد. هل هو موسمي؟',
+  'c.P_FLATSWING': 'متسجل ثابت بس المبيعات بتتغير جامد. لو بيزيد حوالين رمضان أو في موسم معين، اختار الشكل ده.',
   'c.P_WEAKSHAPE': 'المبيعات السنة اللي فاتت ماماشيتش على شكل الموسم اللي اخترته، فالتوقع بيطبقه جزئيا بس. راجع شكل الموسم.',
   'c.F_SPIKE': 'في شهر أعلى بكتير من الباقي. شيل أي طلبية استثنائية.',
   'c.F_Z': 'عشوائي حتى بعد شيل الموسمية. استخدم تقديرك كمان.',
@@ -3578,8 +3620,13 @@ function renderLoginMode() {
   const trial = S.loginMode === 'trial';
   $('#login-legal').innerHTML = legalLinks();
   $('#login-title').textContent = t(trial ? 'login.titleTrial' : 'login.title');
-  $('#login-lede').textContent = t(trial ? 'login.ledeTrial' : 'login.lede');
-  $('#b-send').textContent = t(trial ? 'login.sendTrial' : 'login.send');
+  const off = trial && S.payReady === false;
+  $('#login-lede').textContent = t(off ? 'login.ledeOff' : trial ? 'login.ledeTrial' : 'login.lede');
+  $('#b-send').textContent = t(off ? 'login.sendOff' : trial ? 'login.sendTrial' : 'login.send');
+  if (trial && S.payReady === undefined) {
+    S.payReady = true;
+    gs('trialInfo').then(i => { if (i && i.ok && i.ready === false) { S.payReady = false; if (S.loginMode === 'trial' && !$('#login').hidden) renderLoginMode(); } }).catch(() => {});
+  }
   const box = $('#trial-plans');
   box.hidden = !trial;
   box.innerHTML = trial ? ['basic', 'pro', 'store'].map(p => planOption(p, S.trialPick, 'trialPick', t('login.trialDays', { n: CFG.trialDays[p] }),
@@ -3781,7 +3828,7 @@ function foundingNote(b) {
 // The plan picker, used on the payment screen and in Settings.
 function chooserHtml(b) {
   if (!b.ready) return '<div class="bill-off"><p>' + esc(t('bill.off')) + '</p>' +
-    (CFG.whatsapp ? '<a class="btn primary" href="https://wa.me/' + esc(CFG.whatsapp) + '" target="_blank" rel="noopener">' + esc(t('bill.wa')) + '</a>' : '') + '</div>';
+    (CFG.whatsapp ? '<a class="btn primary" href="https://wa.me/' + esc(CFG.whatsapp) + '?text=' + encodeURIComponent(t('bill.waText', { plan: t('plan.' + (S.billPick || b.plan || 'pro')), email: (S.guest ? S.guest.email : S.me && S.me.email) || '' })) + '" target="_blank" rel="noopener">' + esc(t('bill.wa')) + '</a>' : '') + '</div>';
   const pick = b.prices[S.billPick] ? S.billPick : b.plan;
   const live = ['active', 'active_canceling', 'trial', 'trial_canceling', 'past_due'].includes(b.state);
   const f = S.billForm || { name: b.name, phone: b.phone };
@@ -5146,16 +5193,16 @@ function planGroups() {
 function budgetPlanHtml() {
   const bp = S.res.budgetPlan; if (!bp) return '';
   const st = l => l.qty >= l.full ? 'full' : l.qty > 0 ? 'part' : 'later';
-  const rows = bp.lines.map(l => '<tr><td class="name">' + bdi(l.name || t('unnamed')) + ' <span class="tag">' + esc(l.abc) + '</span></td><td>' + bdi(l.supplierName || t('plan.noSup')) +
-    '</td><td class="num">' + n0(l.full) + '</td><td class="num"><b>' + n0(l.qty) + '</b></td><td class="num">' + money(l.value) +
-    '</td><td><span class="bpst bp-' + st(l) + '">' + esc(t('bp.st.' + st(l))) + '</span></td></tr>').join('');
+  const rows = bp.lines.map(l => '<tr><td class="name">' + bdi(l.name || t('unnamed')) + ' <span class="tag">' + esc(l.abc) + '</span></td><td class="c-sup">' + bdi(l.supplierName || t('plan.noSup')) +
+    '</td><td class="num" data-l="' + esc(t('bp.full')) + '">' + n0(l.full) + '</td><td class="num c-q" data-l="' + esc(t('bp.now')) + '"><b>' + n0(l.qty) + '</b></td><td class="num" data-l="' + esc(t('plan.value')) + '">' + money(l.value) +
+    '</td><td class="c-st"><span class="bpst bp-' + st(l) + '">' + esc(t('bp.st.' + st(l))) + '</span></td></tr>').join('');
   const kept = bp.riskAll > 0.5
     ? '<div class="kpi good"><span>' + esc(t('bp.kept')) + '</span><b>' + money(bp.protectedProfit) + '</b><small>' + esc(t('bp.keptS', { r: money(bp.riskAll) })) + '</small></div>'
     : '<div class="kpi"><span>' + esc(t('bp.kept')) + '</span><b>' + money(0) + '</b><small>' + esc(t('bp.keptNone')) + '</small></div>';
   return '<div class="section bplan"><h2>' + esc(t('bp.title')) + '</h2>' +
     '<p class="muted">' + esc(t('bp.lede', { v: money(bp.total), b: money(bp.budget) })) + '</p>' +
     '<div class="kpis" style="margin:10px 0 14px"><div class="kpi"><span>' + esc(t('bp.spend')) + '</span><b>' + money(bp.spend) + '</b><small>' + esc(t('bp.spendS', { b: money(bp.budget) })) + '</small></div>' + kept + '</div>' +
-    '<div class="tbl-wrap"><table class="t"><thead><tr><th>' + esc(t('product')) + '</th><th>' + esc(t('supplier')) + '</th><th class="num">' + esc(t('bp.full')) +
+    '<div class="tbl-wrap"><table class="t po-t bp-t"><thead><tr><th>' + esc(t('product')) + '</th><th>' + esc(t('supplier')) + '</th><th class="num">' + esc(t('bp.full')) +
     '</th><th class="num">' + esc(t('bp.now')) + '</th><th class="num">' + esc(t('plan.value')) + '</th><th>' + esc(t('bp.status')) + '</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
     '<label class="switch" style="margin:12px 0 4px"><input type="checkbox" data-act="bpUse"' + (S.bpOff ? '' : ' checked') + '><span>' + esc(t('bp.use')) + '</span></label>' +
     '<p class="gridnote">' + esc(t('bp.tested')) + '</p></div>';
@@ -5173,9 +5220,9 @@ VIEWS.plan = () => {
 
   const cards = plan.map((g, gi) => {
     const anyCartons = g.items.some(i => i.pack > 1);
-    const rows = g.items.map(i => '<tr><td class="name">' + bdi(i.name || t('unnamed')) + ' <span class="tag" title="' + esc(t('abc.classTag', { c: i.abc })) + '">' + esc(i.abc) + '</span></td><td>' + verdict(i.decision) +
-      '</td><td class="num">' + n0(i.qty) + '</td>' + (anyCartons ? '<td class="num">' + (i.pack > 1 ? n0(i.qty / i.pack) + ' &times; ' + n0(i.pack) : t('na')) + '</td>' : '') +
-      '<td class="num">' + money(i.cost) + '</td><td class="num">' + money(i.value) + '</td></tr>').join('');
+    const rows = g.items.map(i => '<tr><td class="name">' + bdi(i.name || t('unnamed')) + ' <span class="tag" title="' + esc(t('abc.classTag', { c: i.abc })) + '">' + esc(i.abc) + '</span></td><td class="c-vd">' + verdict(i.decision) +
+      '</td><td class="num c-q" data-l="' + esc(t('plan.qty')) + '"><b>' + n0(i.qty) + '</b></td>' + (anyCartons ? '<td class="num" data-l="' + esc(t('plan.cartons')) + '">' + (i.pack > 1 ? n0(i.qty / i.pack) + ' &times; ' + n0(i.pack) : t('na')) + '</td>' : '') +
+      '<td class="num" data-l="' + esc(t('plan.unitCost')) + '">' + money(i.cost) + '</td><td class="num" data-l="' + esc(t('plan.value')) + '">' + money(i.value) + '</td></tr>').join('');
     const meta = [g.lines === 1 ? t('plan.lines1') : t('plan.lines', { n: g.lines }), t('plan.units', { n: n0(g.units) })];
     if (g.lt) meta.push(t('plan.lt', { n: n0(g.lt) }));
     const beat = (S.res.deliveries || {})[g.supplierId];
@@ -5183,7 +5230,7 @@ VIEWS.plan = () => {
     const metaHtml = meta.map(esc).join(', ') + (g.terms ? ', ' + bdi(g.terms) : '');
     return '<div class="po"><div class="po-head"><div><h2>' + (g.supplierId ? bdi(supName({ name: g.supplierName })) : esc(t('plan.noSup'))) + '</h2>' +
       '<div class="meta">' + metaHtml + '</div></div><div class="po-total"><span class="small muted">' + esc(t('total')) + '</span><b>' + money(g.value) + '</b></div></div>' +
-      '<div style="overflow-x:auto"><table class="t"><thead><tr><th>' + esc(t('product')) + '</th><th>' + esc(t('pro.verdict')) + '</th><th class="num">' + esc(t('plan.qty')) + '</th>' +
+      '<div style="overflow-x:auto"><table class="t po-t"><thead><tr><th>' + esc(t('product')) + '</th><th>' + esc(t('pro.verdict')) + '</th><th class="num">' + esc(t('plan.qty')) + '</th>' +
       (anyCartons ? '<th class="num">' + esc(t('plan.cartons')) + '</th>' : '') + '<th class="num">' + esc(t('plan.unitCost')) + '</th><th class="num">' + esc(t('plan.value')) + '</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
       '<div class="po-foot">' + btn(t('plan.copy'), 'copyPO', ' data-g="' + gi + '"', 'small') + btn(t('plan.wa'), 'waPO', ' data-g="' + gi + '"', 'small primary') +
       (g.supplierId ? btn(t('ord.markSent'), 'markSent', ' data-g="' + gi + '"', 'small') : '') + '</div></div>';
@@ -5278,6 +5325,7 @@ VIEWS.demand = () => {
     const trendTxt = Math.abs(tr) < 0.05 ? '0' : (tr > 0 ? '+' : '') + n1(tr);
     return '<tr><td class="name">' + bdi(r.name || t('unnamed')) + '</td><td>' + bdi(profName(profMap[r.profileId]) || t('na')) +
       (r.seasonSource === 'learned' ? ' <span class="small muted">(' + esc(t('dem.learned')) + ', ' + Math.round((r.seasonStrength || 0) * 100) + '%)</span>' : '') +
+      (r.seasonSource === 'learned' && r.ramadanLift >= 0.5 ? '<span class="sub">' + esc(t('dem.ram')) + '</span>' : '') +
       (r.n && !r.useSeason && profMap[r.profileId] && profMap[r.profileId].id !== 'flat' ? ' <span class="small muted">(' + esc(t('dem.off')) + ')</span>' : '') +
       '</td><td class="num">' + r.n + '</td><td class="num">' + n1(r.avgD) + '</td><td class="num" style="color:' + (tr > 0.05 ? 'var(--ok)' : tr < -0.05 ? 'var(--crit)' : 'inherit') + '">' + trendTxt +
       '</td><td class="num">' + (r.n ? pct(r.cv) : t('na')) + '</td><td><span class="tag">' + esc(r.xyz) + '</span></td>' +
@@ -5527,8 +5575,9 @@ function holyNote() {
 
 /* ---------- Plain-language reasoning behind a verdict ---------- */
 function whyText(r) {
-  // daily rate the engine plans with: next month's forecast spread over the shop's selling days
-  const dDay = r.fc && r.fc[0] > 0 ? r.fc[0] / (S.ws.settings.daysPerMonth || 30) : 0, rate = n1(dDay);
+  // the pace the engine plans with: expected sales a day until the next delivery could land (orders), or this week (no order yet)
+  const dDay = r.fc && r.fc[0] > 0 ? r.fc[0] / (S.ws.settings.daysPerMonth || 30) : 0,
+    rate = n1(r.decision === 'OK' ? (r.nowRate || dDay) : r.leadNeed > 0 ? r.leadNeed / ((r.lt || 0) + 7) : dDay);
   if (r.decision === 'NOHIST') return t('why.NOHIST');
   if (r.decision === 'NODEMAND') return t('why.NODEMAND');
   if (r.decision === 'OVER') {
@@ -5783,8 +5832,8 @@ function compareRow(rec) {
   return '<tr class="' + (rec.current ? 'current' : '') + '"><td>' + bdi(rec.supplierName || t('unnamed')) +
     (rec.current ? ' <span class="tag">' + esc(t('cmp.current')) + '</span>' : '') +
     (rec.cheapest ? ' <span class="tag" style="background:var(--ok-bg);color:var(--ok)">' + esc(t('cmp.cheapest')) + '</span>' : '') +
-    '</td><td class="num">' + money(rec.cost) + '</td><td class="num">' + n0(rec.lt) + ' ' + esc(t('days')) +
-    '</td><td class="num">' + n0(rec.oq) + '</td><td class="num">' + money(rec.total != null ? rec.total : rec.aic) + '</td><td>' +
+    '</td><td class="num" data-l="' + esc(t('cmp.col.cost')) + '">' + money(rec.cost) + '</td><td class="num" data-l="' + esc(t('cmp.col.lt')) + '">' + n0(rec.lt) + ' ' + esc(t('days')) +
+    '</td><td class="num" data-l="' + esc(t('cmp.col.oq')) + '">' + n0(rec.oq) + '</td><td class="num" data-l="' + esc(t('cmp.col.aic')) + '">' + money(rec.total != null ? rec.total : rec.aic) + '</td><td class="c-use">' +
     (rec.current ? '' : btn(t('cmp.use'), 'useSupplier', ' data-id="' + CMP_STATE.productId + '" data-sup="' + rec.supplierId + '"', 'small primary')) +
     '</td></tr>';
 }

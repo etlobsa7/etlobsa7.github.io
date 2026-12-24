@@ -89,7 +89,8 @@ export function replay(Engine, d, opts) {
     return { id: 'p' + i, name: it.id, supplierId: opts.supOf ? opts.supOf(i) : SUPPLIERS[i % 3].id, profileId: opts.profile || 'flat', sales: h.slice(24), older: h.slice(0, 24), cost: opts.costOf ? opts.costOf(i, price) : Math.round(price * 55) / 100, price, onHand: 0, onOrder: 0, sl: 95, altSuppliers: opts.altOf ? opts.altOf(i, price) : [], fcHist: [] };
   });
   const N = items.length, st = items.map(() => ({ onHand: 0, pipe: [], served: 0, lost: 0, mServed: 0, stockDays: 0, cycles: 0, badCycles: 0, lostSinceArrival: 0 }));
-  const compute = () => { ws.products.forEach((p, i) => { p.onHand = st[i].onHand; p.onOrder = sum(st[i].pipe.map(x => x.qty)); }); const c = Engine.sanitize(ws, LIMITS); return Engine.compute(c.ws); };
+  let curK = dStart; // the day the shop is on; the engine is told the same day 11 years later, inside its Ramadan calendar
+  const compute = () => { ws.products.forEach((p, i) => { p.onHand = st[i].onHand; p.onOrder = sum(st[i].pipe.map(x => x.qty)); }); const c = Engine.sanitize(ws, LIMITS), dt = new Date(d.t0 + curK * DAY); return Engine.compute(c.ws, Date.UTC(dt.getUTCFullYear() + 11, dt.getUTCMonth(), dt.getUTCDate())); };
   const row = (res, i) => res.rows[i];
   const real = (i, m) => items[i].m[mT + m];           // real units sold in month m of the test year
   const realDay = (i, k) => items[i].daily[k] || 0;
@@ -128,6 +129,7 @@ export function replay(Engine, d, opts) {
   const lastsDays = (i, from) => { let h = st[i].onHand; for (let k = from; k < d.days; k++) { const dm = realDay(i, k); if (dm >= h) return dm > 0 ? (k - from) + h / dm : k - from; h -= dm; } return null; };
 
   for (let k = dStart; k <= dEnd; k++) {
+    curK = k;
     const date = new Date(d.t0 + k * DAY), mIdx = d.month[k] - mT, dom = date.getUTCDate(), dow = date.getUTCDay();
     // 1. deliveries land
     st.forEach((s, i) => { const arr = s.pipe.filter(x => x.arrive === k); if (arr.length) { arr.forEach(x => { s.onHand += x.qty; const o = ws.orders.find(o => o.id === x.oid); if (o && o.status !== 'received') { o.status = 'received'; o.receivedAt = iso(d.t0 + k * DAY); } }); s.pipe = s.pipe.filter(x => x.arrive !== k); s.cycles++; if (s.lostSinceArrival > 0) s.badCycles++; s.lostSinceArrival = 0; } });
