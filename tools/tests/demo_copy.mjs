@@ -1,6 +1,6 @@
 // Words the demo adds on top of the app's own screens. build_demo.mjs puts them into demo/index.html.
 // Every claim here must stay true: each feature listed is in the plan shown, and the comparisons with
-// "most stock apps" describe the usual approach (a minimum you set yourself), not any one company.
+// "a simple stock list" describe a plain list or a low-stock alert, not any one company or app.
 
 // Every feature, the plans it is in (B = Basic, P = Pro, S = Store) and the demo page that shows it.
 export const FEATURES = [
@@ -81,8 +81,8 @@ export function plansPage(lang) {
 // Written so a 16-year-old with no business background can follow it: short bullets, plain words,
 // **bold** for the key words and *italics* for the words to notice (whyBlocks turns them into tags).
 // does: what the page does for the shop. diff: what is different from the usual way. proof: a measured
-// result from the Walmart tests (tools/tests/results/walmart_v35.json). plans: B, P or S.
-// Rules: every claim true. "Most stock apps" means the usual approach (an alert at a number you set
+// result from the Walmart tests (tools/tests/results/walmart_v37.json). plans: B, P or S.
+// Rules: every claim true. "A simple stock list" means a plain list or an alert at a number you set
 // yourself), never a named company. Proof lines are test results, not promises.
 export const WHY = {
   en: {
@@ -91,10 +91,10 @@ export const WHY = {
     pages: {
       dash: { plans: 'B', h: 'See where your money is, at a glance',
         does: ['Shows **what to order now**.', 'Shows how much **cash is sitting on your shelves**, and how much of it is stock you *don\'t need*.', 'Shows what the app has **learned about your shop** so far.'],
-        diff: ['Most stock apps only tell you *what you have*. This tells you *what to do*: **order**, **wait**, or **stop buying**.', '*Profit at risk* and the Store tools come with the **Store** plan.'] },
+        diff: ['A simple stock list only tells you *what you have*. This tells you *what to do*: **order**, **wait**, or **stop buying**.', '*Profit at risk* and the Store tools come with the **Store** plan.'] },
       plan: { plans: 'B', h: 'This week\'s orders, ready to send',
         does: ['Lists **every product you need to order**, grouped by supplier.', 'Amounts already fit **full cartons** and each supplier\'s **smallest order**.', 'Products *nearly due* **join the same delivery**, so you place fewer orders.', '**One tap** sends the order on WhatsApp.'],
-        diff: ['Most stock apps warn you when stock is low, then leave *"how much?"* to you. Here the **amount is worked out for you**.', 'Short on cash? The **budget plan** (*Store*) picks what to buy first.'],
+        diff: ['A *"low stock"* alert tells you when, then leaves *"how much?"* to you. Here the **amount is worked out for you**.', 'Short on cash? The **budget plan** (*Store*) picks what to buy first.'],
         proof: ['On real Walmart sales, **99.7%** of what customers wanted was **on the shelf**.', 'Running stock cost **45% less a year** than *ordering when the shelf looks low*, on the same 20 store-years.', 'With **20% less cash**, the budget plan lost **72% less profit** than buying the most urgent items first.'] },
       orders: { plans: 'B', h: 'One clear answer for every product',
         does: ['Each product gets one verdict: **order today**, **order this week**, **add to this delivery**, **all good**, or **too much stock**.', 'Next to it is the **reason**: how many days your stock will last and *when a delivery can arrive*.'],
@@ -106,24 +106,24 @@ export const WHY = {
         proof: ['For the whole store, next month was **91.9% right**. Copying last year scored *80.9%*.'] },
       trends: { plans: 'S', h: 'Every product\'s story on one chart',
         does: ['Draws each product\'s **past sales**, its **forecast**, and **when to reorder**.', 'Shows at a glance if a product is **speeding up** or **slowing down**.'],
-        diff: ['Most reports only look **back**. These charts also look **ahead**.'] },
+        diff: ['A sales report looks **back**. These charts also look **ahead**.'] },
       incoming: { plans: 'B', h: 'Know what is coming, and who is late',
         does: ['Lists everything **on its way**, with the **expected arrival date**.', 'Each time you mark an order *received*, the app learns how long that supplier **really** takes.'],
-        diff: ['Most apps trust the delivery time a supplier *promised*. This uses the time they **actually take**.'],
+        diff: ['A *promised* delivery time can be wrong. This uses the time each supplier **actually takes**.'],
         proof: ['Learned delivery times were **95% accurate**.'] },
       score: { plans: 'P', h: 'See what a late supplier really costs you',
         does: ['Shows each supplier\'s **real delivery time** and how often they are **on time**.', 'Shows how much of **your cash** sits in their stock.', 'Shows, in money, the **extra stock you keep** only because they are *unreliable*.'],
-        diff: ['Suppliers are usually judged on **price only**. Here you see the **full cost**, a number you can use when you **negotiate**.'] },
+        diff: ['**Price alone** hides part of what a supplier costs you. Here you see the **full cost**, a number you can use when you **negotiate**.'] },
       dead: { plans: 'S', h: 'Find the money stuck on your shelves',
         does: ['Lists products that have **stopped selling**, and how much **cash is stuck** in them.', 'Helps you decide what to **put on discount** or **stop buying**.'],
         diff: ['Each product is compared with **its own past**, so a *slow but steady* product, or a winter coat in summer, is **not wrongly flagged**.'] },
       cash: { plans: 'P', h: 'No surprise bills from your suppliers',
         does: ['Shows **when** the money for this week\'s orders must be paid: the **deposit now**, **the rest later**.', 'On *Store*: what your stock will cost **each month for the next 3 months**.'],
-        diff: ['Most stock apps say **what** to buy, not **when you pay** for it. Here buying and cash planning go **together**.'],
+        diff: ['Knowing **what** to buy is half the job. You also need to know **when you pay** for it. Here they go **together**.'],
         proof: ['The 3-month estimate was **88% right** on average across 20 store-years.'] },
       accuracy: { plans: 'B', h: 'Don\'t trust us. Test it on your own shop.',
         does: ['**Hides your last months** from itself, **forecasts them**, then shows how close it came.', 'Puts a *simple guess* next to it. If the simple guess was closer, **it tells you**.', 'From then on, every month the app **writes down its guess** for each product.', 'When you type what really sold, this page shows **guess and real side by side**.'],
-        diff: ['Most forecasts ask you to *just trust them*. This one **keeps score** in front of you.'],
+        diff: ['A forecast is easy to make and easy to forget. This one **keeps score** in front of you.'],
         proof: ['On 20 real store-years, the score an owner would have seen was usually **about 4 points** from how the *next 6 months* really went.'] },
       health: { plans: 'B', h: 'Catch typing mistakes before they cost you',
         does: ['Checks what you typed for problems like a **price below cost**, a **missing supplier**, or a month with an **extra zero**.', '**Red** means *fix it now* (it could cause a wrong order). **Amber** means *have a look*.'],
@@ -155,10 +155,10 @@ export const WHY = {
     pages: {
       dash: { plans: 'B', h: 'شوف فلوسك فين، بنظرة واحدة',
         does: ['بتوريك **تطلب إيه دلوقتي**.', 'بتوريك قد إيه **فلوس واقفة على الرفوف**، وقد إيه منهم في بضاعة *مش محتاجها*.', 'بتوريك البرنامج **اتعلم إيه عن محلك** لحد دلوقتي.'],
-        diff: ['أغلب برامج المخزون بتقولك *عندك إيه* بس. ده بيقولك *تعمل إيه*: **تطلب**، **تستنى**، ولا **توقف شرا**.', '*الربح المعرض للخطر* وأدوات Store موجودين في باقة **Store**.'] },
+        diff: ['ملف المخزون البسيط بيقولك *عندك إيه* بس. ده بيقولك *تعمل إيه*: **تطلب**، **تستنى**، ولا **توقف شرا**.', '*الربح المعرض للخطر* وأدوات Store موجودين في باقة **Store**.'] },
       plan: { plans: 'B', h: 'طلبيات الأسبوع ده، جاهزة تتبعت',
         does: ['بتعرض **كل منتج محتاج يتطلب**، متقسم على الموردين.', 'الكميات متقربة لـ **كراتين كاملة** ولـ **أقل طلبية** عند كل مورد.', 'والمنتج اللي *قرب ميعاده* **بينضم لنفس التوصيلة**، فتطلب مرات أقل.', '**ضغطة واحدة** وتبعت الطلبية على واتساب.'],
-        diff: ['أغلب برامج المخزون بتنبهك لما البضاعة تقل، وبتسيب *"أطلب كام؟"* عليك. هنا **الكمية محسوبة لك**.', 'الكاش قليل؟ **خطة الميزانية** (*Store*) بتختار تشتري إيه الأول.'],
+        diff: ['تنبيه *"البضاعة قربت تخلص"* بيقولك إمتى، وبيسيب *"أطلب كام؟"* عليك. هنا **الكمية محسوبة لك**.', 'الكاش قليل؟ **خطة الميزانية** (*Store*) بتختار تشتري إيه الأول.'],
         proof: ['على مبيعات حقيقية من وول مارت، **99.7%** من اللي الزباين طلبوه كان **موجود على الرف**.', 'وتكلفة المخزون طلعت **أقل بـ 45% في السنة** من *الطلب لما الرف يقرب يفضى*، على نفس الـ 20 سنة فرع.', 'وبكاش **أقل بـ 20%**، خطة الميزانية ضيعت ربح **أقل بـ 72%** من شراء الأكثر استعجالا الأول.'] },
       orders: { plans: 'B', h: 'إجابة واضحة لكل منتج',
         does: ['كل منتج ليه حكم واحد: **اطلب النهارده**، **اطلب الأسبوع ده**، **زوّده على الطلبية دي**، **تمام**، أو **بضاعة زيادة**.', 'وجنبه **السبب**: البضاعة هتكفي كام يوم، و*الطلبية ممكن توصل إمتى*.'],
@@ -170,24 +170,24 @@ export const WHY = {
         proof: ['على مستوى المحل كله، الشهر الجاي طلع **صح 91.9%**. وتكرار السنة اللي فاتت جاب *80.9%*.'] },
       trends: { plans: 'S', h: 'حكاية كل منتج في رسمة واحدة',
         does: ['بترسم لكل منتج **مبيعاته اللي فاتت**، و**توقعه**، و**إمتى تطلب تاني**.', 'بتوريك بنظرة لو المنتج **بيسرّع** أو **بيهدى**.'],
-        diff: ['أغلب التقارير بتبص **لورا** بس. الرسوم دي بتبص **لقدام** كمان.'] },
+        diff: ['تقرير المبيعات بيبص **لورا**. الرسوم دي بتبص **لقدام** كمان.'] },
       incoming: { plans: 'B', h: 'اعرف إيه اللي جاي، ومين اللي بيتأخر',
         does: ['بتعرض كل حاجة **في الطريق**، و**ميعاد الوصول المتوقع**.', 'وكل ما تعلّم على طلبية إنها *وصلت*، البرنامج بيتعلم المورد ده بياخد قد إيه **بجد**.'],
-        diff: ['أغلب البرامج بتصدق مدة التوريد اللي المورد *وعد بيها*. ده بيستخدم المدة اللي **بياخدها فعلا**.'],
+        diff: ['المدة اللي المورد *وعد بيها* ممكن تطلع غلط. ده بيستخدم المدة اللي كل مورد **بياخدها فعلا**.'],
         proof: ['مدد التوريد اللي البرنامج اتعلمها طلعت **دقيقة 95%**.'] },
       score: { plans: 'P', h: 'شوف المورد اللي بيتأخر بيكلفك كام',
         does: ['بتوريك **مدة التوريد الحقيقية** لكل مورد، وبيلتزم **بالميعاد** قد إيه.', 'بتوريك قد إيه من **فلوسك** في بضاعته.', 'وبتوريك بالفلوس **البضاعة الزيادة اللي شايلها** بس علشان هو *مش ملتزم*.'],
-        diff: ['الموردين عادة بيتقيموا **بالسعر بس**. هنا بتشوف **التكلفة كاملة**، رقم تقدر تستخدمه وإنت **بتتفاوض**.'] },
+        diff: ['**السعر لوحده** بيخبي جزء من تكلفة المورد. هنا بتشوف **التكلفة كاملة**، رقم تقدر تستخدمه وإنت **بتتفاوض**.'] },
       dead: { plans: 'S', h: 'لاقي الفلوس الواقفة على رفوفك',
         does: ['بتعرض المنتجات اللي **وقفت عن البيع**، وقد إيه **فلوس واقفة** فيها.', 'بتساعدك تقرر تعمل **خصم** على إيه أو **توقف شرا** إيه.'],
         diff: ['كل منتج بيتقارن **بماضيه هو**، فالمنتج *البطيء بس الثابت*، أو جاكيت الشتا في الصيف، **مبيطلعش غلط** في القايمة.'] },
       cash: { plans: 'P', h: 'مفيش فواتير موردين بتفاجئك',
         does: ['بتوريك **إمتى** لازم تدفع فلوس طلبيات الأسبوع ده: **المقدم دلوقتي** و**الباقي بعدين**.', 'وفي *Store*: البضاعة هتكلفك كام **كل شهر في الـ 3 شهور الجاية**.'],
-        diff: ['أغلب برامج المخزون بتقولك تشتري **إيه**، مش **هتدفع إمتى**. هنا الشرا وتخطيط الكاش **مع بعض**.'],
+        diff: ['إنك تعرف تشتري **إيه** ده نص الشغل. لازم تعرف كمان **هتدفع إمتى**. هنا الاتنين **مع بعض**.'],
         proof: ['تقدير الـ 3 شهور طلع **صح 88%** في المتوسط على 20 سنة فرع.'] },
       accuracy: { plans: 'B', h: 'متصدقناش. جرّبه على محلك انت.',
         does: ['**بيخبي آخر شهور عندك** عن نفسه، و**يتوقعها**، وبعدين يوريك قرب قد إيه.', 'وبيحط جنبه *تخمين بسيط*. ولو التخمين البسيط كان أقرب، **بيقولك**.', 'وبعد كده، كل شهر البرنامج **بيكتب توقعه** لكل منتج.', 'ولما تكتب اللي اتباع فعلا، الصفحة دي بتحط **التوقع والحقيقي جنب بعض**.'],
-        diff: ['أغلب التوقعات عايزاك *تصدقها وخلاص*. ده **بيعرض النتيجة** قدامك.'],
+        diff: ['التوقع سهل يتعمل وسهل يتنسي. ده **بيعرض النتيجة** قدامك.'],
         proof: ['على 20 سنة فرع حقيقية، النتيجة اللي صاحب المحل كان هيشوفها كانت غالبا بعيدة **بحوالي 4 نقط** عن اللي حصل فعلا في *الـ 6 شهور اللي بعدها*.'] },
       health: { plans: 'B', h: 'امسك غلطات الكتابة قبل ما تكلفك',
         does: ['بيراجع اللي كتبته ويدور على مشاكل زي **سعر أقل من التكلفة**، أو **مورد ناقص**، أو شهر عليه **صفر زيادة**.', '**الأحمر** معناه *صلّحها دلوقتي* (ممكن تطلّع طلبية غلط). **الأصفر** معناه *بص عليها*.'],

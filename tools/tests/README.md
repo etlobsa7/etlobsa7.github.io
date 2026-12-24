@@ -64,7 +64,9 @@ Other scripts:
 `results/` holds the last full runs for v36 and v37. The live engine is v38: it gives the same answers as v37
 everywhere except the supplier comparison, whose own results are in `suppliers.txt`. The folder also has the app against simple ordering habits (`habits_v37.txt`, also with cheaper and dearer orders and storage), and the
 forecast against standard models (`models_v37.txt`).
-The website's numbers use product seed 2015. Tuning only ever used other seeds.
+The website's numbers use product seed 2015. Tuning only ever used other seeds. Those other picks come from the same ten
+stores and years, and about 1 product in 10 is in both, so the published numbers are not fully independent of the
+tuning. `results/foods_v38.txt` is the separate check: food products, which no tuning run has used.
 
 ## Method
 
