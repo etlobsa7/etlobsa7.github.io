@@ -24,6 +24,12 @@ for (const theme of ['dark', 'light']) for (const lang of ['en', 'ar']) {
   if (which.includes('app')) {
     const { page, ctx } = await openApp(b, s.url, Engine, { plan: 'store', lang, theme, still: true });
     for (const t of ['dash', 'plan', 'orders', 'demand', 'trends', 'incoming', 'score', 'dead', 'cash', 'accuracy', 'health', 'products', 'suppliers', 'ordered', 'seasons', 'settings']) { await goTab(page, t); await scan(page, `app ${lang} ${theme} ${t}`); }
+    // the file import: where to get the file, one row per sale, one row per product, and the bar shown afterwards
+    await goTab(page, 'products'); await page.click('[data-act="importOpen"]'); await scan(page, `app ${lang} ${theme} import start`);
+    const [fc] = await Promise.all([page.waitForEvent('filechooser'), page.click('[data-imp-act="choose"]')]);
+    await fc.setFiles({ name: 'x.csv', mimeType: 'text/csv', buffer: Buffer.from('Name,Created at,Financial Status,Lineitem quantity,Lineitem name,Lineitem price\n' + Array.from({ length: 200 }, (_, i) => `#${i},2026-${String(i % 12 + 1).padStart(2, '0')}-0${i % 9 + 1} 10:00:00 +0200,paid,2,Shirt - ${i % 3 ? 'M' : 'L'},250`).join('\n')) });
+    await page.waitForSelector('#imp-sum'); await page.evaluate(() => { document.querySelector('.imp-cols').open = true; }); await scan(page, `app ${lang} ${theme} import sales`);
+    await page.click('[data-imp-act="table"]'); await scan(page, `app ${lang} ${theme} import table`); await page.click('[data-imp-act="sales"]'); await page.click('[data-imp-act="go"]'); await page.waitForTimeout(300); await scan(page, `app ${lang} ${theme} import done`);
     await ctx.close();
   }
 }
