@@ -7,6 +7,8 @@ const root = process.argv[2], which = process.argv.slice(3).length ? process.arg
 const axe = fs.readFileSync(new URL('./node_modules/axe-core/axe.min.js', import.meta.url), 'utf8');
 const s = serve(root), b = await launch(); let total = 0, pages = 0; const seen = {};
 async function scan(page, label) {
+  // colours are only final once the fades have finished
+  await page.evaluate(() => Promise.race([new Promise(r => setTimeout(r, 1500)), Promise.allSettled(document.getAnimations().filter(a => a.effect && a.effect.getComputedTiming().iterations !== Infinity).map(a => a.finished))]).then(() => 0));
   await page.addScriptTag({ content: axe });
   const r = await page.evaluate(async () => (await axe.run(document, { resultTypes: ['violations'], runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] } })).violations.map(v => ({ id: v.id, impact: v.impact, n: v.nodes.length, sample: v.nodes[0].html.slice(0, 140), why: (v.nodes[0].any[0] || {}).message || '' })));
   pages++; r.forEach(v => { total += v.n; const k = v.id + ' | ' + v.sample; if (!seen[k]) { seen[k] = 1; console.log(`  ${label}: ${v.id} (${v.impact}) x${v.n} ${v.sample} ${v.why.slice(0, 120)}`); } });

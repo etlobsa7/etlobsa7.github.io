@@ -52,7 +52,7 @@ Other scripts:
 | `bench.mjs`, `cmp.mjs` | A quick version of the main test (seconds, 4 workers) and a side-by-side print, used while tuning on other products than the published ones |
 | `policy.mjs` | The app against simple habits played on the same shops and days: a low-stock alert, keeping two months, reordering last month's sales, topping up to N months once a month |
 | `cash.mjs` | Cash-short shops: the budget plan against buying the most urgent first and cutting everything evenly |
-| `compare_suppliers.mjs` | Gives every product a second supplier, plays both for the whole year and checks which one was really cheaper |
+| `compare_suppliers.mjs` | Moves one product at a time to a second supplier, plays the whole shop for the real year with and without the move and checks which one was really cheaper: `<data> [seed] [products per store-year] [repeats] [alike or import]` (`import` = cheaper but slower, with big minimums) |
 | `features.mjs` | Overstock flags with a known truth, the year-ahead range, cash flow totals, learned delivery times |
 | `typing_mistakes.mjs`, `health_test.mjs` | Eight mistakes owners make, put in one at a time: is each one caught? And how many correct products get a mark? |
 | `own_shop_proof.mjs` | Is the score "tested on your own shop" shows from the last 6 months a fair guide to the next 6? |
@@ -61,8 +61,8 @@ Other scripts:
 | `prep_foods.py` | The same Walmart stores with food products, a set never used for tuning |
 | `speed.mjs` | Time to compute a 200-product shop |
 
-`results/` holds the last full runs for the engine that was live before (v36) and the one live now (v37),
-the app against simple ordering habits (`habits_v37.txt`, also with cheaper and dearer orders and storage), and the
+`results/` holds the last full runs for v36 and v37. The live engine is v38: it gives the same answers as v37
+everywhere except the supplier comparison, whose own results are in `suppliers.txt`. The folder also has the app against simple ordering habits (`habits_v37.txt`, also with cheaper and dearer orders and storage), and the
 forecast against standard models (`models_v37.txt`).
 The website's numbers use product seed 2015. Tuning only ever used other seeds.
 

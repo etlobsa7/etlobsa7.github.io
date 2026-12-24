@@ -86,7 +86,7 @@ export function replay(Engine, d, opts) {
     const kp = typeof opts.keep === 'function' ? opts.keep(i) : opts.keep;
     if (kp) h = h.map((v, k) => (k < 36 - kp ? null : v));  // a young product: only its last months exist
     if (opts.stockout && i % opts.stockout.every === 0) h = h.map((v, k) => (k >= 36 - opts.stockout.months ? 0 : v)); // the shelf was empty in the last months, so nothing sold
-    return { id: 'p' + i, name: it.id, supplierId: opts.supOf ? opts.supOf(i) : SUPPLIERS[i % 3].id, profileId: opts.profile || 'flat', sales: h.slice(24), older: h.slice(0, 24), cost: opts.costOf ? opts.costOf(i, price) : Math.round(price * 55) / 100, price, onHand: 0, onOrder: 0, sl: 95, altSuppliers: opts.altOf ? opts.altOf(i, price) : [], fcHist: [] };
+    return { id: 'p' + i, name: it.id, supplierId: (opts.supOf && opts.supOf(i)) || SUPPLIERS[i % 3].id, profileId: opts.profile || 'flat', sales: h.slice(24), older: h.slice(0, 24), cost: opts.costOf ? opts.costOf(i, price) : Math.round(price * 55) / 100, price, onHand: 0, onOrder: 0, sl: 95, altSuppliers: opts.altOf ? opts.altOf(i, price) : [], fcHist: [] };
   });
   const N = items.length, st = items.map(() => ({ onHand: 0, pipe: [], served: 0, lost: 0, mServed: 0, stockDays: 0, cycles: 0, badCycles: 0, lostSinceArrival: 0 }));
   let curK = dStart; // the day the shop is on; the engine is told the same day 11 years later, inside its Ramadan calendar

@@ -1,0 +1,16 @@
+Compare suppliers, 24 December 2026. 20 store-years, 400 products, seed 2015, 4 repeats of each year.
+One product at a time is moved to a second supplier and the whole shop is played for the real year with and without the move.
+"Right" = the supplier named cheapest really cost less that year (products under 1% apart are left out as too close to call).
+"Saved" = money saved by following the pick, as a share of what a perfect pick would have saved.
+
+1. The other supplier has normal terms (7, 14 or 21 days) and a price 10% lower to 10% higher
+   app now (v38)     right 83.1%   saved 85.6%
+   app before (v37)  right 76.8%   saved 75.8%
+   lowest price      right 83.7%   saved 85.6%
+
+2. The other supplier is 0 to 16% cheaper but slower (25 to 54 days), later, with big minimums and cartons
+   app now (v38)     right 77.8%   saved 85.8%
+   app before (v37)  right 76.7%   saved 82.3%
+   lowest price      right 54.5%   saved 56.6%
+
+Run: ENGINE=/path/engine.js node compare_suppliers.mjs <data> 2015 20 4 alike   (or: import)
