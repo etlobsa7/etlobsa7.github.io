@@ -797,20 +797,16 @@ html[dir="rtl"] .app-bg::after{-webkit-mask-image:radial-gradient(ellipse at 22%
 .alert.good,.msg.ok{background:linear-gradient(var(--ok-bg),var(--ok-bg)),var(--bg)}
 .alert.info,.msg.info{background:linear-gradient(var(--accent-bg),var(--accent-bg)),var(--bg)}
 @media (max-width:900px){.bg-pile,.bg-star{display:none}}
-/* the backdrop moves like the website hero: the star turns once every 90 s, the glow drifts, the cartons bob and
+/* the backdrop moves like the website hero: the star turns once every 90 s, the glow drifts, the cartons
    lean toward the pointer. Transform only, on its own layer; off on phones and for reduced motion */
 @media (min-width:901px) and (prefers-reduced-motion:no-preference){
   .bg-star{animation:bgStarTurn 90s linear infinite}
   .app-bg::before{animation:bgGlowDrift 14s ease-in-out infinite alternate}
   .bg-pile .pb{transition:transform .5s cubic-bezier(.2,.7,.2,1);transform:rotateY(calc(var(--tx,0) * 9deg)) rotateX(calc(var(--ty,0) * -6deg))}
-  .bg-pile .kbox{animation:bgBob 6s ease-in-out infinite}
-  .bg-pile .pb:nth-child(2) .kbox{animation-delay:-1.3s}.bg-pile .pb:nth-child(3) .kbox{animation-delay:-2.6s}
-  .bg-pile .pb:nth-child(4) .kbox{animation-delay:-3.9s}.bg-pile .pb:nth-child(5) .kbox{animation-delay:-5.2s}
 }
 .app-bg.still::before,.app-bg.still .bg-star,.app-bg.still .kbox{animation-play-state:paused}
 @keyframes bgStarTurn{to{transform:rotate(1turn)}}
 @keyframes bgGlowDrift{from{transform:translate(0,0) scale(1)}to{transform:translate(-6%,8%) scale(1.12)}}
-@keyframes bgBob{0%,100%{transform:rotateX(-18deg) rotateY(var(--ry,-24deg)) translateY(0)}50%{transform:rotateX(-18deg) rotateY(calc(var(--ry,-24deg) + 6deg)) translateY(-7px)}}
 @media (prefers-reduced-motion:reduce){.bg-star{transition:none}}
 @media print{.app-bg{display:none}}
 /* the two bars stand apart from the page: near-black on the light theme, slate on the dark theme */
@@ -1080,26 +1076,26 @@ html.theming,html.theming *{transition:background-color 200ms ease,color 200ms e
    which stops the second fade a few seconds after opening a page and the flash after each save) */
 
 /* page switch: plays only when you move to another page or first open the app, never while typing or saving */
-@keyframes vIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes vIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @keyframes vFade{from{opacity:0}to{opacity:1}}
 @keyframes vDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-@keyframes vPop{0%{opacity:0;transform:scale(.6)}70%{transform:scale(1.08)}100%{opacity:1;transform:none}}
-#view.enter > *{animation:vIn .5s cubic-bezier(.2,.7,.2,1) both}
-#view.enter > :nth-child(2){animation-delay:.06s}
-#view.enter > :nth-child(3){animation-delay:.12s}
-#view.enter > :nth-child(4){animation-delay:.18s}
-#view.enter > :nth-child(5){animation-delay:.24s}
-#view.enter > :nth-child(6){animation-delay:.3s}
-#view.enter > :nth-child(n+7){animation-delay:.34s}
-#view.enter .kpi{animation:vIn .45s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(.15s + var(--i,0) * 45ms)}
-#view.enter .today .big{animation:vPop .6s cubic-bezier(.2,.7,.2,1) .2s both}
-#view.enter .graph path.ln{stroke-dasharray:1;animation:vDraw 1.1s cubic-bezier(.4,.1,.2,1) .25s both}
-#view.enter .graph path[stroke-dasharray]{animation:vFade .6s ease 1.1s both}
-#view.enter .graph circle{animation:vFade .4s ease 1.2s both}
-#view.enter .t tbody tr.ani{animation:vFade .35s ease both;animation-delay:calc(.2s + var(--r,0) * 25ms)}
-.nav button[aria-current="page"]{animation:navPick .35s cubic-bezier(.2,.7,.2,1)}
+@keyframes vPop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+#view.enter > *{animation:vIn 220ms var(--ease-out) both}
+#view.enter > :nth-child(2){animation-delay:.02s}
+#view.enter > :nth-child(3){animation-delay:.04s}
+#view.enter > :nth-child(4){animation-delay:.06s}
+#view.enter > :nth-child(5){animation-delay:.08s}
+#view.enter > :nth-child(6){animation-delay:.1s}
+#view.enter > :nth-child(n+7){animation-delay:.1s}
+#view.enter .kpi{animation:vIn 220ms var(--ease-out) both;animation-delay:calc(.04s + var(--i,0) * 20ms)}
+#view.enter .today .big{animation:vPop 250ms var(--ease-out) .06s both}
+#view.enter .graph path.ln{stroke-dasharray:1;animation:vDraw .6s var(--ease-out) .06s both}
+#view.enter .graph path[stroke-dasharray]{animation:vFade .25s ease .45s both}
+#view.enter .graph circle{animation:vFade .2s ease .5s both}
+#view.enter .t tbody tr.ani{animation:vFade .2s ease both;animation-delay:calc(.04s + var(--r,0) * 8ms)}
+.nav button[aria-current="page"]{animation:navPick 180ms var(--ease-out)}
 @keyframes navPick{from{transform:scale(.97)}to{transform:none}}
-#bar-title.swap{animation:vIn .35s cubic-bezier(.2,.7,.2,1) both}
+#bar-title.swap{animation:vIn 200ms var(--ease-out) both}
 
 /* buttons lift, cards and rows respond to the pointer */
 @media (hover:hover) and (pointer:fine){
@@ -1110,20 +1106,19 @@ html.theming,html.theming *{transition:background-color 200ms ease,color 200ms e
 .kpi{transition:background .15s}
 .t tbody tr{transition:background .12s}
 
-/* reorder timeline and cash bars grow in; urgent dots pulse */
+/* reorder timeline and cash bars grow in; urgent dots pulse twice */
 @keyframes tlgrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-@keyframes tlpop{from{transform:scale(0)}to{transform:scale(1)}}
+@keyframes tlpop{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
 @keyframes tlpulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--crit) 45%,transparent)}70%{box-shadow:0 0 0 10px color-mix(in srgb,var(--crit) 0%,transparent)}100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--crit) 0%,transparent)}}
-.tl-fill,.cfbar{transform-origin:left center;animation:tlgrow .7s cubic-bezier(.2,.7,.2,1) both}
+.tl-fill,.cfbar{transform-origin:left center;animation:tlgrow .4s var(--ease-out) both}
 html[dir="rtl"] .tl-fill,html[dir="rtl"] .cfbar{transform-origin:right center}
-.tl-dot{animation:tlpop .35s ease-out both}
-.tl-dot.crit,.tl-dot.order{animation:tlpop .35s ease-out both,tlpulse 1.8s ease-out .6s infinite}
+.tl-dot{animation:tlpop 200ms var(--ease-out) both}
+.tl-dot.crit,.tl-dot.order{animation:tlpop 200ms var(--ease-out) both,tlpulse 1.4s ease-out .4s 2}
 
-/* the logo spins in, and again on hover */
-.mark .markico{flex:0 0 auto;animation:starIn 1.1s cubic-bezier(.2,1.4,.4,1) .15s both}
-@media (hover:hover) and (pointer:fine){.mark:hover .markico{animation:starSpin .9s cubic-bezier(.3,1.3,.5,1)}}
-@keyframes starIn{from{opacity:0;transform:rotate(-220deg) scale(.2)}}
-@keyframes starSpin{from{transform:rotate(-1turn) scale(.85)}}
+/* the logo turns into place, and a quarter turn on hover */
+.mark .markico{flex:0 0 auto;animation:starIn .6s var(--ease-out) backwards;transition:transform 350ms var(--ease-out)}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.mark:hover .markico{transform:rotate(90deg)}}
+@keyframes starIn{from{opacity:0;transform:rotate(-90deg) scale(.95)}}
 
 /* loading is a carton flipping, in slate */
 .spinner{width:30px;height:30px;border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);border-radius:3px;
@@ -3911,7 +3906,7 @@ function enterView() {
   view.querySelectorAll('.kpi b, .today .big').forEach(countUpEl);
   if (title) { title.classList.remove('swap'); void title.offsetWidth; title.classList.add('swap'); }
   clearTimeout(enterView.t);
-  enterView.t = setTimeout(() => { view.classList.remove('enter'); if (title) title.classList.remove('swap'); }, 2600);
+  enterView.t = setTimeout(() => { view.classList.remove('enter'); if (title) title.classList.remove('swap'); }, 1200);
 }
 
 function goTab(id, opts) {

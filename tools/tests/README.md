@@ -68,3 +68,9 @@ The website's numbers use product seed 2015. Tuning only ever used other seeds.
 - Yearly cost = placing orders + holding stock (25% of its value a year) + profit lost to empty shelves. Placing an
   order costs 20 per delivery plus a tenth of that for every product line on it.
 - Runs differ only in the random delivery delays.
+
+## Website motion and layout
+
+- `node motion.mjs <repo> <pictures folder>`: measures the sliding questions, the monthly/yearly switch, page jumps and anything left hidden after a full scroll.
+- `node cls.mjs <repo>`: lists every page jump and what caused it, in English and Arabic.
+- `node newsecs.mjs <repo> <pictures folder>`: the "how do you order today", Ramadan and "test it on your own shop" sections, in use, on 5 layouts.
