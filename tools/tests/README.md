@@ -30,6 +30,13 @@ Other scripts:
 | `prep_uci.py`, `run_hard.mjs`, `show_hard.mjs` | Hard cases: a UK online gift retailer with one year of history (UCI "Online Retail II"), slow sellers, products with gaps, new products, a stockout before the test year |
 | `fuzz.mjs` | Crash test: 5,000 random messy shops through the engine, every number checked |
 | `ramadan_test.mjs` | Synthetic check that the Ramadan season follows the calendar |
+| `ram_noise.mjs`, `ram_shop.mjs` | Made-up products and whole shops with noisy sales and nobody telling the app about Ramadan: does it find a real Ramadan peak, and stay quiet when there is none? The peaks are drawn day by day in shapes the app does not know |
+| `ram_replay.mjs` | Made-up seasonal shops played day by day for a year, through Ramadan and both Eids: what the orders cost and how much is sold |
+| `ram_probe.mjs` | One strong Ramadan product of the demo shop, forecast against what it was made to sell |
+| `site_shop.mjs` | The made-up Cairo clothing shop on the website: prints every order the engine places on the road to Eid 2027 and the stock on the shelf each day |
+| `same.mjs` | Run before every release: the compact engine that goes live must give exactly the answers of the readable one that was tested, on 1,200 shops that reach every branch |
+| `links.mjs` | Every link and button on the website, demo and app leads somewhere real; fails on any empty `#` link |
+| `phone.mjs` | The Arabic phone check: 90 screens of the website, sign-in, sign-up and app at 360 and 390 px; fails on sideways scroll, words cut off, small buttons, tiny text and English left on an Arabic screen |
 | `rig.mjs`, `app_smoke.mjs` | Opens the real app in Chromium against the engine file (no live server) and checks every page, plan, language and width |
 | `a11y.mjs` | axe scan (WCAG 2.1 A and AA) of website, demo and app; needs `npm i axe-core` in this folder |
 | `build_demo.mjs` | Rebuilds the demo's pages from the app with the demo shop (`DEMO_DATE=YYYY-MM-DD` fixes the date, `SERVER=/path/index.ts` makes the Sunday email preview with the server's own email code). Also copies over any app style the demo is missing |
@@ -40,7 +47,7 @@ Other scripts:
 | `language.mjs` | The language chosen on the website is the one the demo and the app open in |
 | `demo_shop.mjs` | The demo shop: 11 products and 4 suppliers chosen so every feature on every plan has something to show; its forecast history is what the engine really forecast over the last 6 months |
 | `demo_copy.mjs` | The demo's own words: the page of every feature by plan, and the explainer under the trial box on every page (English and Egyptian Arabic; every claim must stay true) |
-| `site_numbers.py` | Writes every test number and chart of the website from the results file, in English and Arabic: `python3 site_numbers.py <repo> results/walmart_v36.json` |
+| `site_numbers.py` | Writes every test number and chart of the website from the results file, in English and Arabic: `python3 site_numbers.py <repo> results/walmart_v37.json` |
 | `siteshot.mjs` | Pictures of the website's proof parts, with a check for script errors and sideways scroll |
 | `bench.mjs`, `cmp.mjs` | A quick version of the main test (seconds, 4 workers) and a side-by-side print, used while tuning on other products than the published ones |
 | `policy.mjs` | The app against simple habits played on the same shops and days: a low-stock alert, keeping two months, reordering last month's sales, topping up to N months once a month |
@@ -54,9 +61,9 @@ Other scripts:
 | `prep_foods.py` | The same Walmart stores with food products, a set never used for tuning |
 | `speed.mjs` | Time to compute a 200-product shop |
 
-`results/` holds the last full runs for the engine that was live before (v35) and the one live now (v36),
-the app against simple ordering habits (`habits_v36.txt`, also with cheaper and dearer orders and storage), and the
-forecast against standard models (`models_v36.txt`).
+`results/` holds the last full runs for the engine that was live before (v36) and the one live now (v37),
+the app against simple ordering habits (`habits_v37.txt`, also with cheaper and dearer orders and storage), and the
+forecast against standard models (`models_v37.txt`).
 The website's numbers use product seed 2015. Tuning only ever used other seeds.
 
 ## Method

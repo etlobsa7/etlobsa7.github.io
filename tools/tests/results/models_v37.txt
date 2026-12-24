@@ -1,0 +1,23 @@
+The app's forecast against standard forecasting models (Nixtla statsforecast) on the same products and months, engine v37.
+20 Walmart store-years, product seed 2015, next month's sales. How right, in %: single products / whole shop;
+the last column is in how many of the 20 store-years the app was closer on single products.
+
+app                       71.1   91.5
+SESOpt                    71.0   91.4  15
+Theta                     70.3   91.2  17
+AutoTheta                 69.9   91.2  17
+Naive                     69.9   91.0  17
+OptimizedTheta            69.9   91.1  17
+AutoETS                   69.7   91.3  18
+ADIDA                     69.5   90.6  18
+IMAPA                     69.5   90.6  18
+Average of 3 months       69.2   90.9  18
+Holt                      69.2   90.9  17
+CrostonOptimized          68.4   90.1  19
+TSB                       68.4   89.7  19
+AutoARIMA                 67.4   90.7  18
+Average of 12 months      65.4   87.9  19
+CES                       63.2   89.9  20
+HoltWinters               59.4   88.4  20
+HistoricAverage           59.2   81.6  20
+SeasonalNaive             52.1   81.8  20
