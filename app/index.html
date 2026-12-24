@@ -179,9 +179,10 @@ html[dir="rtl"] .grid .stick{box-shadow:inset -4px 0 0 var(--vb),inset 1px 0 0 v
 .pf-key i.r,.pf-c .r{background:var(--line-3,#9db4cf)}.pf-key i.f,.pf-c .f{background:var(--accent)}
 .pf-cols{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;max-width:640px}.pf-m .num{text-align:center}.pf-m{text-align:center;display:grid;gap:1px;font-size:13px;min-width:0}.pf-m .f{color:var(--accent);font-weight:600}.pf-m small{color:var(--muted);font-size:12.5px}
 .pf-c{height:120px;display:flex;align-items:flex-end;justify-content:center;gap:3px;border-bottom:1px solid var(--line);margin-bottom:4px}.pf-c i{width:min(22px,40%);height:var(--h);border-radius:4px 4px 0 0;transform-origin:bottom}
-.pf-sets{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px 28px;margin:20px 0 6px}.pf-set h3{font-size:15px;margin:0 0 8px}
+.pf-sets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:18px 28px;margin:20px 0 6px}.pf-set h3{font-size:15px;margin:0 0 8px}
 .pf-row{display:grid;grid-template-columns:minmax(0,150px) 1fr auto;gap:10px;align-items:center;font-size:13.5px;margin:6px 0}.pf-row i{height:9px;border-radius:9px;background:var(--accent-bg);overflow:hidden}.pf-row i b{display:block;height:100%;width:var(--w);border-radius:9px;background:var(--line-3,#9db4cf);transform-origin:left}
 [dir=rtl] .pf-row i b{transform-origin:right}.pf-row em{font-style:normal;font-variant-numeric:tabular-nums}.pf-row.me{font-weight:700;color:var(--ink)}.pf-row.me i b{background:var(--accent)}.pf-say{margin:12px 0 0;color:var(--ink)}
+@media (max-width:560px){.pf-row{grid-template-columns:1fr auto;gap:3px 10px}.pf-row span{grid-column:1}.pf-row em{grid-column:2;grid-row:1}.pf-row i{grid-column:1/-1}}
 @media (prefers-reduced-motion:no-preference){.pf-c i{animation:pfUp .5s cubic-bezier(.22,1,.36,1) var(--d) both}.pf-row i b{animation:pfIn .6s cubic-bezier(.22,1,.36,1) var(--d) both}@keyframes pfUp{from{transform:scaleY(0)}}@keyframes pfIn{from{transform:scaleX(0)}}}
 .v-JOIN{color:var(--accent);background:var(--accent-bg)}
 .v-OK{color:var(--ok);background:var(--ok-bg)}
@@ -256,7 +257,7 @@ html[dir="rtl"] .switch input:checked::after{transform:translateX(-18px)}
 @media (max-width:520px){.months{grid-template-columns:repeat(6,minmax(0,1fr))!important;row-gap:8px}}
 @media (max-width:520px){.profiles{grid-template-columns:1fr}}
 .prof{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:16px}
-.prof-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.prof-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}.prof{min-width:0}.prof-head input{flex-basis:160px}
 .prof-head input{font-weight:600;font-size:15px;border:1px solid var(--line);border-radius:7px;padding:6px 9px;min-width:0;flex:1}
 .prof-head h3{flex:1}
 .bars{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;align-items:end;height:74px;margin:6px 0 4px;border-bottom:1px solid var(--line);position:relative}
@@ -346,6 +347,7 @@ html[dir="rtl"] .steps li{padding:0 44px 18px 0}
 .cfbar-track{flex:1;height:20px;background:var(--wash-2);border-radius:5px;overflow:hidden}
 .cfbar{height:100%;background:var(--accent);border-radius:5px;min-width:2px}
 .cfval{flex:0 0 90px;text-align:end;font-variant-numeric:tabular-nums;font-weight:600;font-size:13.5px}
+@media (max-width:480px){.cfrow{flex-wrap:wrap;gap:4px 12px}.cflabel{flex:1 1 100%}.cfval{flex:0 0 auto}}
 .why{font-size:12.5px;color:var(--muted);font-weight:400;white-space:normal;max-width:52ch;margin-top:3px;line-height:1.45}
 .t td .why{white-space:normal}
 
@@ -2541,10 +2543,10 @@ ar: {
   'chk.hide': 'إخفاء',
   'tv.title': 'تجربتك المجانية: {left}',
   'tv.found': 'من بياناتك لحد دلوقتي، الأداة لقت:',
-  'tv.order': '{n} منتج محتاج يتطلب دلوقتي، بإجمالي {v}',
+  'tv.order': '{n} منتج محتاج يتطلب دلوقتي، بإجمالي {v}', 'tv.order.one': 'منتج واحد محتاج يتطلب دلوقتي، بإجمالي {v}',
   'tv.orderNone': 'مفيش حاجة محتاجة تتطلب الأسبوع ده',
   'tv.over': '{v} فلوس محبوسة في مخزون زيادة عن اللازم',
-  'tv.dead': '{n} منتج وقف بيع، ومخزونهم {v}',
+  'tv.dead': '{n} منتج وقف بيع، ومخزونهم {v}', 'tv.dead.one': 'منتج واحد وقف بيع، ومخزونه {v}',
   'tv.fit': 'منتجاتك الـ {n} تكفيها كمان {plan} ({price} {per})، لو مش محتاج المميزات الزيادة.',
   'tv.first': 'أول دفعة يوم {date}. تقدر تغير الباقة أو توقف قبلها.',
   'lock.prev': 'عرض توضيحي',
@@ -2638,7 +2640,7 @@ ar: {
   'plan.pro': 'باقة Pro',
   'plan.store': 'باقة Store',
   'plan.usage': '{n} من {max} منتج',
-  'plan.usageUnl': '{n} منتج',
+  'plan.usageUnl': '{n} منتج', 'plan.usageUnl.one': 'منتج واحد',
 
   'status.saved': 'كل التعديلات اتحفظت',
   'status.saving': 'بيتحفظ',
@@ -2682,7 +2684,7 @@ ar: {
   'bulk.count': 'متحدد {n}',
   'bulk.delete': 'امسح المتحدد',
   'bulk.confirm': 'تمسح {n} منتج؟ مش هينفع ترجع فيها من هنا.',
-  'bulk.deleted': 'اتمسح {n} منتج',
+  'bulk.deleted': 'اتمسح {n} منتج', 'bulk.deleted.one': 'اتمسح منتج واحد',
   'limit.suppliers': 'باقتك بتغطي {max} مورد. رقّي باقتك علشان تاخد مساحة أكبر.',
   'upgrade': 'شوف Pro',
 
@@ -2737,12 +2739,12 @@ ar: {
   'ram.moon': 'البداية ممكن تتحرك يوم حسب رؤية الهلال.',
   'dash.and': ' و',
   'dash.sup1': 'مورد واحد',
-  'dash.supN': '{n} مورد',
+  'dash.supN': '{n} مورد', 'dash.supN.one': 'مورد واحد',
   'dash.calmT': 'مفيش حاجة تتطلب دلوقتي',
   'dash.calmP': 'كل المنتجات فوق نقطة إعادة الطلب.',
   'dash.openPlan': 'افتح خطة الشراء',
-  'dash.fix': 'عدد {n} منتج فيهم مشاكل في البيانات ممكن تطلّع طلبية غلط.',
-  'dash.review': 'عدد {n} منتج يستاهلوا مراجعة.',
+  'dash.fix': 'عدد {n} منتج فيهم مشاكل في البيانات ممكن تطلّع طلبية غلط.', 'dash.fix.one': 'فيه منتج واحد بياناته فيها مشكلة ممكن تطلّع طلبية غلط.',
+  'dash.review': 'عدد {n} منتج يستاهلوا مراجعة.', 'dash.review.one': 'فيه منتج واحد يستاهل مراجعة.',
   'dash.openHealth': 'افتح فحص البيانات',
   'dash.budgetOver': 'طلبات الأسبوع ده أعلى من الكاش المتاح بـ {v}. قلل كل طلب بنفس النسبة بدل ما تلغي طلبات كاملة.',
   'k.stock': 'فلوس في المخزون',
@@ -2765,7 +2767,7 @@ ar: {
   'k.overS': 'تمن البضاعة اللي فوق حد المخزون الزيادة',
   'k.aic': 'تكلفة المخزون في السنة',
   'k.aicS': 'اللي عمل الطلبات وتخزين البضاعة المفروض يكلفوه في الـ 12 شهر الجايين',
-  'dash.decisions': 'القرارات لـ {n} منتج',
+  'dash.decisions': 'القرارات لـ {n} منتج', 'dash.decisions.one': 'القرار لمنتج واحد',
   'dash.abc': 'المبيعات جاية منين',
   'dash.abcA': 'منتجات A',
   'dash.abcB': 'منتجات B',
@@ -2811,7 +2813,7 @@ ar: {
   'dead.emptyP': 'كل منتج عنده مخزون لسه بيتباع بمعدل قريب من المعتاد.',
   'dead.total': 'فلوس متجمدة في البضاعة الراكدة',
   'dead.idle': 'مباعتش من',
-  'dead.months': '{n} شهر',
+  'dead.months': '{n} شهر', 'dead.months.one': 'شهر واحد',
   'dead.was': 'متوسطه حوالي {n} في الشهر على آخر 12 شهر',
   'dead.action': 'يستاهل خصم يتصرف فيه، أو تشيله من طلبياتك الجاية.',
   'dead.locked': 'تقرير البضاعة الراكدة متاح في باقة Store.',
@@ -2829,7 +2831,7 @@ ar: {
   'cash.bySupplier': 'حسب المورد',
   'cash.deposit': 'مقدم دلوقتي',
   'cash.balance': 'الباقي',
-  'cash.balanceIn': 'مستحق خلال {n} يوم',
+  'cash.balanceIn': 'مستحق خلال {n} يوم', 'cash.balanceIn.one': 'مستحق خلال يوم',
   'cash.note': 'حدد نسبة المقدم وعدد أيام السداد لكل مورد في صفحة الموردين. مفيش حاجة هنا متخمنة من خانة الشروط، بس من الرقمين دول.',
   'cash.locked': 'توقع التدفق النقدي متاح في باقتي Pro وStore.',
   'sup.deposit': 'المقدم',
@@ -2882,7 +2884,7 @@ ar: {
   'imp.unknownSup': '{n} صف فيهم مورد مش موجود في صفحة الموردين، فاتسابوا من غير مورد.',
   'imp.overLimit': 'باقتك بتغطي {max} منتج، فـ {n} صف جديد مش هيتستوردوا.',
   'imp.go': 'استورد',
-  'imp.done': 'اتستورد {n} منتج. افتح صفحة فحص البيانات بعدها.',
+  'imp.done': 'اتستورد {n} منتج. افتح صفحة فحص البيانات بعدها.', 'imp.done.one': 'اتستورد منتج واحد. افتح صفحة فحص البيانات بعدها.',
   'imp.fail': 'الملف ده ماتقراش. احفظه بصيغة xlsx أو csv وجرب تاني.',
   'imp.empty': 'الملف مفيهوش صفوف منتجات.',
   'imp.tip': 'صف لكل منتج، وعمود لكل شهر مبيعات، الأقدم الأول، لحد 36 شهر. لو فيه سنتين أو أكتر، الأداة بتتعلم موسم كل منتج من مبيعاتك انت. سيب الشهر فاضي لو البضاعة كانت خلصانة.',
@@ -2894,11 +2896,11 @@ ar: {
   'up.k2': 'قطع جاية', 'up.k2s': 'في كل الطلبيات المفتوحة',
   'up.k3': 'قيمة اللي في الطريق', 'up.k3s': 'بسعر التكلفة',
   'up.k4': 'أقرب وصول', 'up.k4s': 'التاريخ المتوقع', 'up.k4late': '{n} متأخرة',
-  'up.today': 'المفروض النهارده', 'up.tomorrow': 'بكرة', 'up.inDays': 'بعد {n} يوم', 'up.lateBy': 'متأخرة {n} يوم', 'up.late1': 'متأخرة يوم',
+  'up.today': 'المفروض النهارده', 'up.tomorrow': 'بكرة', 'up.inDays': 'بعد {n} يوم', 'up.inDays.one': 'بعد يوم', 'up.lateBy': 'متأخرة {n} يوم', 'up.late1': 'متأخرة يوم',
   'up.manage': 'عدّل في البضاعة المطلوبة',
   'up.cmp': 'مدد توريد الموردين', 'up.cmpLede': 'من الطلبيات اللي اتعلّمت إنها وصلت. "خدت" هي المدة الحقيقية من بعت الطلبية لحد وصولها.',
   'up.orders': 'طلبيات وصلت', 'up.avgTook': 'متوسط اللي خدته', 'up.onTime': 'في الميعاد',
-  'up.keeps': 'ملتزم بالميعاد', 'up.lateAvg': 'متأخر حوالي {n} يوم في المتوسط', 'up.early': 'غالبا بيوصل بدري',
+  'up.keeps': 'ملتزم بالميعاد', 'up.lateAvg': 'متأخر حوالي {n} يوم في المتوسط', 'up.lateAvg.one': 'متأخر حوالي يوم في المتوسط', 'up.early': 'غالبا بيوصل بدري',
   'up.empty': 'مفيش حاجة في الطريق', 'up.emptyP': 'ضيف الطلبيات اللي طلبتها في البضاعة المطلوبة، أو دوس "اتبعتت" في خطة الشراء.',
   'up.noneOpen': 'مفيش طلبيات في الطريق دلوقتي.',
   'os.title': 'البضاعة المطلوبة',
@@ -2924,7 +2926,7 @@ ar: {
   'ord.history': 'طلبيات وصلت',
   'ord.took': 'خدت',
   'ord.promised': 'المتفق عليه',
-  'ord.days': '{n} يوم',
+  'ord.days': '{n} يوم', 'ord.days.one': 'يوم واحد',
   'ord.arrived': 'وصلت يوم',
   'sc.actual': 'التوريد الفعلي',
   'sc.actualS': 'متوسط الطلبيات اللي وصلت',
@@ -2967,7 +2969,7 @@ ar: {
   'sea.add': 'ضيف شكل',
   'sea.dup': 'نسخة',
   'sea.reset': 'رجّع الأصلي',
-  'sea.used': 'مستخدم في {n} منتج',
+  'sea.used': 'مستخدم في {n} منتج', 'sea.used.one': 'مستخدم في منتج واحد',
   'sea.newName': 'موسمي',
   'sea.delConfirm': 'تمسح "{name}"؟ المنتجات اللي عليه هتحتاج شكل جديد.',
   'sea.ramadan': 'رمضان بييجي بدري حوالي 11 يوم كل سنة. راجع الشكل ده سنويا.',
@@ -3063,10 +3065,10 @@ ar: {
   'plan.rhythm': 'الطلبية الجاية منه بعد حوالي {d} يوم',
   'plan.empty': 'مفيش حاجة تتطلب الدورة دي',
   'plan.emptyP': 'كل المنتجات فوق نقطة إعادة الطلب. ارجع تاني بعد ما تحدث المخزون.',
-  'plan.lines': '{n} منتج',
+  'plan.lines': '{n} منتج', 'plan.lines.one': 'منتج واحد',
   'plan.lines1': 'منتج واحد',
   'plan.units': '{n} قطعة',
-  'plan.lt': 'مدة التوريد {n} يوم',
+  'plan.lt': 'مدة التوريد {n} يوم', 'plan.lt.one': 'مدة التوريد يوم واحد',
   'plan.noSup': 'من غير مورد',
   'plan.qty': 'الكمية',
   'plan.cartons': 'كراتين',
@@ -3131,7 +3133,7 @@ ar: {
   'dem.profile': 'الشكل اللي اخترته',
   'learn.title': 'الأداة اتعلمت إيه عن محلك',
   'learn.months': 'تاريخ المبيعات اللي بتستخدمه',
-  'learn.monthsV': '{n} شهر',
+  'learn.monthsV': '{n} شهر', 'learn.monthsV.one': 'شهر واحد',
   'learn.monthsS': 'بيتحفظ ويتستخدم كل ما تضيف شهور. لما توصل 24 شهر بتتعلم المواسم من مبيعاتك انت.',
   'learn.season': 'منتجات لقت لها موسم',
   'learn.seasonS': 'من {n} ليهم تاريخ سنتين. بتعتمد على الموسم على قد ما سنينك متفقة عليه.',
@@ -3198,7 +3200,7 @@ ar: {
   'c.F_Z': 'عشوائي حتى بعد شيل الموسمية. استخدم تقديرك كمان.',
   'gr.history': 'آخر 12 شهر',
   'gr.next3': 'الـ 3 شهور الجاية',
-  'gr.inDays': 'بعد {n} يوم',
+  'gr.inDays': 'بعد {n} يوم', 'gr.inDays.one': 'بعد يوم',
   'gr.dShort': '{n} يوم',
   'gr.later': 'مش خلال الـ 3 شهور الجاية',
   'gr.nextMonth': 'توقع الشهر الجاي',
@@ -3239,7 +3241,7 @@ const legalLink = (page, key) => '<a href="' + CFG.siteUrl + '/#' + page + '" ta
 const S = { selectMode: false, selected: new Set(), sid: store.get('es7.sid'), me: null, ws: null, res: null, rev: 0, tab: store.get('es7.tab') || 'dash',
             dirty: false, saving: false, timer: null, retry: null, filter: 'ALL', healthOnly: true, loginEmail: '', undo: null,
             loginMode: 'signin', trialPick: 'pro', billInt: null, openBill: false, guest: null, pend: null, paid: null, bill: null, billPick: null, billForm: null, billOpen: false, payReturn: null, payConfirmed: false };
-let LANG = store.get('es7.lang') || ((navigator.language || '').toLowerCase().indexOf('ar') === 0 ? 'ar' : 'en');
+let LANG = store.get('es7.lang') || store.get('etlob-site-lang') || ((navigator.language || '').toLowerCase().indexOf('ar') === 0 ? 'ar' : 'en');
 
 function t(key, vars) {
   if (vars && Number(vars.n) === 1 && T[LANG] && T[LANG][key + '.one'] != null) key += '.one';
