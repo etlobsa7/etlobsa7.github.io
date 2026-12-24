@@ -28,3 +28,20 @@ hold40 app        served 99.65% deliveries 35 lines 298 ordering 1297 holding 20
 hold40 topup3     served 98.94% deliveries 36 lines 327 ordering 1375 holding 2243 lost 292 TOTAL 3910 stock 5608
 hold40 topup2     served 94.68% deliveries 36 lines 324 ordering 1366 holding 1296 lost 1183 TOTAL 3845 stock 3241
 hold40 alert      served 95.87% deliveries 131 lines 314 ordering 3246 holding 1206 lost 815 TOTAL 5266 stock 3016
+oc5 hold25 biweek2    served 96.96% deliveries 77 lines 396 ordering 583 holding 809 lost 751 TOTAL 2144 stock 3237
+oc5 hold25 topup4     served 99.71% deliveries 36 lines 321 ordering 341 holding 2018 lost 98 TOTAL 2456 stock 8071
+oc5 hold25 lastmonth  served 98.61% deliveries 36 lines 459 ordering 409 holding 1938 lost 309 TOTAL 2657 stock 7752
+oc5 hold25 twomonths  served 94.93% deliveries 129 lines 292 ordering 792 holding 695 lost 1195 TOTAL 2682 stock 2782
+oc10 hold25 biweek2    served 97.12% deliveries 76 lines 389 ordering 1154 holding 824 lost 712 TOTAL 2689 stock 3296
+oc10 hold25 topup4     served 99.70% deliveries 36 lines 319 ordering 679 holding 2023 lost 100 TOTAL 2802 stock 8093
+oc10 hold25 lastmonth  served 98.98% deliveries 36 lines 459 ordering 819 holding 2048 lost 243 TOTAL 3110 stock 8191
+oc10 hold25 twomonths  served 95.05% deliveries 128 lines 285 ordering 1563 holding 705 lost 1195 TOTAL 3463 stock 2821
+oc40 hold25 biweek2    served 97.45% deliveries 73 lines 358 ordering 4370 holding 878 lost 644 TOTAL 5893 stock 3514
+oc40 hold25 topup4     served 99.74% deliveries 36 lines 310 ordering 2680 holding 2053 lost 90 TOTAL 4822 stock 8212
+oc40 hold25 lastmonth  served 99.59% deliveries 36 lines 459 ordering 3275 holding 2465 lost 114 TOTAL 5854 stock 9860
+oc40 hold25 twomonths  served 95.76% deliveries 118 lines 260 ordering 5777 holding 769 lost 1053 TOTAL 7599 stock 3078
+oc20 hold40 biweek2    served 97.15% deliveries 76 lines 386 ordering 2295 holding 1323 lost 703 TOTAL 4321 stock 3307
+oc20 hold40 topup4     served 99.71% deliveries 36 lines 319 ordering 1357 holding 3245 lost 96 TOTAL 4698 stock 8113
+oc20 hold40 lastmonth  served 99.12% deliveries 36 lines 459 ordering 1638 holding 3348 lost 217 TOTAL 5203 stock 8370
+oc20 hold40 twomonths  served 95.09% deliveries 126 lines 282 ordering 3081 holding 1134 lost 1180 TOTAL 5394 stock 2835
+biweek2    served 97.29% deliveries 76 lines 377 ordering 2267 holding 843 lost 696 TOTAL 3806 stock 3374

@@ -51,7 +51,7 @@
   --shadow:0 1px 2px rgba(15,23,42,.06),0 8px 24px rgba(15,23,42,.08);
   --sans:"Public Sans","IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
   --mx:1120px;--r:12px;
-  --ease-out:cubic-bezier(.23,1,.32,1);--ease-drawer:cubic-bezier(.32,.72,0,1);
+  --ease-out:cubic-bezier(.23,1,.32,1);--ease-in-out:cubic-bezier(.77,0,.175,1);--ease-drawer:cubic-bezier(.32,.72,0,1);
   color-scheme:light;
 }
 html[lang="ar"]{--sans:"IBM Plex Sans Arabic","Public Sans",system-ui,"Segoe UI",Tahoma,Arial,sans-serif}
@@ -837,10 +837,99 @@ html[dir="rtl"] .sh-step{inset:0 0 auto auto}
 .btn{border-radius:10px}
 .nav .btn-primary,.btn-primary{box-shadow:0 6px 18px color-mix(in srgb,var(--btn) 24%,transparent)}
 .ck-plan.on{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+/* ================= your way against the app ================= */
+.hb-opts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 22px}
+.hb-opts button{font:600 .97rem/1.3 var(--sans);color:var(--body);background:var(--card);border:1px solid var(--line-3);border-radius:999px;padding:11px 18px;min-height:44px;cursor:pointer;transition:transform 160ms var(--ease-out),background-color 150ms ease,color 150ms ease,border-color 150ms ease}
+.hb-opts button:active{transform:scale(.97)}
+.hb-opts button[aria-checked="true"]{background:var(--btn);color:var(--btn-ink);border-color:var(--btn)}
+@media (hover:hover) and (pointer:fine){.hb-opts button[aria-checked="false"]:hover{border-color:var(--accent);color:var(--accent)}}
+.hb-card{max-width:860px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:clamp(20px,3.4vw,34px)}
+.hb-win{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.hb-win b{font-size:clamp(2.6rem,6vw,3.6rem);line-height:1;letter-spacing:-.03em;color:var(--pink-ink);font-variant-numeric:tabular-nums}
+.hb-win span{font-size:1.08rem;font-weight:600;color:var(--ink)}
+.hb-row{display:grid;grid-template-columns:92px minmax(0,1fr) 92px;gap:14px;align-items:center;margin:10px 0}
+.hb-n{font-weight:600;color:var(--muted);font-size:.95rem}.hb-row.me .hb-n{color:var(--ink)}
+.hb-row b{font-variant-numeric:tabular-nums;color:var(--ink);font-weight:600;font-size:.98rem;white-space:nowrap}
+.hb-track{position:relative;display:block;height:30px;border-radius:8px;overflow:hidden;background:var(--bg-2)}
+.hb-track i{position:absolute;inset:0;display:block;transform-origin:0 50%;transform:scaleX(0);transition:transform 450ms var(--ease-in-out)}
+html[dir="rtl"] .hb-track i{transform-origin:100% 50%}
+.hb-card .c1{background:var(--accent)}.hb-card .c2,.ow-card .c2{background:var(--hb-keep)}.hb-card .c3{background:var(--pink)}
+:root{--hb-keep:#8DB5DE}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--hb-keep:#4E6E99}}
+:root[data-theme="dark"]{--hb-keep:#4E6E99}
+.hb-key{display:flex;flex-wrap:wrap;gap:6px 18px;margin:14px 0 0;font-size:.88rem;color:var(--muted)}
+.hb-key > span{display:inline-flex;align-items:center;gap:7px}
+.hb-key i{width:14px;height:10px;border-radius:3px;display:block}
+.hb-why{margin:20px 0 0;padding:14px 16px;border-radius:12px;background:var(--bg-2);color:var(--body);line-height:1.6;min-height:5.4em;display:flex;align-items:center}
+.hb-why span{display:block}
+.hb-tab{width:100%;border-collapse:collapse;margin:18px 0 0;font-size:.97rem}
+.hb-tab th,.hb-tab td{padding:11px 8px;border-top:1px solid var(--line);text-align:start;font-weight:400;color:var(--body)}
+.hb-tab thead th,.hb-tab thead td{border-top:0;color:var(--muted);font-size:.86rem;font-weight:600;padding-top:0}
+.hb-tab tr > :first-child{padding-inline-start:0}.hb-tab td{font-variant-numeric:tabular-nums}.hb-tab td.w{color:var(--ink);font-weight:700}
+@media (max-width:560px){.hb-row{grid-template-columns:minmax(0,1fr) auto;gap:6px 10px}.hb-row .hb-track{grid-column:1 / -1;grid-row:2}.hb-opts button{flex:1 1 44%}}
+
+/* ================= before Ramadan ================= */
+.rm-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px 48px;border-radius:22px;padding:clamp(22px,4vw,44px);color:#FFFFFF;background:linear-gradient(120deg,var(--hero-a),var(--hero-b));position:relative;overflow:hidden;--ink:#FFFFFF;--body:#FFFFFF;--muted:rgba(255,255,255,.92);--accent:#FFFFFF}
+.rm-card::before{content:"";position:absolute;inset-inline-end:-90px;top:-120px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(255,112,168,.9),rgba(255,112,168,0) 68%);opacity:calc(var(--hero-glow) * .75);pointer-events:none}
+.rm-card > *{position:relative}
+.rm-card h2{margin-bottom:10px}.rm-card p{color:#FFFFFF;margin:0}
+.rm-lab{display:flex;justify-content:space-between;gap:12px;margin:24px 0 6px;font-weight:600}
+.rm-lab b{font-variant-numeric:tabular-nums}
+.rm-card input[type="range"]{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;cursor:pointer;background:transparent;touch-action:pan-y}
+.rm-card input[type="range"]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:rgba(255,255,255,.45)}
+.rm-card input[type="range"]::-moz-range-track{height:6px;border-radius:3px;background:rgba(255,255,255,.45)}
+.rm-card input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-11px;border-radius:50%;background:#FFFFFF;border:0;box-shadow:0 2px 8px rgba(4,22,52,.4);transition:transform 160ms var(--ease-out)}
+.rm-card input[type="range"]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:#FFFFFF;border:0;box-shadow:0 2px 8px rgba(4,22,52,.4)}
+.rm-card input[type="range"]:active::-webkit-slider-thumb{transform:scale(1.12)}
+.rm-card input[type="range"]:focus-visible{outline:2px solid #FFFFFF;outline-offset:2px;border-radius:8px}
+.rm-out{display:flex;flex-direction:column;gap:4px}
+.rm-out > span:first-child{font-weight:600}
+.rm-out b{font-size:clamp(1.6rem,3.2vw,2.2rem);line-height:1.2;letter-spacing:-.02em}
+.rm-left{align-self:flex-start;margin-top:6px;border-radius:999px;padding:5px 13px;font-weight:600;font-size:.93rem;background:rgba(255,255,255,.18)}
+.rm-card.late .rm-left{background:#FFFFFF;color:#A3205F}
+.rm-line{position:relative;height:52px;margin:20px 0 12px;font-size:.84rem;font-weight:600}
+.rm-line::before{content:"";position:absolute;inset:8px 0 auto;height:6px;border-radius:3px;background:rgba(255,255,255,.28)}
+.rm-seg{position:absolute;inset:8px 0 auto;height:6px;border-radius:3px;background:#FF9CC2;transform-origin:100% 50%;transform:scaleX(.5)}
+html[dir="rtl"] .rm-seg{transform-origin:0 50%}
+.rm-mk{position:absolute;inset:0 0 auto;height:22px;display:block}
+.rm-mk u{position:absolute;inset-inline-start:-11px;top:0;width:22px;height:22px;border-radius:50%;background:#FFFFFF;border:5px solid #E8437F}
+.rm-line > span{position:absolute;top:28px}.rm-line > span:nth-of-type(1){inset-inline-start:0}.rm-line > span:nth-of-type(2){inset-inline-end:0}
+.rm-note{grid-column:1 / -1;font-size:.88rem;border-top:1px solid rgba(255,255,255,.26);padding-top:16px}
+@media (max-width:820px){.rm-card{grid-template-columns:minmax(0,1fr)}}
+
+/* ================= tested on your own shop: the months are covered, forecast, then uncovered ================= */
+.ow-in{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:56px;align-items:center}
+.ow-steps{list-style:none;counter-reset:ow;margin:22px 0;padding:0;display:grid;gap:14px}
+.ow-steps li{counter-increment:ow;position:relative;padding-inline-start:48px;min-height:34px;padding-top:4px;line-height:1.55}
+.ow-steps li::before{content:counter(ow);position:absolute;inset-inline-start:0;top:0;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--bg-3);color:var(--accent)}
+.ow-steps li{color:var(--body)}
+.ow-need{color:var(--muted)}.ow-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.ow-card{margin:0;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:clamp(18px,3vw,28px)}
+.ow-card figcaption b{display:block;color:var(--ink);font-size:1.05rem}.ow-card figcaption span{display:block;color:var(--muted);font-size:.9rem;margin-top:3px}
+.ow-score{display:flex;align-items:baseline;gap:10px;margin:14px 0 6px}
+.ow-score b{font-size:2.6rem;line-height:1;letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums}.ow-score span{font-weight:600;color:var(--muted)}
+.ow-cols{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;text-align:center}
+.ow-plot{position:relative;display:block;height:170px;border-bottom:1px solid var(--line-3);overflow:hidden}
+.ow-bar{position:absolute;inset:0 16%;border-radius:0;background:var(--hb-keep);transform-origin:50% 100%;transform:scaleY(var(--r))}
+.ow-fc{position:absolute;inset:0 4%;transform:translateY(calc((1 - var(--f)) * 100%));border-top:4px solid var(--pink)}
+.ow-hid{position:absolute;inset:6% 16% 0;border-radius:6px 6px 0 0;display:grid;place-items:center;opacity:0;background:repeating-linear-gradient(135deg,var(--bg-3) 0 8px,var(--bg-2) 8px 16px);color:var(--muted)}
+.ow-hid u{text-decoration:none;font:700 1.2rem/1 var(--sans)}
+.ow-c em{display:block;font-style:normal;font-weight:600;color:var(--ink);font-size:.86rem;margin-top:7px;font-variant-numeric:tabular-nums}
+.ow-c small{display:block;color:var(--muted);font-size:.82rem}
+.ow-kfc{height:4px !important;background:var(--pink)}
+.ow-next{margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:.93rem;color:var(--muted);line-height:1.55}
+@media (max-width:900px){.ow-in{grid-template-columns:minmax(0,1fr);gap:32px}}
+@media (max-width:420px){.ow-cols{gap:6px}.ow-c em{font-size:.78rem}}
+.js-anim .ow-card:not(.go) .ow-hid{opacity:1}
+.js-anim .ow-card:not(.go) .ow-bar{transform:scaleY(0)}
+.js-anim .ow-card:not(.go) .ow-fc,.js-anim .ow-card:not(.go) .ow-c em,.js-anim .ow-card:not(.go) .ow-score{opacity:0}
+.js-anim .ow-card.go .ow-fc{transition:opacity 260ms var(--ease-out) calc(250ms + var(--i) * 80ms)}
+.js-anim .ow-card.go .ow-hid{transition:opacity 300ms var(--ease-out) calc(1150ms + var(--i) * 80ms)}
+.js-anim .ow-card.go .ow-bar{transition:transform 600ms var(--ease-out) calc(1150ms + var(--i) * 80ms)}
+.js-anim .ow-card.go .ow-c em{transition:opacity 300ms var(--ease-out) calc(1400ms + var(--i) * 80ms)}
+.js-anim .ow-card.go .ow-score{transition:opacity 400ms var(--ease-out) 2100ms}
+@media (prefers-reduced-motion:reduce){.hb-track i{transition:none}.hb-opts button:active{transform:none}}
 </style>
-
-
-
 </head>
 <body>
 <a class="skip" href="#main" id="skipLink" data-t="skip">Skip to content</a>
@@ -963,6 +1052,53 @@ html[dir="rtl"] .sh-step{inset:0 0 auto auto}
 </div>
 </section>
 
+<section id="s-problem">
+<div class="wrap">
+<div class="head mid">
+<p class="eyebrow" data-t="t24"></p>
+<h2 data-t="t25"></h2>
+<p class="lede" data-t="t26"></p>
+</div>
+<div class="pains">
+<div class="pain">
+<b data-t="t27"></b>
+<p data-t="t28"></p>
+</div>
+<div class="pain">
+<b data-t="t29"></b>
+<p data-t="t30"></p>
+</div>
+</div>
+<p class="verdict" data-t="t31"></p>
+</div>
+</section>
+<section id="s-habits" class="alt"><div class="wrap">
+<div class="head mid"><p class="eyebrow" data-t="t706"></p><h2 data-t="t707"></h2><p class="lede" data-t="t708"></p></div>
+<div class="hb-opts" role="radiogroup" aria-labelledby="hb-l"><span class="sr" id="hb-l" data-t="t707"></span>
+<button type="button" role="radio" aria-checked="true" data-hb="alert" data-t="t709"></button>
+<button type="button" role="radio" aria-checked="false" tabindex="-1" data-hb="last" data-t="t710"></button>
+<button type="button" role="radio" aria-checked="false" tabindex="-1" data-hb="two" data-t="t711"></button>
+<button type="button" role="radio" aria-checked="false" tabindex="-1" data-hb="three" data-t="t712"></button></div>
+<div class="hb-card" id="hbCard">
+<div class="hb-win" aria-live="polite"><b id="hbWin"></b><span data-t="t715"></span></div>
+<div class="hb-bars" aria-hidden="true">
+<div class="hb-row"><span class="hb-n" data-t="t713"></span><span class="hb-track" data-who="you"><i class="c1"></i><i class="c2"></i><i class="c3"></i></span><b id="hbYou"></b></div>
+<div class="hb-row me"><span class="hb-n" data-t="t714"></span><span class="hb-track" data-who="app"><i class="c1"></i><i class="c2"></i><i class="c3"></i></span><b id="hbApp"></b></div>
+</div>
+<div class="hb-key" aria-hidden="true"><span><i class="c1"></i><span data-t="t716"></span></span><span><i class="c2"></i><span data-t="t717"></span></span><span><i class="c3"></i><span data-t="t718"></span></span></div>
+<p class="hb-why" id="hbWhy"></p>
+<table class="hb-tab"><thead><tr><td></td><th scope="col" data-t="t713"></th><th scope="col" data-t="t714"></th></tr></thead><tbody id="hbTab"></tbody></table>
+<details class="pmore"><summary data-t="t726"></summary><p class="pmethod" data-t="t727"></p></details>
+</div></div></section>
+<section id="s-ramadan" hidden><div class="wrap"><div class="rm-card">
+<div class="rm-l"><p class="eyebrow" data-t="t740"></p><h2 id="rmH"></h2><p data-t="t742"></p>
+<label class="rm-lab" for="rmDays"><span data-t="t743"></span> <b id="rmN"></b></label>
+<input type="range" id="rmDays" min="3" max="60" step="1" value="21"></div>
+<div class="rm-r"><div class="rm-out" aria-live="polite"><span data-t="t744" id="rmLab"></span><b id="rmDate"></b><span class="rm-left" id="rmLeft"></span></div>
+<div class="rm-line" id="rmLine" aria-hidden="true"><i class="rm-seg"></i><i class="rm-mk"><u></u></i><span data-t="t747"></span><span data-t="t748"></span></div>
+<p class="rm-app" data-t-html="t750"></p></div>
+<p class="rm-note" data-t="t749"></p>
+</div></div></section>
 <div class="scrollsec" id="s-example">
 <section class="rx-hero"><div class="wrap"><p class="eyebrow" data-t="t521"></p><h1 data-t="t522"></h1><p class="lede" data-t="t523"></p><div class="rx-stats"><div class="rx-stat" data-t-html="t524"></div><div class="rx-stat" data-t-html="t525"></div><div class="rx-stat" data-t-html="t526"></div></div></div></section>
 <section class="proofsec">
@@ -972,26 +1108,6 @@ html[dir="rtl"] .sh-step{inset:0 0 auto auto}
 <p class="rx-more"><button type="button" class="btn btn-primary" data-pop="pop-results2" data-t="t543"></button></p>
 <details class="pmore"><summary data-t="t698"></summary><p class="pnote" data-t-html="t472"></p>
 <p class="pmethod" data-t-html="t528"></p></details>
-</div>
-</section>
-<section class="alt">
-<div class="wrap narrow">
-<div class="head">
-<p class="eyebrow" data-t="t270"></p>
-<h2 data-t="t271"></h2>
-<p class="lede" data-t="t272"></p>
-</div>
-<div class="box warn">
-<ul>
-<li data-t-html="t273"></li>
-<li data-t-html="t274"></li>
-<li data-t-html="t275"></li>
-<li data-t-html="t276"></li>
-<li data-t-html="t277"></li>
-<li data-t-html="t278"></li>
-<li data-t-html="t279"></li>
-</ul>
-</div>
 </div>
 </section>
 </div>
@@ -1016,26 +1132,17 @@ html[dir="rtl"] .sh-step{inset:0 0 auto auto}
 </section></div>
 
 
-<section id="s-problem">
-<div class="wrap">
-<div class="head mid">
-<p class="eyebrow" data-t="t24"></p>
-<h2 data-t="t25"></h2>
-<p class="lede" data-t="t26"></p>
-</div>
-<div class="pains">
-<div class="pain">
-<b data-t="t27"></b>
-<p data-t="t28"></p>
-</div>
-<div class="pain">
-<b data-t="t29"></b>
-<p data-t="t30"></p>
-</div>
-</div>
-<p class="verdict" data-t="t31"></p>
-</div>
-</section>
+<section id="s-own"><div class="wrap"><div class="ow-in">
+<div class="ow-txt"><p class="eyebrow" data-t="t728"></p><h2 data-t="t729"></h2>
+<ol class="ow-steps"><li data-t-html="t730"></li><li data-t-html="t731"></li><li data-t-html="t732"></li></ol>
+<p class="ow-need" data-t="t733"></p>
+<p class="ow-cta"><a class="btn btn-primary" data-go="pricing" href="#" data-t="t8"></a> <a class="btn btn-ghost" href="/demo/" data-t="t701"></a></p></div>
+<figure class="ow-card" id="owCard"><figcaption><b data-t="t734"></b><span data-t="t735"></span></figcaption>
+<div class="ow-score"><b id="owScore">95.1%</b><span data-t="t736"></span></div>
+<div class="ow-cols" dir="ltr" role="img" aria-labelledby="ow-l"><span class="sr" id="ow-l" data-t="t734"></span><div class="ow-c" style="--i:0;--r:0.8419;--f:0.8826"><span class="ow-plot"><i class="ow-bar"></i><i class="ow-hid"><u>?</u></i><i class="ow-fc"></i></span><em>1,347</em><small data-t="t511"></small></div><div class="ow-c" style="--i:1;--r:0.9287;--f:0.8655"><span class="ow-plot"><i class="ow-bar"></i><i class="ow-hid"><u>?</u></i><i class="ow-fc"></i></span><em>1,486</em><small data-t="t512"></small></div><div class="ow-c" style="--i:2;--r:0.8712;--f:0.8668"><span class="ow-plot"><i class="ow-bar"></i><i class="ow-hid"><u>?</u></i><i class="ow-fc"></i></span><em>1,394</em><small data-t="t513"></small></div><div class="ow-c" style="--i:3;--r:0.8569;--f:0.8979"><span class="ow-plot"><i class="ow-bar"></i><i class="ow-hid"><u>?</u></i><i class="ow-fc"></i></span><em>1,371</em><small data-t="t514"></small></div><div class="ow-c" style="--i:4;--r:0.7506;--f:0.8231"><span class="ow-plot"><i class="ow-bar"></i><i class="ow-hid"><u>?</u></i><i class="ow-fc"></i></span><em>1,201</em><small data-t="t515"></small></div><div class="ow-c" style="--i:5;--r:0.7688;--f:0.7943"><span class="ow-plot"><i class="ow-bar"></i><i class="ow-hid"><u>?</u></i><i class="ow-fc"></i></span><em>1,230</em><small data-t="t516"></small></div></div>
+<div class="hb-key"><span><i class="c2"></i><span data-t="t738"></span></span><span><i class="ow-kfc"></i><span data-t="t739"></span></span></div>
+<p class="ow-next" data-t-html="t737"></p></figure>
+</div></div></section>
 <section id="s-what" class="alt">
 <div class="wrap">
 <div class="head mid">
@@ -1080,6 +1187,26 @@ html[dir="rtl"] .sh-step{inset:0 0 auto auto}
 </div>
 <div class="learn3"><div class="learn-c" data-t-html="t649"></div><div class="learn-c" data-t-html="t650"></div><div class="learn-c" data-t-html="t651"></div></div>
 <p class="learn-note" data-t="t652"></p>
+</div>
+</section>
+<section class="alt">
+<div class="wrap narrow">
+<div class="head">
+<p class="eyebrow" data-t="t270"></p>
+<h2 data-t="t271"></h2>
+<p class="lede" data-t="t272"></p>
+</div>
+<div class="box warn">
+<ul>
+<li data-t-html="t273"></li>
+<li data-t-html="t274"></li>
+<li data-t-html="t275"></li>
+<li data-t-html="t276"></li>
+<li data-t-html="t277"></li>
+<li data-t-html="t278"></li>
+<li data-t-html="t279"></li>
+</ul>
+</div>
 </div>
 </section>
 <div class="scrollsec" id="s-pricing">
@@ -1188,6 +1315,10 @@ html[dir="rtl"] .sh-step{inset:0 0 auto auto}
 <div class="ans"><p data-t="t323"></p></div></details>
 <details><summary data-t="t324"></summary>
 <div class="ans"><p data-t="t325"></p></div></details>
+<details><summary data-t="t751"></summary>
+<div class="ans"><p data-t="t752"></p></div></details>
+<details><summary data-t="t753"></summary>
+<div class="ans"><p data-t="t754"></p></div></details>
 <details><summary data-t="t326"></summary>
 <div class="ans"><p data-t="t327"></p></div></details>
 <details><summary data-t="t328"></summary>
@@ -1452,7 +1583,7 @@ var SITE_EN = {
   t19: 'Runs in your browser. Arabic and English included. Priced in Egyptian pounds.',
   t20: '<b>99.7%</b><small>Of real demand served from stock, on average, when 20 real store-years of Walmart sales were replayed against the app\'s orders</small>',
   t21: '<b>14 days</b><small>Free trial on Basic and Pro (5 days on Store). Card required; nothing is charged until the trial ends.</small>',
-  t22: '<b>Save 17%</b><small>Off the monthly price when you pay yearly: 12 months for the price of 10.</small>',
+  t22: '<b>45% less</b><small>Yearly cost of running stock than ordering when the shelf looks low, on those same 20 store-years</small>',
   t24: 'The problem',
   t25: 'You may be doing both of these at once',
   t26: 'And they are often the same problem wearing two different faces.',
@@ -1475,7 +1606,7 @@ var SITE_EN = {
   t43: 'Every product ranked by revenue and predictability, with a specific instruction for each combination. Your steady top earner and your erratic top earner are never managed the same way.',
   t44: '04',
   t45: 'It hands you a purchase order you can send today',
-  t46: 'Recommendations grouped by supplier, so you send one combined order, not one message per product. Plus a one page dashboard: cash tied up, projected profit, and what needs action this morning.',
+  t46: 'Recommendations grouped by supplier, so you send one combined order, not one message per product. Products that are nearly due join the same delivery. Plus a one page dashboard: cash tied up, projected profit, and what needs action this morning.',
   t47: '<a class="btn btn-ghost" data-go="how" href="#">See every feature explained in detail</a>',
   t54: 'Stop guessing what to buy',
   t55: 'Free trial on every plan. Charged only when it ends. Cancel any time before.',
@@ -1551,6 +1682,56 @@ var SITE_EN = {
   t310: 'Dead stock report',
   t311: 'Cash flow forecast for planned orders',
   t703: 'Sunday summary email',
+  t706: 'Your way against the app',
+  t707: 'How do you decide what to order today?',
+  t708: 'Pick your way. We ran it and the app through the same 20 real store-years: same products, same customers, same late deliveries.',
+  t709: 'When the shelf looks low',
+  t710: 'Whatever sold last month',
+  t711: 'Always keep 2 months',
+  t712: 'Always keep 3 months',
+  t713: 'Your way',
+  t714: 'Etlob Sa7',
+  t715: 'lower yearly cost of running stock with the app',
+  t716: 'Placing orders',
+  t717: 'Keeping stock',
+  t718: 'Profit lost to empty shelves',
+  t719: 'Demand served from stock',
+  t720: 'Orders placed in a year',
+  t721: 'Average stock kept',
+  t722: '<b>127 small orders a year</b>, because every product is ordered alone when it runs low. The app keeps <b>more stock</b> on purpose, orders <b>28 times</b>, and still costs far less.',
+  t723: '<b>Last month is not next month.</b> You keep about <b>half as much stock again</b> as the app does, and <i>still</i> miss more sales.',
+  t724: '<b>Cheap to keep, but too thin.</b> About <b>1 sale in 20</b> is lost to an empty shelf.',
+  t725: '<b>The best simple rule we found.</b> The app still costs less, with <b>fewer orders</b> and <b>fewer empty shelves</b>.',
+  t726: 'How we counted it',
+  t727: 'Averages for one shop with 40 products over a year, in US dollars, from real Walmart sales (the same 20 store-years as the tests on this page). We assumed that placing an order costs 20 USD plus 2 USD for each product on it, and that keeping stock costs 25% of its value a year. We then tried orders from 5 to 40 USD and storage at 40% a year: the app came out 10% to 22% below the best simple rule every time. Your shop will differ. That is why the app also tests itself on your own numbers.',
+  t728: 'Your numbers, not ours',
+  t729: 'Don\'t trust our tests. Test it on your own shop.',
+  t730: '<b>It hides your last months</b> from itself.',
+  t731: '<b>It forecasts each one</b>, using only what came before it.',
+  t732: '<b>You see how close it came</b>, next to a <i>simple guess</i>. If the simple guess wins, it tells you so.',
+  t733: 'Needs 9 months of sales or more. On every plan, and in the free trial.',
+  t734: 'A real store with its last 6 months hidden',
+  t735: 'Walmart store in Wisconsin, 40 products, July to December 2014',
+  t736: 'right for the whole shop',
+  t737: 'What really happened next: the following 6 months came in at <b>90.6%</b>. Across 20 store-years, the score an owner would have seen was about 4 points away from the next 6 months.',
+  t738: 'Really sold',
+  t739: 'Forecast without seeing it',
+  t740: 'Before Ramadan',
+  t741: '{n} to Ramadan. Will your stock be here in time?',
+  t742: 'Move the slider to your supplier\'s delivery time.',
+  t743: 'My supplier delivers in',
+  t744: 'Order by',
+  t745: 'You have {n} left',
+  t746: 'Too late for this supplier. Look for a faster one now.',
+  t747: 'Today',
+  t748: 'Ramadan',
+  t749: 'Counts 5 extra days in case the delivery is late. The start of Ramadan can move by a day with the moon sighting.',
+  t750: 'The app works this date out for <b>every supplier you have</b>, from how long each one <i>really</i> takes.',
+  t751: 'Can I check it on my own numbers before I rely on it?',
+  t752: 'Yes, and you should. Type 9 months of sales or more and the app hides your last months, forecasts each one from the months before it, and shows you how close it came next to a simple guess. If the simple guess was closer, it says so. It is on every plan and in the free trial.',
+  t753: 'Does it know about Ramadan and Eid?',
+  t754: 'Yes. Ramadan starts about 11 days earlier every year, so the app follows its date, not the month. With two years of sales it learns how busy Ramadan is in your shop; with less, it starts from a ready-made shape. It also gives you the last safe day to order from each supplier. One honest limit: we could only test this on made-up Ramadan seasons, because we found no public sales data from an Egyptian shop.',
+  t755: 'Today is the last safe day',
   t313: 'Start 5-day free trial',
   t314: 'Free trial on every plan',
   t315: 'Card required to start. Nothing is charged until the trial ends, and you can stop it online before then.',
@@ -1559,7 +1740,7 @@ var SITE_EN = {
   t320: 'Questions',
   t321: 'Before you buy',
   t322: 'Do I need to understand any of the maths?',
-  t323: 'No. You enter your sales history, your costs and your supplier details.\n          The system gives you plain instructions: order today, order this week, you are covered, or\n          you are overstocked. The included walkthrough explains every concept in ordinary language\n          if you want to understand what is happening underneath, and many people do after a month\n          or two.',
+  t323: 'No. You enter your sales history, your costs and your supplier details.\n          The system gives you plain instructions: order today, order this week, you are covered, or\n          you are overstocked. The included walkthrough explains every concept in ordinary language\n          if you want to understand what is happening underneath.',
   t324: 'I sell on Instagram, not a website. Does that matter?',
   t325: 'Not at all. It does not connect to any platform. It works from your\n          sales numbers, wherever those sales happened. Instagram, WhatsApp, a physical shop, a\n          marketplace, or all four at once.',
   t326: 'What if I only have six or eight months of history?',
@@ -1875,7 +2056,7 @@ var SITE_EN = {
   t19: 'بيشتغل في المتصفح. عربي وإنجليزي مع بعض. بالجنيه المصري.',
   t20: '<b>99.7%</b><small>من الطلب الحقيقي اتلبى من المخزون في المتوسط، في محاكاة على 20 سنة مبيعات حقيقية من فروع وول مارت بطلبات الأداة</small>',
   t21: '<b>14 يوم</b><small>تجربة مجانية على الأساسية وPro (5 أيام على Store). محتاج كارت، ومفيش خصم لحد ما التجربة تخلص.</small>',
-  t22: '<b>وفر 17%</b><small>من السعر الشهري لما تدفع سنوي: 12 شهر بسعر 10.</small>',
+  t22: '<b>45% أقل</b><small>تكلفة المخزون في السنة، قصاد الطلب لما الرف يقرب يفضى، على نفس الـ 20 سنة</small>',
   t24: 'المشكلة',
   t25: 'ممكن تكون بتعمل الاتنين دول في نفس الوقت',
   t26: 'وكتير بيكونوا نفس المشكلة بوشين مختلفين.',
@@ -1898,7 +2079,7 @@ var SITE_EN = {
   t43: 'كل منتج متصنف حسب الإيراد ومدى التوقع، مع تعليمة محددة لكل تركيبة. أكتر منتج ثابت وأكتر منتج عشوائي عمرهم ما بيتداروا بنفس الطريقة.',
   t44: '04',
   t45: 'بيديك طلبية جاهزة تبعتها النهارده',
-  t46: 'التوصيات متجمعة حسب المورد، فتبعت طلبية واحدة مجمعة بدل رسالة لكل منتج. وكمان لوحة متابعة في صفحة واحدة: الفلوس المجمدة، الربح المتوقع، واللي محتاج تتصرف فيه النهارده.',
+  t46: 'التوصيات متجمعة حسب المورد، فتبعت طلبية واحدة مجمعة بدل رسالة لكل منتج. واللي قرب ميعاده بينضم لنفس التوصيلة. وكمان لوحة متابعة في صفحة واحدة: الفلوس المجمدة، الربح المتوقع، واللي محتاج تتصرف فيه النهارده.',
   t47: '<a class="btn btn-ghost" data-go="how" href="#">شوف كل ميزة بالتفصيل</a>',
   t54: 'بلاش تخمين اللي هتشتريه',
   t55: 'تجربة مجانية على كل باقة. الخصم بس لما تخلص. تقدر تلغي قبلها في أي وقت.',
@@ -1974,6 +2155,56 @@ var SITE_EN = {
   t310: 'تقرير البضاعة الراكدة',
   t311: 'توقع التدفق النقدي للطلبيات المخططة',
   t703: 'ملخص يوم الأحد على الإيميل',
+  t706: 'طريقتك قصاد الأداة',
+  t707: 'بتقرر تطلب إيه إزاي النهارده؟',
+  t708: 'اختار طريقتك. شغلناها هي والأداة على نفس الـ 20 سنة مبيعات حقيقية: نفس المنتجات، ونفس الزباين، ونفس تأخير الموردين.',
+  t709: 'لما الرف يقرب يفضى',
+  t710: 'اللي اتباع الشهر اللي فات',
+  t711: 'عندي شهرين دايما',
+  t712: 'عندي 3 شهور دايما',
+  t713: 'طريقتك',
+  t714: 'اطلب صح',
+  t715: 'أقل في تكلفة المخزون في السنة مع الأداة',
+  t716: 'تكلفة الطلبات',
+  t717: 'تخزين البضاعة',
+  t718: 'ربح ضاع من رف فاضي',
+  t719: 'طلب اتلبى من المخزون',
+  t720: 'طلبات في السنة',
+  t721: 'متوسط البضاعة اللي عندك',
+  t722: '<b>127 طلب صغير في السنة</b>، لأن كل منتج بيتطلب لوحده لما يقرب يخلص. الأداة بتخلي عندك <b>بضاعة أكتر</b> عن قصد، وبتطلب <b>28 مرة</b> بس، وبرضه أرخص بكتير.',
+  t723: '<b>الشهر اللي فات مش الشهر الجاي.</b> بتخزن بضاعة أكتر من الأداة بحوالي <b>النص</b>، و<i>برضه</i> بتضيع مبيعات أكتر.',
+  t724: '<b>رخيصة في التخزين بس قليلة.</b> حوالي <b>بيعة من كل 20</b> بتضيع علشان الرف فاضي.',
+  t725: '<b>دي أحسن طريقة بسيطة لقيناها.</b> والأداة برضه أرخص، بـ <b>طلبات أقل</b> و<b>رفوف فاضية أقل</b>.',
+  t726: 'حسبناها إزاي',
+  t727: 'متوسط محل واحد فيه 40 منتج على سنة، بالدولار، من مبيعات وول مارت الحقيقية (نفس الـ 20 سنة فرع بتوع التجارب في الصفحة دي). افترضنا إن الطلب الواحد بيكلف 20 دولار، و2 دولار لكل منتج فيه، وإن التخزين بيكلف 25% من قيمة البضاعة في السنة. وبعدين جربنا الطلب من 5 لـ 40 دولار، والتخزين بـ 40% في السنة: الأداة طلعت أرخص من أحسن طريقة بسيطة بـ 10% لـ 22% كل مرة. محلك هيختلف، وعلشان كده الأداة بتجرب نفسها على أرقامك انت كمان.',
+  t728: 'أرقامك انت، مش أرقامنا',
+  t729: 'متصدقش تجاربنا. جرّبها على محلك انت.',
+  t730: '<b>بتخبي آخر شهور عندك</b> عن نفسها.',
+  t731: '<b>بتتوقع كل شهر</b> من اللي قبله بس.',
+  t732: '<b>بتشوف قربت قد إيه</b>، جنب <i>تخمين بسيط</i>. ولو التخمين البسيط كسب، بتقولك.',
+  t733: 'محتاجة مبيعات 9 شهور أو أكتر. في كل الباقات، وفي التجربة المجانية.',
+  t734: 'محل حقيقي، وآخر 6 شهور فيه مستخبية',
+  t735: 'فرع وول مارت في ويسكونسن، 40 منتج، من يوليو لديسمبر 2014',
+  t736: 'صح للمحل كله',
+  t737: 'واللي حصل بعدها فعلا: الـ 6 شهور اللي بعدها طلعت <b>90.6%</b>. وعلى الـ 20 سنة فرع، النتيجة اللي صاحب المحل كان هيشوفها كانت بعيدة بحوالي 4 نقط عن الـ 6 شهور اللي بعدها.',
+  t738: 'اتباع فعلا',
+  t739: 'توقع من غير ما تشوفه',
+  t740: 'قبل رمضان',
+  t741: 'فاضل {n} على رمضان. بضاعتك هتلحق توصل؟',
+  t742: 'حرّك المؤشر على مدة توصيل المورد بتاعك.',
+  t743: 'المورد بتاعي بيوصّل في',
+  t744: 'اطلب قبل',
+  t745: 'قدامك {n}',
+  t746: 'فات الميعاد مع المورد ده. دوّر على حد أسرع دلوقتي.',
+  t747: 'النهارده',
+  t748: 'رمضان',
+  t749: 'محسوب 5 أيام زيادة لو التوصيل اتأخر. وبداية رمضان ممكن تتحرك يوم حسب رؤية الهلال.',
+  t750: 'الأداة بتحسب اليوم ده <b>لكل مورد عندك</b>، من المدة اللي بياخدها <i>فعلا</i>.',
+  t751: 'أقدر أتأكد منها على أرقامي قبل ما أعتمد عليها؟',
+  t752: 'آه، ولازم تعمل كده. اكتب مبيعات 9 شهور أو أكتر، والأداة هتخبي آخر شهور عندك، وتتوقع كل شهر من اللي قبله، وتوريك قربت قد إيه جنب تخمين بسيط. ولو التخمين البسيط كان أقرب، بتقولك. موجودة في كل الباقات وفي التجربة المجانية.',
+  t753: 'بتعمل حساب رمضان والعيد؟',
+  t754: 'آه. رمضان بييجي بدري حوالي 11 يوم كل سنة، فالأداة بتمشي ورا ميعاده مش ورا الشهر. لو عندك مبيعات سنتين بتتعلم رمضان بيزود عندك قد إيه، ولو أقل بتبدأ من شكل جاهز. وكمان بتقولك آخر يوم آمن تطلب فيه من كل مورد. وبصراحة: قدرنا نجرب ده على مواسم رمضان متألفة بس، لأننا ملقيناش بيانات مبيعات منشورة لمحل مصري.',
+  t755: 'النهارده آخر يوم آمن',
   t313: 'ابدأ تجربة مجانية 5 أيام',
   t314: 'تجربة مجانية على كل باقة',
   t315: 'محتاج كارت علشان تبدأ. مفيش أي خصم لحد ما التجربة تخلص، وتقدر توقفها أونلاين قبلها.',
@@ -1982,7 +2213,7 @@ var SITE_EN = {
   t320: 'أسئلة',
   t321: 'قبل ما تشتري',
   t322: 'محتاج أفهم أي رياضيات؟',
-  t323: 'لأ. تدخل تاريخ مبيعاتك، تكلفتك، وبيانات موردينك. النظام بيديك تعليمات واضحة: اطلب النهارده، اطلب الأسبوع ده، انت متغطي، أو انت زيادة. الدليل الإرشادي المتضمن بيشرح كل مفهوم بلغة عادية لو عايز تفهم اللي بيحصل تحت، وناس كتير بتحب تفهم بعد شهر أو اتنين.',
+  t323: 'لأ. تدخل تاريخ مبيعاتك، تكلفتك، وبيانات موردينك. النظام بيديك تعليمات واضحة: اطلب النهارده، اطلب الأسبوع ده، انت متغطي، أو انت زيادة. الدليل الإرشادي المتضمن بيشرح كل مفهوم بلغة عادية لو عايز تفهم اللي بيحصل تحت.',
   t324: 'بابيع على إنستجرام، مش موقع. ده يفرق؟',
   t325: 'خالص لأ. مش متربط بأي منصة. بيشتغل من أرقام مبيعاتك، أي ما كانت. إنستجرام، واتساب، محل فعلي، ماركت بليس، أو الأربعة مع بعض.',
   t326: 'لو عندي بس ستة أو تمن شهور تاريخ؟',
@@ -2451,6 +2682,67 @@ var WHATSAPP = "201090099849";
     es.forEach(function (e) { if (e.isIntersecting || (e.boundingClientRect.height > 0 && e.boundingClientRect.bottom < 0)) { e.target.classList.add('seen'); io.unobserve(e.target); } });
   }, { threshold: 0.3 });
   document.querySelectorAll('.ucurve,.evbars,.proofsec,.realchart').forEach(function (e) { io.observe(e); });
+})();
+</script>
+
+<script data-habits>
+(function () {
+  var D = function (k) { return (LANG === 'ar' ? SITE_AR : SITE_EN)[k]; };
+  function onLang(fn) { new MutationObserver(fn).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] }); fn(); }
+  function whenSeen(el, fn) {
+    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) { fn(); return; }
+    new IntersectionObserver(function (es, ob) { es.forEach(function (e) { if (e.isIntersecting) { ob.disconnect(); fn(); } }); }, { threshold: .3 }).observe(el);
+  }
+  /* your way against the app: yearly averages from tools/tests/results/habits_v36.txt (ordering, keeping, lost, served %, orders, stock) */
+  var H = { alert: [3160, 767, 773, 96.1, 127, 3069, 't722'], last: [1638, 2220, 170, 99.3, 36, 8878, 't723'], two: [1340, 823, 1151, 94.9, 35, 3294, 't724'], three: [1367, 1411, 282, 99.0, 36, 5644, 't725'] },
+    A = [1068, 1450, 73, 99.7, 28, 5802], MAX = 4800, pick = 'alert', shown = false;
+  var card = document.getElementById('hbCard'), opts = [].slice.call(document.querySelectorAll('[data-hb]'));
+  var tot = function (r) { return r[0] + r[1] + r[2]; }, usd = function (v) { v = (Math.round(v / 10) * 10).toLocaleString('en-US'); return LANG === 'ar' ? v + ' دولار' : v + ' USD'; };
+  function bars(who, r) {
+    var at = 0, dir = LANG === 'ar' ? -1 : 1;
+    [].forEach.call(card.querySelectorAll('[data-who="' + who + '"] i'), function (i, n) {
+      var w = shown ? r[n] / MAX : 0; i.style.transform = 'translateX(' + (dir * at * 100).toFixed(2) + '%) scaleX(' + Math.max(0, w - .003).toFixed(4) + ')'; at += w;
+    });
+  }
+  function draw() {
+    var r = H[pick], row = function (k, a, b, best) { return '<tr><th scope="row">' + D(k) + '</th><td' + (best ? '' : ' class="w"') + '>' + a + '</td><td' + (best ? ' class="w"' : '') + '>' + b + '</td></tr>'; };
+    bars('you', r); bars('app', A);
+    document.getElementById('hbYou').textContent = usd(tot(r)); document.getElementById('hbApp').textContent = usd(tot(A));
+    document.getElementById('hbWin').textContent = Math.round(100 * (1 - tot(A) / tot(r))) + '%';
+    document.getElementById('hbWhy').innerHTML = '<span>' + D(r[6]) + '</span>';
+    document.getElementById('hbTab').innerHTML = row('t719', r[3].toFixed(1) + '%', A[3].toFixed(1) + '%', true) + row('t720', r[4], A[4], true) + row('t721', usd(r[5]), usd(A[5]), A[5] < r[5]);
+    opts.forEach(function (o) { var on = o.getAttribute('data-hb') === pick; o.setAttribute('aria-checked', on); o.tabIndex = on ? 0 : -1; });
+  }
+  opts.forEach(function (o, n) {
+    o.addEventListener('click', function () { pick = o.getAttribute('data-hb'); shown = true; draw(); });
+    o.addEventListener('keydown', function (e) {
+      var d = { ArrowDown: 1, ArrowUp: -1, ArrowRight: LANG === 'ar' ? -1 : 1, ArrowLeft: LANG === 'ar' ? 1 : -1 }[e.key]; if (!d) return;
+      e.preventDefault(); var t = opts[(n + d + opts.length) % opts.length]; t.click(); t.focus();
+    });
+  });
+  onLang(draw); whenSeen(card, function () { shown = true; draw(); });
+
+  /* tested on your own shop: the covered months are forecast, then uncovered */
+  var ow = document.getElementById('owCard'); whenSeen(ow, function () { ow.classList.add('go'); });
+
+  /* before Ramadan: only shown in the 120 days before it, with the same dates and the same rule the app uses */
+  var sec = document.getElementById('s-ramadan'), DAY = 864e5, today = Math.floor(Date.now() / DAY),
+    start = ['2027-02-08', '2028-01-28', '2029-01-16', '2030-01-06', '2030-12-26', '2031-12-15'].map(function (d) { return Date.parse(d) / DAY; }).filter(function (d) { return d > today; })[0];
+  if (!start || start - today > 120) { sec.remove(); return; }
+  sec.hidden = false;
+  var inp = document.getElementById('rmDays'), box = sec.querySelector('.rm-card'), T = start - today;
+  var days = function (n) { return LANG === 'ar' ? (n === 1 ? 'يوم واحد' : n === 2 ? 'يومين' : n + (n <= 10 ? ' أيام' : ' يوم')) : n + (n === 1 ? ' day' : ' days'); };
+  function ram() {
+    var n = +inp.value, need = n + 5, left = T - need, late = left < 0, p = Math.max(0, left / T);
+    document.getElementById('rmH').textContent = D('t741').replace('{n}', days(T));
+    document.getElementById('rmN').textContent = days(n); inp.setAttribute('aria-valuetext', days(n));
+    document.getElementById('rmDate').textContent = new Date((start - need) * DAY).toLocaleDateString(LANG === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
+    document.getElementById('rmLeft').textContent = late ? D('t746') : left === 0 ? D('t755') : D('t745').replace('{n}', days(left));
+    box.classList.toggle('late', late);
+    sec.querySelector('.rm-seg').style.transform = 'scaleX(' + (1 - p).toFixed(4) + ')';
+    sec.querySelector('.rm-mk').style.transform = 'translateX(' + ((LANG === 'ar' ? -1 : 1) * p * 100).toFixed(2) + '%)';
+  }
+  inp.addEventListener('input', ram); onLang(ram);
 })();
 </script>
 
