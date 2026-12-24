@@ -1,155 +1,258 @@
-# Graph Report - etlobsa7.github.io  (2026-12-08)
+# Graph Report - etlobsa7.github.io  (2026-12-24)
 
 ## Corpus Check
-- 33 files · ~148,613 words
+- 63 files · ~250,584 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 3 file(s) not represented in the graph (top: (none) 2, .xml 1)
+- Unclassified: 4 file(s) not represented in the graph (top: (none) 3, .xml 1)
 
 ## Summary
-- 401 nodes · 906 edges · 20 communities (18 shown, 2 thin omitted)
-- Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 28 edges (avg confidence: 0.85)
+- 733 nodes · 1509 edges · 42 communities (37 shown, 5 thin omitted)
+- Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 39 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
+## Graph Freshness
+- Built from commit: `2c6020ff`
+- Run `git rev-parse HEAD` and compare to check if the graph is stale.
+- Run `graphify update .` after code changes (no API cost).
+
 ## Community Hubs (Navigation)
-- Engine tests and data
-- App page rendering
-- Browser test tooling
-- Website scripts
-- App core and actions
-- Python data prep
-- App save and billing flow
-- Demo page script
-- Demo sample shop
-- App startup and payments
-- Demo words and plans page
-- App navigation and import
-- Sign-in flow
-- Product editing
+- run_tests.mjs
+- site.js
+- goTab
+- app.js
+- boot
+- site_numbers.py
+- import_test.mjs
+- server_test.mjs
+- build_demo.mjs
+- Q
+- t
+- pickProducts
+- launch
+- mulberry
 - Results comparison
-- Delivery dates
-- Menu bars pinning
-- File import parsing
-- Purchase plan cash
-- Verdict refresh
+- impFiles
+- esc
+- money
+- site_shop.mjs
+- sim.mjs
+- saleRender
+- ref_fs
+- demo.js
+- bandChart
+- rig.mjs
+- dead.mjs
+- run_hard.mjs
+- features.mjs
+- app_smoke.mjs
+- smoke.mjs
+- phone.mjs
+- ram_shop.mjs
+- fuzz.mjs
+- renderLoginMode
+- saleBuild
+- signIn
+- a11y.mjs
+- signin.mjs
+- fullshot.mjs
+- CLAUDE.md
+- _config.yml
+- refresh_code_map.sh
 
 ## God Nodes (most connected - your core abstractions)
-1. `t()` - 70 edges
-2. `esc()` - 44 edges
-3. `boot()` - 19 edges
-4. `money()` - 18 edges
-5. `save()` - 17 edges
-6. `init()` - 17 edges
-7. `renderTab()` - 15 edges
-8. `chooserHtml()` - 14 edges
-9. `replay()` - 12 edges
-10. `btn()` - 12 edges
+1. `t()` - 85 edges
+2. `esc()` - 56 edges
+3. `Q` - 22 edges
+4. `saleRender()` - 21 edges
+5. `money()` - 19 edges
+6. `boot()` - 19 edges
+7. `save()` - 17 edges
+8. `init()` - 17 edges
+9. `serve()` - 17 edges
+10. `launch()` - 17 edges
 
 ## Surprising Connections (you probably didn't know these)
+- `check()` --calls--> `goTab()`  [EXTRACTED]
+  tools/tests/app_smoke.mjs → tools/tests/rig.mjs
+- `check()` --calls--> `openApp()`  [EXTRACTED]
+  tools/tests/app_smoke.mjs → tools/tests/rig.mjs
+- `open()` --calls--> `goTab()`  [EXTRACTED]
+  tools/tests/import_test.mjs → tools/tests/rig.mjs
+- `open()` --calls--> `openApp()`  [EXTRACTED]
+  tools/tests/import_test.mjs → tools/tests/rig.mjs
 - `scroll()` --calls--> `goTab()`  [EXTRACTED]
   tools/tests/perf.mjs → tools/tests/rig.mjs
-- `runSet()` --indirect_call--> `score()`  [INFERRED]
-  tools/tests/run_tests.mjs → tools/tests/sim.mjs
-- `avg()` --calls--> `mean()`  [EXTRACTED]
-  tools/tests/run_hard.mjs → tools/tests/sim.mjs
-- `runSet()` --calls--> `replay()`  [EXTRACTED]
-  tools/tests/run_hard.mjs → tools/tests/sim.mjs
-- `runSet()` --calls--> `score()`  [EXTRACTED]
-  tools/tests/run_hard.mjs → tools/tests/sim.mjs
 
 ## Import Cycles
 - None detected.
 
-## Communities (20 total, 2 thin omitted)
+## Communities (42 total, 5 thin omitted)
 
-### Community 0 - "Engine tests and data"
-Cohesion: 0.06
-Nodes (52): Walmart M5 sales data, engine.js (server function app, not in repo), bad, junk(), num(), pick(), r, walk() (+44 more)
+### Community 0 - "run_tests.mjs"
+Cohesion: 0.16
+Nodes (17): avgScores(), cache, cashAcc(), cashTest(), [dir, outFile], doJob(), JOBS, res (+9 more)
 
-### Community 1 - "App page rendering"
-Cohesion: 0.11
-Nodes (58): agreeText(), bandChart(), bdi(), billingSection(), billInt(), billSummary(), btn(), budgetPlanHtml() (+50 more)
-
-### Community 2 - "Browser test tooling"
-Cohesion: 0.06
-Nodes (34): axe, s, seen, bad, [root, shots], s, TABS, [root, out] (+26 more)
-
-### Community 3 - "Website scripts"
-Cohesion: 0.06
-Nodes (30): applyLang(), clamp(), close(), countUp(), day(), ease(), esc(), flat() (+22 more)
-
-### Community 4 - "App core and actions"
+### Community 1 - "site.js"
 Cohesion: 0.05
-Nodes (29): ACTIONS, CFG, emptyBox(), GR_COLORS, grHidden, GUESS, HOLY, IMP (+21 more)
+Nodes (34): applyLang(), bars(), clamp(), close(), countUp(), day(), draw(), ease() (+26 more)
 
-### Community 5 - "Python data prep"
+### Community 2 - "goTab"
+Cohesion: 0.22
+Nodes (8): [root, out], s, base, inp, s, scroll(), ws, goTab()
+
+### Community 3 - "app.js"
+Cohesion: 0.05
+Nodes (44): ACTIONS, addDays(), arrival(), CFG, dayDiff(), DOMAINS, downloadFile(), GR_COLORS (+36 more)
+
+### Community 4 - "boot"
+Cohesion: 0.09
+Nodes (48): afterBillingChange(), barsHtml(), billMsg(), blankProduct(), boot(), call(), cellAt(), confirmReturn() (+40 more)
+
+### Community 5 - "site_numbers.py"
+Cohesion: 0.07
+Nodes (13): addk(), band(), big(), fill(), key_lines(), over(), path(), product() (+5 more)
+
+### Community 6 - "import_test.mjs"
+Cohesion: 0.07
+Nodes (30): ALL, bad, blank(), csv(), dayList, NAMES, noise(), ok() (+22 more)
+
+### Community 7 - "server_test.mjs"
+Cohesion: 0.06
+Nodes (26): m(), accessGranted(), c1, c2, DEF, dir, ENV, good (+18 more)
+
+### Community 8 - "build_demo.mjs"
+Cohesion: 0.06
+Nodes (36): check, digestMail, ensure(), html, ORDER, s, secRe(), src (+28 more)
+
+### Community 9 - "Q"
+Cohesion: 0.11
+Nodes (4): cmp(), f, Q, same()
+
+### Community 10 - "t"
+Cohesion: 0.19
+Nodes (22): bdi(), budgetPlanHtml(), compareRow(), itemsText(), learnedPanel(), limitMsg(), n0(), n1() (+14 more)
+
+### Community 11 - "pickProducts"
 Cohesion: 0.14
-Nodes (7): band(), big(), key_lines(), path(), setk(), swap(), UK gift retailer and hard-case tests
+Nodes (16): ST, why, [dir,out], R, [dir,seed='2015'], R, [dir,seeds,pol='app,alert,twomonths,lastmonth,oracle',kind='steady'], T (+8 more)
 
-### Community 6 - "App save and billing flow"
-Cohesion: 0.24
-Nodes (17): afterBillingChange(), boot(), call(), confirmReturn(), labelGrid(), markDirty(), openBilling(), refreshResults() (+9 more)
+### Community 12 - "launch"
+Cohesion: 0.13
+Nodes (12): [root], s, [root,out,...want], s, s, [root,out], s, [root,out] (+4 more)
 
-### Community 7 - "Demo page script"
+### Community 13 - "mulberry"
+Cohesion: 0.12
+Nodes (12): cal, HOLY, KINDS, out, lift(), month(), r, RS (+4 more)
+
+### Community 14 - "Results comparison"
+Cohesion: 0.18
+Nodes (5): files, K, R, KEYS, R
+
+### Community 15 - "impFiles"
+Cohesion: 0.20
+Nodes (18): arDigits(), cleanTitle(), dateOrder(), fullYear(), headKey(), headMonth(), headRow(), impFiles() (+10 more)
+
+### Community 16 - "esc"
+Cohesion: 0.15
+Nodes (18): btn(), checklist(), dataSection(), dialog(), emptyBox(), esc(), head(), importedBar() (+10 more)
+
+### Community 17 - "money"
+Cohesion: 0.29
+Nodes (17): agreeText(), billingSection(), billInt(), billSummary(), cancelDialog(), chooserHtml(), fmtDate(), foundingNote() (+9 more)
+
+### Community 18 - "site_shop.mjs"
+Cohesion: 0.19
+Nodes (16): A, B, D(), daily(), EID, HOLY, iso(), k (+8 more)
+
+### Community 19 - "sim.mjs"
+Cohesion: 0.19
+Nodes (9): [dir, seed = '2015', per = '10', runs = '2', kind = 'alike'], drawLead(), gauss(), iso(), LINE, priceOf(), replay(), RULES (+1 more)
+
+### Community 20 - "saleRender"
+Cohesion: 0.26
+Nodes (16): impBtn(), impChoose(), impClose(), impCols(), impDialog(), impFoot(), impKey(), impNotes() (+8 more)
+
+### Community 21 - "ref_fs"
+Cohesion: 0.13
+Nodes (8): STORES, F, K, raw, { HOLY, cal, KINDS, pois, gauss, DAY }, SHOPS, src, T
+
+### Community 22 - "demo.js"
 Cohesion: 0.20
 Nodes (8): countUp(), fmt(), step(), enter(), later(), pinned(), show(), sync()
 
-### Community 8 - "Demo sample shop"
+### Community 23 - "bandChart"
+Cohesion: 0.20
+Nodes (12): bandChart(), calMonth(), cashPlanHtml(), monthName(), niceStep(), productsCsv(), profName(), rowById() (+4 more)
+
+### Community 24 - "rig.mjs"
 Cohesion: 0.23
-Nodes (12): build(), D(), demoWorkspace(), giftFactor(), HOLY, iso(), PRODUCTS, SCHOOL (+4 more)
+Nodes (7): bad, s, gate(), mime, openApp(), pack(), results()
 
-### Community 9 - "App startup and payments"
-Cohesion: 0.22
-Nodes (11): applyStatic(), billMsg(), cellAt(), digits(), init(), onKey(), payNotice(), readPending() (+3 more)
+### Community 25 - "dead.mjs"
+Cohesion: 0.17
+Nodes (7): cand, [dir], gapType, R, rule, T, trickType
 
-### Community 10 - "Demo words and plans page"
-Cohesion: 0.27
-Nodes (10): esc(), FEATURES, fmt(), IN, PLANS_TX, plansPage(), TAG, ul() (+2 more)
+### Community 26 - "run_hard.mjs"
+Cohesion: 0.20
+Nodes (9): avg(), bands, cache, [dir, outFile], res, runSet(), STORES, uk (+1 more)
 
-### Community 11 - "App navigation and import"
-Cohesion: 0.22
-Nodes (9): arDigits(), countUpEl(), enterView(), goTab(), impApply(), impBuild(), impNum(), impRender() (+1 more)
+### Community 27 - "features.mjs"
+Cohesion: 0.20
+Nodes (7): band, bandY, [dir,seed='2015'], flow, lead, O, O2
 
-### Community 12 - "Sign-in flow"
-Cohesion: 0.42
-Nodes (9): gs(), guestReturn(), loginMsg(), sendCode(), show(), toBilling(), toGuestCard(), toLogin() (+1 more)
-
-### Community 13 - "Product editing"
+### Community 28 - "app_smoke.mjs"
 Cohesion: 0.25
-Nodes (8): barsHtml(), blankProduct(), limitMsg(), newId(), onEdit(), onPaste(), parseNum(), upsellText()
+Nodes (7): bad, check(), COMBOS, ok(), [root, shots], s, TABS
 
-### Community 14 - "Results comparison"
+### Community 29 - "smoke.mjs"
+Cohesion: 0.22
+Nodes (8): Walmart M5 sales data, engine.js (server function app, not in repo), d, [dir, store, year], o, pk, t, Walmart M5 replay test (proof behind website numbers)
+
+### Community 30 - "phone.mjs"
+Cohesion: 0.22
+Nodes (5): found, L, [root, out], s, TABS
+
+### Community 31 - "ram_shop.mjs"
+Cohesion: 0.32
+Nodes (7): cal, gauss(), HOLY, KINDS, pois(), r, SHOPS
+
+### Community 32 - "fuzz.mjs"
+Cohesion: 0.48
+Nodes (6): bad, junk(), num(), pick(), r, walk()
+
+### Community 33 - "renderLoginMode"
 Cohesion: 0.33
-Nodes (3): files, KEYS, R
+Nodes (6): applyStatic(), legalLink(), legalLinks(), planOption(), renderBilling(), renderLoginMode()
 
-### Community 15 - "Delivery dates"
+### Community 34 - "saleBuild"
 Cohesion: 0.40
-Nodes (5): addDays(), arrival(), dayDiff(), isoToday(), supLt()
+Nodes (6): cut(), hasSales(), impBuild(), placeMonths(), saleBuild(), tableMonths()
 
-### Community 16 - "Menu bars pinning"
-Cohesion: 0.67
-Nodes (3): later(), pinned(), sync()
+### Community 35 - "signIn"
+Cohesion: 0.40
+Nodes (6): call(), last(), openApp(), signIn(), skip(), toHour()
 
-### Community 17 - "File import parsing"
-Cohesion: 0.67
-Nodes (3): loadXLSX(), parseCSV(), readRows()
+### Community 36 - "a11y.mjs"
+Cohesion: 0.40
+Nodes (3): axe, s, seen
 
 ## Knowledge Gaps
-- **2 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **5 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Walmart M5 replay test (proof behind website numbers)` connect `Engine tests and data` to `Python data prep`?**
+- **Why does `Walmart M5 replay test (proof behind website numbers)` connect `smoke.mjs` to `run_tests.mjs`, `sim.mjs`, `site_numbers.py`?**
+  _High betweenness centrality (0.046) - this node is a cross-community bridge._
+- **Should `site.js` be split into smaller, more focused modules?**
+  _Cohesion score 0.05325814536340852 - nodes in this community are weakly interconnected._
+- **Why does `Q` connect `Q` to `server_test.mjs`?**
   _High betweenness centrality (0.027) - this node is a cross-community bridge._
-- **Are the 2 inferred relationships involving `save()` (e.g. with `init()` and `markDirty()`) actually correct?**
-  _`save()` has 2 INFERRED edges - model-reasoned connections that need verification._
-- **Should `Engine tests and data` be split into smaller, more focused modules?**
-  _Cohesion score 0.05952380952380952 - nodes in this community are weakly interconnected._
-- **Why does `engine.js (server function app, not in repo)` connect `Engine tests and data` to `Browser test tooling`?**
-  _High betweenness centrality (0.017) - this node is a cross-community bridge._
-- **Should `App page rendering` be split into smaller, more focused modules?**
-  _Cohesion score 0.10647307924984876 - nodes in this community are weakly interconnected._
-- **Why does `t()` connect `App page rendering` to `App core and actions`, `App save and billing flow`, `App startup and payments`, `App navigation and import`, `Sign-in flow`, `Product editing`, `Delivery dates`?**
+- **Should `app.js` be split into smaller, more focused modules?**
+  _Cohesion score 0.048265460030165915 - nodes in this community are weakly interconnected._
+- **Why does `engine.js (server function app, not in repo)` connect `smoke.mjs` to `build_demo.mjs`, `fuzz.mjs`?**
   _High betweenness centrality (0.012) - this node is a cross-community bridge._
-- **Should `Browser test tooling` be split into smaller, more focused modules?**
-  _Cohesion score 0.06108597285067873 - nodes in this community are weakly interconnected._
+- **Should `boot` be split into smaller, more focused modules?**
+  _Cohesion score 0.09013605442176871 - nodes in this community are weakly interconnected._
+- **Should `site_numbers.py` be split into smaller, more focused modules?**
+  _Cohesion score 0.07419712070874862 - nodes in this community are weakly interconnected._
