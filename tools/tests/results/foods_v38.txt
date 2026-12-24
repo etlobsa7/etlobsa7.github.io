@@ -1,0 +1,22 @@
+The app against simple ordering habits on FOOD products, which were never used to tune the formulas:
+20 Walmart store-years (the same ten stores and years as habits_v37.txt), product seed 2015, 40 products each, 2 runs, engine v38.
+Yearly averages per shop, US dollars. TOTAL = ordering + holding + profit lost to empty shelves.
+
+app        served 99.54% deliveries 38 lines 334 ordering 1438 holding 2014 lost 140 TOTAL 3592 stock 8055
+topup3     served 98.47% deliveries 36 lines 358 ordering 1435 holding 2287 lost 520 TOTAL 4242 stock 9148
+topup2     served 92.68% deliveries 36 lines 355 ordering 1428 holding 1241 lost 2628 TOTAL 5297 stock 4965
+alert      served 95.51% deliveries 135 lines 347 ordering 3389 holding 1220 lost 1820 TOTAL 6430 stock 4882
+
+App against the best simple rule (topup3): 15% lower yearly cost. Against ordering when the shelf looks low (alert): 44% lower.
+
+Accuracy and service on the same food products (bench.mjs, 3 runs, engine v38), average of 20 store-years, 1 = exact:
+real demand served from stock                  0.9955   worst store-year 0.9852
+"All good" was right                           0.9928   worst store-year 0.9854
+next month, whole store                        0.9146   worst store-year 0.8385
+next month, copying last year                  0.7857   worst store-year 0.4282
+next month, single product                     0.7077   worst store-year 0.6103
+next month, single product, 3-month average    0.6797   worst store-year 0.5812
+whole-year forecast                            0.8756   worst store-year 0.6329
+reorder week, up to 2 weeks ahead              0.9499   worst store-year 0.8830
+yearly cost of running stock                   0.9629   worst store-year 0.8974
+supplier delivery times                        0.9519   worst store-year 0.9354
