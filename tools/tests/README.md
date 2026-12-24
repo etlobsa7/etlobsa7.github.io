@@ -35,7 +35,8 @@ Other scripts:
 | `build_demo.mjs` | Rebuilds the demo's pages from the app with the demo shop (`DEMO_DATE=YYYY-MM-DD` fixes the date) |
 | `demo_shop.mjs` | The demo shop: 11 products and 4 suppliers chosen so every feature on every plan has something to show; its forecast history is what the engine really forecast over the last 6 months |
 | `demo_copy.mjs` | The demo's own words: the page of every feature by plan, and the explainer under the trial box on every page (English and Egyptian Arabic; every claim must stay true) |
-
+| `site_numbers.py` | Writes every test number and chart of the website from the results file, in English and Arabic: `python3 site_numbers.py <repo> results/walmart_v36.json` |
+| `siteshot.mjs` | Pictures of the website's proof parts, with a check for script errors and sideways scroll |
 | `bench.mjs`, `cmp.mjs` | A quick version of the main test (seconds, 4 workers) and a side-by-side print, used while tuning on other products than the published ones |
 | `policy.mjs` | The app against simple habits played on the same shops and days: a low-stock alert, keeping two months, reordering last month's sales, topping up to N months once a month |
 | `cash.mjs` | Cash-short shops: the budget plan against buying the most urgent first and cutting everything evenly |
@@ -48,7 +49,9 @@ Other scripts:
 | `prep_foods.py` | The same Walmart stores with food products, a set never used for tuning |
 | `speed.mjs` | Time to compute a 200-product shop |
 
-`results/` holds the last full runs for the engine that was live before (v35) and the one live now (v36).
+`results/` holds the last full runs for the engine that was live before (v35) and the one live now (v36),
+the app against simple ordering habits (`habits_v36.txt`, also with cheaper and dearer orders and storage), and the
+forecast against standard models (`models_v36.txt`).
 The website's numbers use product seed 2015. Tuning only ever used other seeds.
 
 ## Method
