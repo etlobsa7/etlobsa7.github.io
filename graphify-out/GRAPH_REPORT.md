@@ -1,17 +1,17 @@
-# Graph Report - etlobsa7.github.io  (2026-12-24)
+# Graph Report - etlobsa7.github.io  (2026-12-27)
 
 ## Corpus Check
-- 63 files · ~250,584 words
+- 63 files · ~252,038 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 4 file(s) not represented in the graph (top: (none) 3, .xml 1)
 
 ## Summary
-- 733 nodes · 1509 edges · 42 communities (37 shown, 5 thin omitted)
+- 738 nodes · 1514 edges · 43 communities (37 shown, 6 thin omitted)
 - Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 39 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `2c6020ff`
+- Built from commit: `20499500`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -58,6 +58,7 @@
 - CLAUDE.md
 - _config.yml
 - refresh_code_map.sh
+- hook
 
 ## God Nodes (most connected - your core abstractions)
 1. `t()` - 85 edges
@@ -66,19 +67,19 @@
 4. `saleRender()` - 21 edges
 5. `money()` - 19 edges
 6. `boot()` - 19 edges
-7. `save()` - 17 edges
-8. `init()` - 17 edges
-9. `serve()` - 17 edges
-10. `launch()` - 17 edges
+7. `serve()` - 17 edges
+8. `launch()` - 17 edges
+9. `init()` - 17 edges
+10. `save()` - 17 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `check()` --calls--> `goTab()`  [EXTRACTED]
-  tools/tests/app_smoke.mjs → tools/tests/rig.mjs
 - `check()` --calls--> `openApp()`  [EXTRACTED]
   tools/tests/app_smoke.mjs → tools/tests/rig.mjs
-- `open()` --calls--> `goTab()`  [EXTRACTED]
-  tools/tests/import_test.mjs → tools/tests/rig.mjs
 - `open()` --calls--> `openApp()`  [EXTRACTED]
+  tools/tests/import_test.mjs → tools/tests/rig.mjs
+- `check()` --calls--> `goTab()`  [EXTRACTED]
+  tools/tests/app_smoke.mjs → tools/tests/rig.mjs
+- `open()` --calls--> `goTab()`  [EXTRACTED]
   tools/tests/import_test.mjs → tools/tests/rig.mjs
 - `scroll()` --calls--> `goTab()`  [EXTRACTED]
   tools/tests/perf.mjs → tools/tests/rig.mjs
@@ -86,7 +87,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (42 total, 5 thin omitted)
+## Communities (43 total, 6 thin omitted)
 
 ### Community 0 - "run_tests.mjs"
 Cohesion: 0.16
@@ -117,8 +118,8 @@ Cohesion: 0.07
 Nodes (30): ALL, bad, blank(), csv(), dayList, NAMES, noise(), ok() (+22 more)
 
 ### Community 7 - "server_test.mjs"
-Cohesion: 0.06
-Nodes (26): m(), accessGranted(), c1, c2, DEF, dir, ENV, good (+18 more)
+Cohesion: 0.05
+Nodes (27): m(), accessGranted(), c1, c2, DEF, dir, ENV, good (+19 more)
 
 ### Community 8 - "build_demo.mjs"
 Cohesion: 0.06
@@ -237,7 +238,7 @@ Cohesion: 0.40
 Nodes (3): axe, s, seen
 
 ## Knowledge Gaps
-- **5 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **6 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
