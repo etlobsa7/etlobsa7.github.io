@@ -8,7 +8,11 @@ export const PLANS = {
   store: { products: 200, suppliers: 100, customProfiles: true, altSuppliers: true, scorecard: true, stockoutCost: true, graphs: true, deadStock: true, cashFlow: true, budgetPlan: true, cashPlan: true, digest: true },
 };
 function gate(res, lim) {
-  if (!lim.graphs) res.bands = []; if (!lim.budgetPlan) res.budgetPlan = null; if (!lim.cashPlan) res.cashPlan = null;
+  const drop = (o, ...keys) => { for (const k of keys) delete o[k]; };
+  if (!lim.graphs) { res.bands = []; res.rows.forEach(r => drop(r, 'fcLo', 'fcHi')); }
+  if (!lim.scorecard) { res.scorecard = []; drop(res.dash, 'varValue'); res.rows.forEach(r => drop(r, 'varUnits', 'varValue')); }
+  if (!lim.deadStock) { drop(res.dash, 'deadCount', 'deadValue'); res.rows.forEach(r => drop(r, 'isDead', 'monthsIdle', 'deadValue')); }
+  if (!lim.cashFlow) res.cashFlow = null; if (!lim.budgetPlan) res.budgetPlan = null; if (!lim.cashPlan) res.cashPlan = null;
   if (!lim.stockoutCost) { res.dash.riskProfit = 0; res.rows.forEach(r => { r.risk = { days: 0, units: 0, revenue: 0, profit: 0 }; }); res.scorecard.forEach(s => { s.atRiskValue = 0; }); }
   return res;
 }

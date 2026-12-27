@@ -140,5 +140,28 @@ const rf = ++P.n; P.tx[rf] = { id: rf, success: true, is_refund: true, parent_tr
 for (const [bad, err] of [[{ agree: false }, 'NEED_CONSENT'], [{ phone: '123' }, 'BAD_PHONE'], [{ name: '' }, 'BAD_NAME'], [{ plan: 'free' }, 'BAD_INPUT'], [{ email: 'x' }, 'BAD_EMAIL']]) ok((await call('startTrial', { ...form('v@shop.eg', 'pro', 'month'), ...bad }, 'en')).error === err, 'refused: ' + err);
 ok((await call('api', 'f'.repeat(64), 'load', null, 'en')).error === 'AUTH', 'a made-up session opens nothing'); const w = await call('requestCode', U, 'en', ''); let tries = []; for (let i = 0; i < 6; i++) tries.push((await call('verifyCode', U, '00000' + i)).error); ok(w.ok && tries[4] === 'TOO_MANY' && tries[5] !== undefined && !tries.includes(undefined), 'five wrong codes and the code dies', tries);
 
+/* 7. the emailed code cannot be worked out from the database: every one of the million codes is tried against what is stored */
+const sha = v => crypto.createHash('sha256').update(v).digest('hex'), C = 'codes@shop.eg'; T.subscribers.push({ ...DEF.subscribers(), email: C, plan: 'basic', source: 'manual' }); skip(1);
+await call('requestCode', C, 'en', ''); const sentCode = last(C).subject.match(/\d{6}/)[0], stored = T.sign_in_codes.find(x => x.email === C).code_hash; let worked = null;
+for (let i = 0; i < 1e6 && !worked; i++) { const c = String(i).padStart(6, '0'); if (sha(C + '|' + c).startsWith(stored) || sha(c).startsWith(stored)) worked = c; }
+ok(worked === null, 'someone reading the database cannot work out a fresh code', worked); ok(!JSON.stringify(T).includes('"' + sentCode + '"') && !JSON.stringify(T.event_log).includes(sentCode), 'the code itself is written nowhere');
+const secret = ENV.SUPABASE_SERVICE_ROLE_KEY; ENV.SUPABASE_SERVICE_ROLE_KEY = 'another'; ok((await call('verifyCode', C, sentCode)).error === 'BAD_CODE', 'the stored form is tied to the secret of the server'); ENV.SUPABASE_SERVICE_ROLE_KEY = '';
+ok((await call('verifyCode', C, sentCode)).error === 'SERVER', 'with no secret set, nobody gets in'); ENV.SUPABASE_SERVICE_ROLE_KEY = secret; ok((await call('verifyCode', C, sentCode)).ok, 'the right code still opens the app'); ok((await call('verifyCode', C, sentCode)).error === 'CODE_EXPIRED', 'and only once');
+
+/* 8. what each plan is sent: figures of a bigger plan never leave the server, everything else is the same on every plan */
+const only = { graphs: ['fcLo', 'fcHi'], scorecard: ['varUnits', 'varValue'], deadStock: ['isDead', 'monthsIdle', 'deadValue', 'deadCount'] }, has = { basic: [], pro: ['scorecard', 'cashFlow'], store: ['scorecard', 'cashFlow', 'graphs', 'deadStock'] }, got = {};
+for (const plan of ['basic', 'pro', 'store']) {
+  const e = 'sees' + plan + '@shop.eg'; T.subscribers.push({ ...DEF.subscribers(), email: e, plan, source: 'manual' }); a = await openApp(e);
+  let r = await call('api', a.sid, 'save', { ws: {}, rev: a.r.ws.rev, sample: true }, 'en'); const ws = r.ws; // the sample shop, plus one product that stopped selling
+  ws.products.push({ ...ws.products[0], id: 'old1', name: 'Old scarf', profileId: 'flat', sales: [40, 42, 38, 30, 20, 15, 10, 1, 0, 1, 0, 0], older: Array(24).fill(40), onHand: 60, onOrder: 0, altSuppliers: [], fcHist: [] });
+  r = await call('api', a.sid, 'save', { ws, rev: r.rev }, 'en'); const l2 = await call('api', a.sid, 'load', null, 'en'); ok(r.ok && l2.ok && JSON.stringify(r.res) === JSON.stringify(l2.res), 'saving and opening send the same results on ' + plan);
+  const res = got[plan] = r.res, inside = k => res.rows.some(x => k in x) || (!k.startsWith('fc') && k in res.dash), /* the whole shop's own range is on every plan */ on = has[plan];
+  for (const [f, keys] of Object.entries(only)) for (const k of keys) ok(inside(k) === on.includes(f), `${plan}: ${k} is ${on.includes(f) ? 'sent' : 'not sent'}`);
+  ok((res.scorecard.length > 0) === on.includes('scorecard'), plan + ': supplier scorecard'); ok(!!res.cashFlow === on.includes('cashFlow'), plan + ': cash flow'); ok((res.bands.length > 0) === on.includes('graphs'), plan + ': demand graphs');
+  ok(!!res.cashPlan === (plan === 'store') && (res.budgetPlan === null || plan === 'store') && (plan === 'store' || (res.dash.riskProfit === 0 && res.rows.every(x => x.risk.profit === 0))), plan + ': 3-month cash, budget plan and profit at risk');
+}
+ok(got.store.dash.deadCount === 1 && got.store.rows.find(x => x.id === 'old1').isDead, 'Store finds the product that stopped selling', got.store.dash.deadCount);
+const shared = x => x.rows.map(({ risk, compare, altSuppliers, ...o }) => { for (const k of Object.values(only).flat()) delete o[k]; return o; }); for (const p of ['basic', 'pro']) ok(JSON.stringify(shared(got[p])) === JSON.stringify(shared(got.store)), 'the forecasts, reorder points and orders on ' + p + ' are the same as on Store');
+
 console.error = quiet; fs.rmSync(tmp, { recursive: true, force: true });
 console.log(`server test: ${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
