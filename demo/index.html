@@ -729,6 +729,15 @@ html[lang="ar"] .nav-label{font-family:var(--sans);font-weight:700;font-size:14.
   .nav button[aria-current="page"]::before{inset-inline:12px;top:auto;bottom:3px;width:auto;height:2px;background:linear-gradient(var(--pick-dir),var(--g1),var(--g2))}
   .nav-sub{display:inline-flex;align-items:center;flex:0 0 auto;padding-inline:10px 2px;font-size:12px;font-weight:600;color:var(--muted)}
 }
+/* phones: the menu stays at the top while the page scrolls, so the inputs are always one tap away. The logo bar scrolls off to
+   make room, and comes back by itself if a save fails, because that is where the app says so */
+@media (max-width:900px) and (min-height:560px){
+  .app > .topbar{position:relative}
+  .side{position:sticky;top:0;z-index:29;align-self:start;padding-block:max(8px,env(safe-area-inset-top,0px)) 8px;background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:blur(16px) saturate(180%);backdrop-filter:blur(16px) saturate(180%)}
+  .app:has(.status.error) > .topbar{position:sticky}
+  .app:has(.status.error) > .side{top:var(--barh)}
+  .main :is(a,button,input,select,textarea,summary,[tabindex]),#billing{scroll-margin-top:132px}
+}
 @media print{.side{display:none}.app{grid-template-columns:minmax(0,1fr)}.app > .topbar,.main{grid-column:1}}
 /* smooth long tables: each row paints on its own, so a hover or a keystroke repaints one row, not the whole table
    (on a 200-product shop this cut scrolling work by about 3x and the delay after each keystroke from about 0.5 s to 0.15 s
