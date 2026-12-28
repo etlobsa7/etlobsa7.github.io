@@ -1,6 +1,6 @@
 // Rebuilds the demo's pages from the real app: opens the app with the demo shop (demo_shop.mjs) on the Store plan
-// and copies each page, in English and Arabic, into demo/index.html. The demo shell (bars, texts, styles) is left alone,
-// except the counts on the menu, which follow the shop.
+// and copies each page, in English and Arabic, into demo/index.html. The demo shell (texts, styles) is left alone,
+// except the menu, which is copied from the app with the plan each paid page belongs to.
 // The copy is made view-only: controls are taken out of the tab order and their actions removed, tables that
 // scroll get a label, and the plan labels already on the demo's headings are carried over.
 // Demo-only additions: Ordered stock as its own page, a supplier comparison under Products, a preview of the
@@ -14,6 +14,8 @@ import { plansPage, whyBlocks } from './demo_copy.mjs';
 const { Engine } = await import(process.env.ENGINE);
 const root = process.argv[2], check = process.argv.includes('--check'), file = root + '/demo/index.html';
 const NOW = process.env.DEMO_DATE ? new Date(process.env.DEMO_DATE + 'T09:00:00Z') : new Date();
+// a fixed date moves the engine's clock too, and the page's (now: NOW below), so every number belongs to the same day
+if (process.env.DEMO_DATE) { const Real = Date, off = NOW - Real.now(); globalThis.Date = class extends Real { constructor(...a) { if (a.length) super(...a); else super(Real.now() + off); } static now() { return Real.now() + off; } }; }
 let html = fs.readFileSync(file, 'utf8');
 
 // page order in the demo; 'plans' is the demo's own page
@@ -48,16 +50,21 @@ function sundayMail(res, ws, ar) {
 const s = serve(root), b = await launch(); let changed = 0, n = 0;
 const ws = demoWorkspace(Engine, NOW);
 for (const lang of ['en', 'ar']) {
-  const { page, ctx, errors } = await openApp(b, s.url, Engine, { plan: 'store', lang, width: 1280, still: true, ws: JSON.parse(JSON.stringify(ws)) });
+  const { page, ctx, errors } = await openApp(b, s.url, Engine, { plan: 'store', lang, width: 1280, still: true, now: process.env.DEMO_DATE ? NOW : null, ws: JSON.parse(JSON.stringify(ws)) });
   // titles for pages the demo may not have yet, and the menu counts
-  const meta = await page.evaluate(() => ({ titles: { ordered: t('nav.ordered') }, badges: [...document.querySelectorAll('#nav [data-tab]')].map(x => [x.dataset.tab, (x.querySelector('.badge') || {}).outerHTML || '']) }));
+  const meta = await page.evaluate(() => {
+    const nav = document.querySelector('#nav').cloneNode(true), need = { score: 'Pro', cash: 'Pro', trends: 'Store', dead: 'Store' };
+    nav.querySelectorAll('.nav-sub,.nav-help').forEach(e => e.remove());                                 // the demo has no help pages
+    nav.querySelectorAll('[data-tab]').forEach(b => {
+      const id = b.dataset.tab, lbl = b.querySelector('.lbl'); lbl.querySelectorAll('.plantag').forEach(e => e.remove());
+      if (need[id]) lbl.insertAdjacentHTML('beforeend', '<span class="plantag' + (need[id] === 'Store' ? ' store' : '') + '">' + need[id] + '</span>');
+      ['data-act', 'data-tab', 'aria-current'].forEach(a => b.removeAttribute(a)); b.setAttribute('data-v', id);
+    });
+    return { titles: { ordered: t('nav.ordered') }, nav: nav.innerHTML };
+  });
   ensure(lang, 'ordered', meta.titles.ordered);
   ensure(lang, 'plans', lang === 'ar' ? 'كل المميزات حسب الباقة' : 'Every feature, by plan');
-  // menu counts follow the shop
-  html = html.replace(new RegExp('(<nav class="nav" data-lang="' + lang + '"[^>]*>)([\\s\\S]*?)(</nav>)'), (all, a, body, z) => {
-    for (const [tab, badge] of meta.badges) body = body.replace(new RegExp('(<button type="button" data-v="' + tab + '">)([\\s\\S]*?)(</button>)'), (x, o, inner, c) => o + inner.replace(/<span class="badge[^"]*">\d+<\/span>/, '') + badge + c);
-    return a + body + z;
-  });
+  html = html.replace(new RegExp('(<nav class="nav" data-lang="' + lang + '"[^>]*>)[\\s\\S]*?(</nav>)'), (all, a, z) => a + meta.nav + z);
   const re = new RegExp('(<section class="view demo-view" data-lang="' + lang + '" data-v="([a-z]+)" data-title=")([^"]*)(" hidden>)(.*?)(</section>)', 'g');
   for (const m of [...html.matchAll(re)]) {
     let extra = '';
