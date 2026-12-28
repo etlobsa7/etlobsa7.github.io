@@ -23,7 +23,7 @@ async function check(page, name, lang, setTop) {
       if (h >= 641) ok(m.out.length === 11 && m.out.every(Boolean) && m.listScrolls <= 1, at + ': the results list does not fit, ' + m.listScrolls);
     }
   }
-  for (const [w, h] of PHONE) { await page.setViewportSize({ width: w, height: h }); await page.evaluate(() => window.scrollTo(0, 0)); await page.waitForTimeout(60); const m = await look(page); ok(m.labels.length === 2 && m.labels.every(Boolean) && m.in[0] !== undefined && m.in.some(Boolean) && m.out.some(Boolean), `${name} ${w}: both rows on screen`); ok(m.sideways <= 0, `${name} ${w}: sideways scroll`); }
+  for (const [w, h] of PHONE) for (const y of [0, 700]) { await page.setViewportSize({ width: w, height: h }); await page.evaluate(v => window.scrollTo(0, v), y); await page.waitForTimeout(80); const m = await look(page), at = `${name} ${w} scrolled ${y}`; ok(m.labels.length === 2 && m.labels.every(Boolean) && m.in.some(Boolean) && m.out.some(Boolean), at + ': a menu row is off screen'); ok(m.sideways <= 0, at + ': sideways scroll'); }
 }
 await Promise.all(['en', 'ar'].flatMap(lang => [async () => {
   const { page, ctx, errors } = await openApp(b, s.url, Engine, { plan: lang === 'en' ? 'basic' : 'store', lang, width: 1366, height: 768, still: true });
@@ -34,6 +34,11 @@ await Promise.all(['en', 'ar'].flatMap(lang => [async () => {
   await page.setViewportSize({ width: 932, height: 430 }); for (const id of ['settings', 'health', 'ordered', 'dash']) { await page.evaluate(id => goTab(id), id); await page.waitForTimeout(30); const m = await look(page); ok(m.cur, `app ${lang} 932x430: ${id} is out of sight`); ok(m.sideways <= 0, `app ${lang} 932x430: sideways scroll`); }
   await page.setViewportSize({ width: 1366, height: 768 });
   await page.focus('#nav [data-tab="products"]'); await page.keyboard.press('Enter'); ok(await page.evaluate(() => S.tab === 'products'), `app ${lang}: Enter on Products`);
+  // phones: drawing the menu again must not move the page, the open page is in sight in its row, and a failed save brings the top bar back
+  await page.setViewportSize({ width: 390, height: 844 }); await page.evaluate(() => goTab('products')); await page.waitForTimeout(400); await page.evaluate(() => window.scrollTo(0, 500)); await page.waitForTimeout(80);
+  const at = await page.evaluate(() => { const a = scrollY; renderNav(); renderNav(); return [a, scrollY]; }); ok(at[0] > 100 && at[0] === at[1], `app ${lang} phone: the page jumped ${at}`); ok((await look(page)).cur, `app ${lang} phone: the open page is out of sight in its row`);
+  const top = () => page.evaluate(() => ({ bar: Math.round(document.querySelector('#app > .topbar').getBoundingClientRect().bottom), side: Math.round(document.querySelector('.side').getBoundingClientRect().top) })); ok((await top()).bar <= 0, `app ${lang} phone: the logo bar should scroll off`);
+  await page.evaluate(() => setStatus('error')); await page.waitForTimeout(60); const e = await top(); ok(e.bar >= 50 && e.side >= e.bar - 1, `app ${lang} phone: a failed save is not shown ${JSON.stringify(e)}`); await page.evaluate(() => setStatus('saved')); await page.setViewportSize({ width: 1366, height: 768 }); await page.evaluate(() => goTab('dash')); await page.waitForTimeout(300);
   // the page's name appears in the top bar once its own title has scrolled away
   await page.evaluate(() => window.scrollTo(0, 0)); await page.waitForTimeout(80); const vis = () => page.evaluate(() => getComputedStyle(document.querySelector('#bar-title')).visibility); ok(await vis() === 'hidden', 'title at the top'); await page.evaluate(() => window.scrollTo(0, 400)); await page.waitForTimeout(80); ok(await vis() === 'visible', 'title after scrolling');
   ok(!errors.length, `app ${lang}: script errors ${errors[0]}`); await ctx.close();

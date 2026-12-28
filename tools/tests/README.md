@@ -38,7 +38,7 @@ Other scripts:
 | `links.mjs` | Every link and button on the website, demo and app leads somewhere real; fails on any empty `#` link |
 | `phone.mjs` | The Arabic phone check: 90 screens of the website, sign-in, sign-up and app at 360 and 390 px; fails on sideways scroll, words cut off, small buttons, tiny text and English left on an Arabic screen |
 | `rig.mjs`, `app_smoke.mjs` | Opens the real app in Chromium against the engine file (no live server) and checks every page, plan, language and width |
-| `menu.mjs` | The menu: Results and Inputs are both always on screen, on laptops, tablets and phones, in both languages, in the app and the demo; the whole menu fits from 641 px tall; every item opens its page |
+| `menu.mjs` | The menu: Results and Inputs are both always on screen, on laptops, tablets and phones, also after scrolling, in both languages, in the app and the demo; the whole menu fits from 641 px tall; every item opens its page |
 | `a11y.mjs` | axe scan (WCAG 2.1 A and AA) of website, demo and app; needs `npm i axe-core` in this folder |
 | `build_demo.mjs` | Rebuilds the demo's pages from the app with the demo shop (`DEMO_DATE=YYYY-MM-DD` fixes the date, `SERVER=/path/index.ts` makes the Sunday email preview with the server's own email code). Also copies over any app style the demo is missing |
 | `demo_pages.mjs` | Opens all 17 demo pages in both languages, wide and phone, and fails on sideways scroll or script errors |
