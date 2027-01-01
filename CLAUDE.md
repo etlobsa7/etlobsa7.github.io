@@ -10,3 +10,11 @@ Rules:
 - A committed graphify-out/graph.json is rewritten whole on every build, so a large diff to it in a pull request is expected. Do not flag it as churn or suggest skipping the graph rebuild or its hooks.
 - If `graphify` is missing in this machine, install it first: `uv tool install graphifyy`.
 - The app, website and demo code lives in inline `<script>` blocks of app/index.html, index.html and demo/index.html. In the graph it appears as page-scripts/app.js, page-scripts/site.js and page-scripts/demo.js, which exist only while the graph is built. Line numbers are the same as in the page: page-scripts/app.js line 900 is app/index.html line 900.
+
+## The agent team
+
+This project has a team of specialist agents in `.claude/agents/`, with shared house rules in `.claude/TEAM.md`. Use them for every job they fit:
+- The main session is the lead: it plans, hands out jobs, joins the work, and is the only one that pushes, merges or deploys.
+- A choice between options goes to `decision-maker`. Design goes to `ui-designer`, numbers to `inventory-expert`, page code to `app-engineer`, speed to `speed-auditor`, server and Paymob to `payments-security`, words to `copywriter`, launch and ads to `growth-marketer`, teaching to `docs-teacher`.
+- Nothing is called finished before `qa-tester` has tried to break it and `fact-checker` has checked its claims. They never check their own work.
+- Give each agent that edits files its own work copy (git worktree), and put the graphify rule above in its prompt.
