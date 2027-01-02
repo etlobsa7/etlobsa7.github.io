@@ -9,6 +9,7 @@
 //   ENGINE=/path/engine.js node speed_audit.mjs <repo dir> idle  <site|demo|app>          what runs when nobody touches anything
 //   ENGINE=/path/engine.js node speed_audit.mjs <repo dir> unused <page>                  CSS and JS that the first screen never uses
 //   ENGINE=/path/engine.js node speed_audit.mjs <repo dir> engine                         time and sizes for 15, 50 and 200 products
+//   ENGINE=/path/engine.js node speed_audit.mjs <repo dir> film  <page> <pictures folder> [phone|laptop]   a picture of every step while a page loads
 //   node speed_audit.mjs <repo dir> table <out.jsonl>                                     the middle values side by side
 // Pages for load: home-en home-ar legal demo signin app-small app-big
 //
@@ -70,10 +71,16 @@ function line(dev) {
 const mime = { '.html': 'text/html; charset=utf-8', '.js': 'application/javascript; charset=utf-8', '.woff2': 'font/woff2', '.png': 'image/png', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.webp': 'image/webp', '.svg': 'image/svg+xml' };
 const packNum = o => JSON.parse(JSON.stringify(o, (k, v) => (typeof v === 'number' && !Number.isInteger(v) ? Math.round(v * 10000) / 10000 : v)));
 const billing = () => ({ state: 'comp', access: true, plan: 'store', interval: 'month', trialEndsAt: null, paidUntil: null, renews: false, canCancel: false, trialOffer: false, checkEGP: 1, canResume: false, failedRenewal: false, prices: { basic: 1295, pro: 2850, store: 5440 }, yearPrices: { basic: 12950, pro: 28500, store: 54400 }, yearMonths: 10, listPrices: { basic: 1295, pro: 2850, store: 5440 }, trialDays: { basic: 14, pro: 14, store: 5 }, startsOn: {}, startsOnYear: {}, ready: true, testMode: false, founding: null, foundingLeft: 30, foundingSpots: 30, pending: null, name: '', phone: '' });
-/** A shop of n products with everything the Store plan shows: the demo's 11 products, repeated under their own names. */
+/** A shop of n products with everything the Store plan shows: the demo's 11 products, then more like them with their own sales and prices
+ *  (copies would zip to almost nothing and make every answer look small). The same shop every time. */
 export function shop(Engine, n) {
-  const ws = demoWorkspace(Engine, new Date()), P = ws.products;
-  ws.products = Array.from({ length: n }, (_, i) => i < P.length ? P[i] : { ...JSON.parse(JSON.stringify(P[i % P.length])), id: 'q' + i, name: P[i % P.length].name + ' ' + (i + 1) });
+  const ws = demoWorkspace(Engine, new Date()), P = ws.products; let a = 7;
+  const rnd = () => { a = (a * 16807) % 2147483647; return a / 2147483647; }, KINDS = ['Cotton', 'Linen', 'Wool', 'Denim', 'Leather', 'Silk', 'Canvas', 'Knit'], THINGS = ['shirt', 'dress', 'belt', 'cap', 'jacket', 'socks', 'bag', 'scarf', 'skirt', 'hoodie', 'wallet'], COLOURS = ['navy', 'pink', 'sand', 'olive', 'white', 'black', 'sky', 'rust'];
+  ws.products = Array.from({ length: n }, (_, i) => {
+    if (i < P.length) return P[i]; const p = JSON.parse(JSON.stringify(P[i % P.length])), k = 0.4 + rnd() * 2.2, j = v => v == null ? null : Math.max(0, Math.round(v * k * (0.8 + rnd() * 0.4)));
+    p.id = Math.floor(rnd() * 2e9).toString(36) + i.toString(36); p.name = `${KINDS[Math.floor(rnd() * 8)]} ${THINGS[Math.floor(rnd() * 11)]}, ${COLOURS[Math.floor(rnd() * 8)]} ${i + 1}`;
+    p.sales = p.sales.map(j); p.older = p.older.map(j); p.onHand = j(p.onHand); p.onOrder = 0; p.cost = Math.round(p.cost * (0.6 + rnd())); p.price = Math.round(p.price * (0.7 + rnd())); p.fcHist = (p.fcHist || []).map(x => ({ ...x, f: Math.round(x.f * k * (0.85 + rnd() * 0.3) * 10) / 10 })); return p;
+  });
   ws.orders = ws.orders.filter(o => o.lines.every(l => ws.products.some(p => p.id === l.productId)));
   return ws;
 }
@@ -182,6 +189,15 @@ async function load(name, device, runs, out, label) {
 const COLS = ['kb', 'reqs', 'fcp', 'lcp', 'usable', 'fonts', 'cls', 'tbt', 'longest', 'script', 'layout', 'els', 'listeners', 'heap'];
 const show = r => console.log(`${(r.label || '').padEnd(10)} ${r.page.padEnd(10)} ${r.device.padEnd(6)} ${r.visit.padEnd(8)} ` + COLS.map(c => c + ' ' + r[c]).join(' | ') + ` | first paint ran ${r.spread.join('-')} | largest: ${r.lcpEl}`);
 
+async function film(name, out, device) {
+  const [url, lang, n] = PAGES[name], dev = DEVICES[device], Engine = n ? await engine() : null, W = await world(dev, Engine, { ws: n && shop(Engine, n) }), ctx = await W.context(lang, !!n), page = await ctx.newPage(), cdp = await slow(page, dev.cpu);
+  const shots = []; cdp.on('Page.screencastFrame', f => { shots.push([f.metadata.timestamp * 1000, f.data]); cdp.send('Page.screencastFrameAck', { sessionId: f.sessionId }).catch(() => {}); });
+  await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 60, maxWidth: 400, maxHeight: 900 }); W.L.hangUp(); const t0 = Date.now();
+  await page.goto('https://' + SITE + url, { waitUntil: 'load' }); await page.waitForTimeout(2500); fs.mkdirSync(out, { recursive: true });
+  let last = -1e9; const kept = []; for (const [t, d] of shots) if (t - last > 90) { last = t; const f = `${out}/${name}-${String(Math.round(t - t0)).padStart(5, '0')}.jpg`; fs.writeFileSync(f, Buffer.from(d, 'base64')); kept.push(Math.round(t - t0)); }
+  console.log(name, 'pictures at ms', kept.join(' ')); await ctx.close(); await W.close();
+}
+
 /* ================= typing, page changes, scrolling with 200 products ================= */
 async function open(W, dev, tab) { const ctx = await W.context('en', true, tab), page = await ctx.newPage(); await page.goto('https://' + SITE + '/app/'); await page.waitForFunction(() => window.__m.usable > 0, null, { timeout: 30000 }); const cdp = await slow(page, dev.cpu); return { ctx, page, cdp }; }
 const TABS = ['dash', 'plan', 'orders', 'demand', 'trends', 'incoming', 'score', 'dead', 'cash', 'accuracy', 'health', 'products', 'suppliers', 'ordered', 'seasons', 'settings', 'start', 'walk'];
@@ -285,6 +301,7 @@ async function engineTimes() {
 }
 
 if (mode === 'load') await load(a1, a2 || 'phone', +(a3 || 5), a4, a5);
+else if (mode === 'film') await film(a1, a2, a3 || 'phone');
 else if (mode === 'run') await run(a1 || 'phone');
 else if (mode === 'save') await save(a1 || 'phone', +(a2 || 5));
 else if (mode === 'tour') await tour(a1);

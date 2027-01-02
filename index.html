@@ -52,6 +52,7 @@
 <link href="/assets/fonts/fonts.css" rel="stylesheet">
 <style>
 html.wait body{visibility:hidden}
+html.wait.top .nav,html.wait.top .hero{visibility:visible}
 /* Etlob Sa7 website: one neutral palette, one type family, no decoration. */
 :root{
   --bg:#FFFFFF;--bg-2:#F8FAFC;--bg-3:#F1F5F9;--card:#FFFFFF;
@@ -1062,6 +1063,73 @@ html[dir="rtl"] .rm-seg{transform-origin:0 50%}
 </div>
 </div>
 </header>
+<script>
+/* the words of the menu and the first screen: readable at once, while the rest of the page is still on its way */
+var SITE_EN = {
+  skip: "Skip to content",
+  t1: 'Etlob Sa7<span>Demand planning for Egypt</span>',
+  t547: 'How it works',
+  t536: 'Demo',
+  t463: 'Already a subscriber?',
+  t464: 'Log in',
+  t431: 'Already a subscriber? Log in',
+  t701: 'See the demo',
+  t702: 'Free trial',
+  t8: 'Start free trial',
+  t15: 'Built in Cairo for Egyptian brands',
+  t16: 'Know exactly what to reorder, and when.',
+  t17: 'Many small brands sell well and guess at buying. This works it out for you: how many units to order, from which supplier, on which day, for every product you sell.',
+  t18: '<a class="btn btn-primary btn-lg" data-go="pricing" href="#pricing">Start your free trial</a>\n<a class="btn btn-primary btn-lg" href="/demo/">See the app in action</a>',
+  t19: 'Runs in your browser. Arabic and English included. Priced in Egyptian pounds.',
+  t20: '<b>99.7%</b><small>Of real demand served from stock, on average, when 20 real store-years of Walmart sales were replayed against the app\'s orders</small>',
+  t21: '<b>14 days</b><small>Free trial on Basic and Pro (5 days on Store). Card required: 1 EGP to check it works. The plan price is charged only when the trial ends.</small>',
+  t22: '<b>45% less</b><small>Yearly cost of running stock than ordering when the shelf looks low, on those same 20 store-years</small>',
+  t532: 'Real store, real year',
+  t533: 'How close the app\'s forecasts came to real sales, month by month, on a real Walmart store in 2015',
+  t534: 'What really sold',
+  t535: 'App forecast, a month ahead',
+  t643: 'Expected range',
+  t529: 'See it work on a real store',
+};
+var SITE_AR = {
+  skip: "تخطى للمحتوى",
+  t1: 'اطلب صح<span>تخطيط الطلب لمصر</span>',
+  t547: 'إزاي بيشتغل',
+  t536: 'العرض',
+  t463: 'مشترك بالفعل؟',
+  t464: 'سجل دخول',
+  t431: 'مشترك بالفعل؟ سجل دخول',
+  t701: 'اتفرج على العرض',
+  t702: 'جرب مجانًا',
+  t8: 'ابدأ تجربة مجانية',
+  t15: 'اتصنع في القاهرة',
+  t16: 'اعرف بالظبط تطلب إيه، وإمتى.',
+  t17: 'محلات صغيرة كتير شاطرة في البيع وبتخمن في الشراء. الأداة دي بتحسبها لك: تطلب كام قطعة، من أي مورد، في أنهي يوم، لكل منتج بتبيعه.',
+  t18: '<a class="btn btn-primary btn-lg" data-go="pricing" href="#pricing">ابدأ تجربتك المجانية</a>\n<a class="btn btn-primary btn-lg" href="/demo/">اتفرج على الأداة</a>',
+  t19: 'بيشتغل في المتصفح. عربي وإنجليزي مع بعض. بالجنيه المصري.',
+  t20: '<b>99.7%</b><small>من الطلب الحقيقي اتلبى من المخزون في المتوسط، في محاكاة على 20 سنة مبيعات حقيقية من فروع وول مارت بطلبات الأداة</small>',
+  t21: '<b>14 يوم</b><small>تجربة مجانية على الأساسية وPro (5 أيام على Store). محتاج كارت: 1 جنيه للتأكد إنه شغال، وسعر الباقة بيتخصم بس لما التجربة تخلص.</small>',
+  t22: '<b>45% أقل</b><small>تكلفة المخزون في السنة، قصاد الطلب لما الرف يقرب يفضى، على نفس الـ 20 سنة</small>',
+  t532: 'محل حقيقي، سنة حقيقية',
+  t533: 'قد إيه توقعات الأداة قربت من المبيعات الحقيقية، شهر بشهر، في فرع وول مارت حقيقي في 2015',
+  t534: 'اللي اتباع فعلا',
+  t535: 'توقع الأداة، قبلها بشهر',
+  t643: 'المدى المتوقع',
+  t529: 'شوفها شغالة على محل حقيقي',
+};
+function setWords(root) {   /* only what changes is touched, so nothing already on screen flickers */
+  var dict = document.documentElement.lang === 'ar' ? SITE_AR : SITE_EN;
+  root.querySelectorAll('[data-t]').forEach(function (el) { var v = dict[el.getAttribute('data-t')]; if (v != null && el.textContent !== v) el.textContent = v; });
+  root.querySelectorAll('[data-t-html]').forEach(function (el) { var v = dict[el.getAttribute('data-t-html')]; if (v != null && el.es7t !== v) { el.innerHTML = v; el.es7t = v; } });
+  root.querySelectorAll('.langbtn').forEach(function (b) { b.textContent = dict === SITE_AR ? 'English' : 'العربية'; });
+}
+(function (d) {
+  if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) && 'IntersectionObserver' in window) d.classList.add('js-anim');
+  if (location.hash && location.hash !== '#home') return;   /* a link to another page or further down: shown once it is there */
+  document.querySelectorAll('.nav,.hero').forEach(setWords); document.body.classList.add('on-home');
+  d.classList.add('top'); window.ES7_TOP = performance.now();
+})(document.documentElement);
+</script>
 <section class="shelf3d" id="s-shelf">
 <div class="sh-sticky">
 <canvas id="shelfCanvas" aria-hidden="true"></canvas>
@@ -1614,17 +1682,8 @@ html[dir="rtl"] .rm-seg{transform-origin:0 50%}
 </div>
 </footer>
 <script>
-var SITE_EN = {
-  t1: 'Etlob Sa7<span>Demand planning for Egypt</span>',
-  t8: 'Start free trial',
-  t15: 'Built in Cairo for Egyptian brands',
-  t16: 'Know exactly what to reorder, and when.',
-  t17: 'Many small brands sell well and guess at buying. This works it out for you: how many units to order, from which supplier, on which day, for every product you sell.',
-  t18: '<a class="btn btn-primary btn-lg" data-go="pricing" href="#pricing">Start your free trial</a>\n<a class="btn btn-primary btn-lg" href="/demo/">See the app in action</a>',
-  t19: 'Runs in your browser. Arabic and English included. Priced in Egyptian pounds.',
-  t20: '<b>99.7%</b><small>Of real demand served from stock, on average, when 20 real store-years of Walmart sales were replayed against the app\'s orders</small>',
-  t21: '<b>14 days</b><small>Free trial on Basic and Pro (5 days on Store). Card required: 1 EGP to check it works. The plan price is charged only when the trial ends.</small>',
-  t22: '<b>45% less</b><small>Yearly cost of running stock than ordering when the shelf looks low, on those same 20 store-years</small>',
+/* the words of the menu and the first screen are right behind the first screen itself */
+Object.assign(SITE_EN, {
   t24: 'The problem',
   t25: 'You may be doing both of these at once',
   t26: 'And they are often the same problem wearing two different faces.',
@@ -1838,9 +1897,6 @@ var SITE_EN = {
   t428: 'Import your sales from Shopify, WooCommerce, Excel or CSV',
   t429: 'Order tracking with real delivery times',
   t430: 'Forecast accuracy report',
-  t431: 'Already a subscriber? Log in',
-  t463: 'Already a subscriber?',
-  t464: 'Log in',
   t639: 'Reorder point',
   t638: 'Safety stock',
   t637: 'Order today',
@@ -1854,7 +1910,6 @@ var SITE_EN = {
   t641: 'App, whole year forecast made in December 2014',
   t640: 'The same formulas ran on all ten stores in the dataset (20 store-years). The average of all 20: 91.9% right for the whole store each month, and 99.7% of real demand served. To be open about it: we tuned the formulas on other random picks of products from these same ten stores. So we also ran a check on <b>food products we never used for tuning</b>: 91.5% right each month, and 99.6% of demand served.',
   t642: 'Range the app gave in advance (built so about 8 in 10 months land inside)',
-  t643: 'Expected range',
   t644: '<td class="pf">Expected range, each month of 2015</td><td>Low and high for each month, made Dec 2014</td><td>Real monthly sales</td><td class="pacc"><b>9 of 12 months inside</b><span class="pbar"><i style="--w:75.0%"></i></span></td>',
   t645: '<td class="pf">Expected range, each month of 2015</td><td>Low and high for each month, made Dec 2014</td><td>Real monthly sales</td><td class="pacc"><b>10 of 12 months inside</b><span class="pbar"><i style="--w:83.3%"></i></span></td>',
   t646: '<strong>Why the year line sits above the real one.</strong> This store\'s sales fell 2.8% from 2013 to 2014, then dropped 19.3% in 2015, a fall nothing in its own history foretold. The whole-year forecast made in December came in 15.4% over the real year, and 9 of 12 real months landed inside its range. The monthly forecast corrected itself as each month\'s sales came in: month by month it was 92.9% right, and 99.8% of real demand was served from stock. Prices barely moved, and the data does not record promotions, events or weather. In a shop whose busy months repeat, such as Ramadan, Eid, school season or winter, the app learns that pattern and follows it.',
@@ -1937,18 +1992,9 @@ var SITE_EN = {
   t550: 'We tested it again, and again…',
   t549: 'Profit at risk (stockout cost)',
   t548: 'Demand graphs and reorder timeline',
-  t547: 'How it works',
   t543: 'See the full results',
-  t536: 'Demo',
-  t701: 'See the demo',
-  t702: 'Free trial',
-  t535: 'App forecast, a month ahead',
-  t534: 'What really sold',
-  t533: 'How close the app\'s forecasts came to real sales, month by month, on a real Walmart store in 2015',
-  t532: 'Real store, real year',
   t531: '<a class="btn btn-primary" data-go="proof" href="#proof">See the tests on real stores</a>',
   t530: 'We gave the app two real years of a Walmart store\'s sales and it predicted the third: 10 of 12 months landed inside the range it gave in advance, and month by month it was 93.3% accurate for the whole store.',
-  t529: 'See it work on a real store',
   t528: 'Source: M5 Forecasting Accuracy competition data, store WI_2 (Wisconsin): Makridakis, Spiliotis and Assimakopoulos, University of Nicosia (M Open Forecasting Center), with data provided by Walmart; Kaggle, 2020, <a href="https://www.kaggle.com/c/m5-forecasting-accuracy" target="_blank" rel="noopener">kaggle.com/c/m5-forecasting-accuracy</a>. Method paper: <a href="https://doi.org/10.1016/j.ijforecast.2021.11.013" target="_blank" rel="noopener">International Journal of Forecasting, 2022</a>. Copy used: the <a href="https://github.com/Nixtla/m5-forecasts" target="_blank" rel="noopener">Nixtla public mirror</a>. Used under the Kaggle competition rules: only results are shown here, never the raw data. Not affiliated with or endorsed by Walmart.',
   t526: '<b>99.4%</b><span>Of real demand served from stock, when a real Walmart store\'s sales were replayed against the app\'s orders</span>',
   t525: '<b>10 of 12</b><span>Months where real sales landed inside the low-to-high range the app gave a year in advance</span>',
@@ -2100,20 +2146,10 @@ var SITE_EN = {
   lg_refunds_13: "Business details",
   lg_refunds_14: "<li><strong>Trading name:</strong> Etlob Sa7</li><li><strong>What we sell:</strong> a monthly or yearly subscription to an online demand planning and purchasing app, for businesses</li><li><strong>Based in:</strong> Cairo, Egypt</li><li><strong>Contact:</strong> WhatsApp +20 109 009 9849</li><li><strong>Website:</strong> etlobsa7.com</li>",
   ft_cookies: "Cookie policy",
-  skip: "Skip to content",
   ft_refunds: "Refund policy",
   ft_biz: "Etlob Sa7 · Cairo, Egypt · WhatsApp +20 109 009 9849",
-};var SITE_AR = {
-  t1: 'اطلب صح<span>تخطيط الطلب لمصر</span>',
-  t8: 'ابدأ تجربة مجانية',
-  t15: 'اتصنع في القاهرة',
-  t16: 'اعرف بالظبط تطلب إيه، وإمتى.',
-  t17: 'محلات صغيرة كتير شاطرة في البيع وبتخمن في الشراء. الأداة دي بتحسبها لك: تطلب كام قطعة، من أي مورد، في أنهي يوم، لكل منتج بتبيعه.',
-  t18: '<a class="btn btn-primary btn-lg" data-go="pricing" href="#pricing">ابدأ تجربتك المجانية</a>\n<a class="btn btn-primary btn-lg" href="/demo/">اتفرج على الأداة</a>',
-  t19: 'بيشتغل في المتصفح. عربي وإنجليزي مع بعض. بالجنيه المصري.',
-  t20: '<b>99.7%</b><small>من الطلب الحقيقي اتلبى من المخزون في المتوسط، في محاكاة على 20 سنة مبيعات حقيقية من فروع وول مارت بطلبات الأداة</small>',
-  t21: '<b>14 يوم</b><small>تجربة مجانية على الأساسية وPro (5 أيام على Store). محتاج كارت: 1 جنيه للتأكد إنه شغال، وسعر الباقة بيتخصم بس لما التجربة تخلص.</small>',
-  t22: '<b>45% أقل</b><small>تكلفة المخزون في السنة، قصاد الطلب لما الرف يقرب يفضى، على نفس الـ 20 سنة</small>',
+});
+Object.assign(SITE_AR, {
   t24: 'المشكلة',
   t25: 'ممكن تكون بتعمل الاتنين دول في نفس الوقت',
   t26: 'وكتير بيكونوا نفس المشكلة بوشين مختلفين.',
@@ -2327,9 +2363,6 @@ var SITE_EN = {
   t428: 'استورد مبيعاتك من Shopify أو WooCommerce أو Excel أو CSV',
   t429: 'متابعة الطلبيات بمدد التوريد الحقيقية',
   t430: 'تقرير دقة التوقع',
-  t431: 'مشترك بالفعل؟ سجل دخول',
-  t463: 'مشترك بالفعل؟',
-  t464: 'سجل دخول',
   t639: 'نقطة إعادة الطلب',
   t638: 'مخزون الأمان',
   t637: 'اطلب النهارده',
@@ -2343,7 +2376,6 @@ var SITE_EN = {
   t641: 'الأداة، توقع السنة كلها معمول في ديسمبر 2014',
   t640: 'ونفس المعادلات اتجربت على العشر فروع في البيانات (20 سنة فرع). متوسط الـ 20: صح بنسبة 91.9% للمحل كله كل شهر، و99.7% من الطلب الحقيقي اتلبى. وبصراحة: ظبطنا المعادلات على مجموعات عشوائية تانية من منتجات نفس العشر فروع. علشان كده جربناها كمان على <b>منتجات أكل ما استخدمناهاش في الظبط خالص</b>: صح بنسبة 91.5% كل شهر، و99.6% من الطلب اتلبى.',
   t642: 'المدى اللي الأداة حددته من الأول (معمول بحيث حوالي 8 من كل 10 شهور يقعوا جواه)',
-  t643: 'المدى المتوقع',
   t644: '<td class="pf">المدى المتوقع، كل شهر في 2015</td><td>أقل وأعلى رقم لكل شهر، معمول في ديسمبر 2014</td><td>المبيعات الشهرية الحقيقية</td><td class="pacc"><b>9 من 12 شهر جواه</b><span class="pbar"><i style="--w:75.0%"></i></span></td>',
   t645: '<td class="pf">المدى المتوقع، كل شهر في 2015</td><td>أقل وأعلى رقم لكل شهر، معمول في ديسمبر 2014</td><td>المبيعات الشهرية الحقيقية</td><td class="pacc"><b>10 من 12 شهر جواه</b><span class="pbar"><i style="--w:83.3%"></i></span></td>',
   t646: '<strong>ليه خط السنة أعلى من الحقيقي.</strong> مبيعات الفرع ده نزلت 2.8% من 2013 لـ 2014، وبعدين وقعت 19.3% في 2015، ومفيش حاجة في تاريخه كانت بتقول كده. توقع السنة كلها اللي اتعمل في ديسمبر طلع أعلى من الحقيقي بـ 15.4%، و9 من 12 شهر حقيقي وقعوا جوه المدى بتاعها. التوقع الشهري صحح نفسه مع كل شهر مبيعات جديد: شهر بشهر كان صح بنسبة 92.9%، و99.8% من الطلب الحقيقي اتلبى من المخزون. الأسعار تقريبا متغيرتش، والبيانات مفيهاش العروض ولا المناسبات ولا الجو. وفي محل شهوره المزدحمة بتتكرر كل سنة، زي رمضان والعيد والمدارس والشتا، الأداة بتتعلم الشكل ده وبتمشي عليه.',
@@ -2426,18 +2458,9 @@ var SITE_EN = {
   t550: 'وجربناها تاني، وتاني…',
   t549: 'الربح المعرض للخطر (تكلفة نفاد المخزون)',
   t548: 'رسوم الطلب وجدول مواعيد إعادة الطلب',
-  t547: 'إزاي بيشتغل',
   t543: 'شوف كل النتايج',
-  t536: 'العرض',
-  t701: 'اتفرج على العرض',
-  t702: 'جرب مجانًا',
-  t535: 'توقع الأداة، قبلها بشهر',
-  t534: 'اللي اتباع فعلا',
-  t533: 'قد إيه توقعات الأداة قربت من المبيعات الحقيقية، شهر بشهر، في فرع وول مارت حقيقي في 2015',
-  t532: 'محل حقيقي، سنة حقيقية',
   t531: '<a class="btn btn-primary" data-go="proof" href="#proof">شوف التجارب على محلات حقيقية</a>',
   t530: 'إدينا الأداة سنتين مبيعات حقيقية من فرع وول مارت، وهي توقعت التالتة: 10 من 12 شهر وقعوا جوه المدى اللي حددته من الأول، وشهر بشهر كانت دقتها 93.3% للمحل كله.',
-  t529: 'شوفها شغالة على محل حقيقي',
   t528: 'المصدر: بيانات مسابقة M5 Forecasting Accuracy، فرع WI_2 (ويسكونسن): مكريداكيس وسبيليوتيس وأسيماكوبولوس، جامعة نيقوسيا (M Open Forecasting Center)، والبيانات من وول مارت؛ Kaggle، 2020، <a href="https://www.kaggle.com/c/m5-forecasting-accuracy" target="_blank" rel="noopener">kaggle.com/c/m5-forecasting-accuracy</a>. ورقة الطريقة: <a href="https://doi.org/10.1016/j.ijforecast.2021.11.013" target="_blank" rel="noopener">المجلة الدولية للتوقع، 2022</a>. النسخة المستخدمة: <a href="https://github.com/Nixtla/m5-forecasts" target="_blank" rel="noopener">النسخة العامة من Nixtla</a>. مستخدمة حسب شروط مسابقة Kaggle: بنعرض النتايج بس هنا، مش البيانات الخام. مش تابعين لوول مارت ولا معتمدين منها.',
   t526: '<b>99.4%</b><span>من الطلب الحقيقي اتلبى من المخزون، في محاكاة على مبيعات حقيقية لفرع وول مارت بطلبات الأداة</span>',
   t525: '<b>10 من 12</b><span>شهر المبيعات الحقيقية فيهم وقعت جوه المدى (من أقل لأعلى رقم) اللي الأداة حددته قبلها بسنة</span>',
@@ -2589,30 +2612,18 @@ var SITE_EN = {
   lg_refunds_13: "بيانات النشاط",
   lg_refunds_14: "<li><strong>الاسم التجاري:</strong> Etlob Sa7 (اطلب صح)</li><li><strong>نشاطنا:</strong> اشتراك شهري أو سنوي في تطبيق أونلاين لتخطيط الطلب والمشتريات، للأنشطة التجارية</li><li><strong>المقر:</strong> القاهرة، مصر</li><li><strong>التواصل:</strong> واتساب <bdi>+20 109 009 9849</bdi></li><li><strong>الموقع:</strong> etlobsa7.com</li>",
   ft_cookies: "سياسة الكوكيز",
-  skip: "تخطى للمحتوى",
   ft_refunds: "سياسة الاسترداد",
   ft_biz: "Etlob Sa7 · القاهرة، مصر · واتساب <span dir=\"ltr\">+20 109 009 9849</span>",
-};
+});
 
 
 /* ---------- bilingual rendering ---------- */
 var LANG = window.ES7_LANG;   /* chosen in <head>: the saved language, or the browser's */
 
 function applyLang() {
-  var dict = LANG === 'ar' ? SITE_AR : SITE_EN;
-  document.querySelectorAll('[data-t]').forEach(function (el) {
-    var k = el.getAttribute('data-t');
-    if (dict[k] != null) el.textContent = dict[k];
-  });
-  document.querySelectorAll('[data-t-html]').forEach(function (el) {
-    var k = el.getAttribute('data-t-html');
-    if (dict[k] != null) el.innerHTML = dict[k];
-  });
   document.documentElement.lang = LANG;
   document.documentElement.dir = LANG === 'ar' ? 'rtl' : 'ltr';
-  document.querySelectorAll('.langbtn').forEach(function (b) {
-    b.textContent = LANG === 'ar' ? 'English' : 'العربية';
-  });
+  setWords(document);
   try { localStorage.setItem('etlob-site-lang', LANG); } catch (e) {}
   if (window.ckRender) window.ckRender();
   document.documentElement.classList.remove('wait');
@@ -2737,7 +2748,7 @@ var WHATSAPP = "201090099849";
     requestAnimationFrame(step);
   }
   var sio = new IntersectionObserver(function (es) {
-    es.forEach(function (e) { if (e.isIntersecting) { sio.unobserve(e.target); setTimeout(function () { countUp(e.target); }, 300); } });
+    es.forEach(function (e) { if (e.isIntersecting) { sio.unobserve(e.target); if (window.ES7_TOP && !scrollY && performance.now() - ES7_TOP > 600) return; /* already read for a while: leave it */ setTimeout(function () { countUp(e.target); }, 300); } });
   }, { threshold: 0.6 });
   document.querySelectorAll('.stats b').forEach(function (b) { sio.observe(b); });
 })();
@@ -3277,7 +3288,7 @@ var WHATSAPP = "201090099849";
   function save() { try { sessionStorage.setItem('es7.ckForm', JSON.stringify({ plan: st.plan, interval: st.int, email: st.email, name: st.name, phone: st.phone })); } catch (e) {} }
   function load() { try { var f = JSON.parse(sessionStorage.getItem('es7.ckForm') || 'null'); if (f) { st.email = f.email || ''; st.name = f.name || ''; st.phone = f.phone || ''; } } catch (e) {} }
   function post(fn, args) {
-    return fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ fn: fn, args: args }) })
+    return fetch(API, { method: 'POST', body: JSON.stringify({ fn: fn, args: args }) })
       .then(function (r) { return r.json(); }).catch(function () { return { error: 'NET' }; });
   }
   function read() {
@@ -3442,7 +3453,7 @@ var WHATSAPP = "201090099849";
   document.addEventListener('DOMContentLoaded', function () {
     setInt('month'); wa();
     setTimeout(function () {
-      fetch('https://wqbcxyswrqxvqrehelnw.supabase.co/functions/v1/app', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ fn: 'trialInfo', args: [] }) })
+      fetch('https://wqbcxyswrqxvqrehelnw.supabase.co/functions/v1/app', { method: 'POST', body: JSON.stringify({ fn: 'trialInfo', args: [] }) })
         .then(function (r) { return r.json(); }).then(function (r) { window.ES7_INFO = r; founding(); }).catch(function () {});
     }, 800);
   });

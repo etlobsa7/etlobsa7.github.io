@@ -9,6 +9,15 @@
 <meta name="theme-color" content="#EEF6FF">
 <script>try{var t=localStorage.getItem("es7.theme");t=(t==="light"||t==="dark")?t:"light";document.documentElement.setAttribute("data-theme",t);document.querySelector('meta[name="theme-color"]').content=t==="light"?"#EEF6FF":"#071326";}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<script>
+/* a signed-in shop: its numbers are asked for now, while the rest of this page is still on its way; boot() picks the answer up.
+   Questions go out as plain text on purpose: with a JSON label the browser first asks the server for permission, one more trip each time. */
+var API_URL = 'https://wqbcxyswrqxvqrehelnw.supabase.co/functions/v1/app', EARLY = null;
+try { (function (sid) {
+  if (!sid || /[?&]success=/.test(location.search)) return;   /* back from the card page: the payment is checked first */
+  EARLY = { sid: sid, answer: fetch(API_URL, { method: 'POST', body: JSON.stringify({ fn: 'api', args: [sid, 'load', null] }) }).then(function (r) { return r.json(); }).catch(function () { return null; }) };
+})(localStorage.getItem('es7.sid')); } catch (e) {}
+</script>
 <link href="/assets/fonts/fonts.css" rel="stylesheet">
 <style>
 :root{
@@ -3456,12 +3465,12 @@ const digits = v => String(v == null ? '' : v)
 
 /* ================= server calls ================= */
 // Talks to the Supabase server. Same functions and answers as the old Apps Script version.
-const API_URL = 'https://wqbcxyswrqxvqrehelnw.supabase.co/functions/v1/app';
+// (API_URL is set at the top of the page, where the first question is sent)
 const TERMS_VERSION = '2026-10-03'; // the date on the website's terms, refund and privacy pages
 async function gs(fn, ...args) {
   try {
     const payload = { fn, args };
-    const r = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+    const r = await fetch(API_URL, { method: 'POST', body: JSON.stringify(payload) });
     const j = await r.json().catch(() => null);
     return j || { error: 'SERVER' };
   } catch (e) { console.error(e); return { error: 'NET' }; }
@@ -3629,7 +3638,8 @@ async function boot() {
   show('boot');
   $('#boot').innerHTML = '<div><div class="spinner"></div><span>' + esc(t('boot.loading')) + '</span></div>';
   if (S.payReturn === 'ok') await confirmReturn();
-  const r = await call('load');
+  const early = EARLY; EARLY = null; // asked for at the top of the page; used once, and only for the same sign-in
+  const r = (early && early.sid === S.sid && await early.answer) || await call('load');
   if (r.error === 'AUTH') { toLogin('EXPIRED'); return; }
   if (r.error === 'INACTIVE') { toBilling(r.billing); return; }
   if (r.error) {
