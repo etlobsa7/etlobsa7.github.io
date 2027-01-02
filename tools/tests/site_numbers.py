@@ -88,8 +88,8 @@ SERVED = ('<b>%s%%</b><span>Of real demand served from stock, when a real Walmar
 setk('t526', SERVED[0] % pc(w['fill']), SERVED[1] % pc(w['fill'])); setk('t555', SERVED[0] % pc(c['fill']), SERVED[1] % pc(c['fill']))
 setk('t554', '<b>%s%%</b><span>How close the app\'s forecast came to what the store really sold, each month of 2015</span>' % pc(c['monthStore']),
      '<b>%s%%</b><span>قد إيه توقع الأداة قرب من اللي المحل باعه فعلا، كل شهر في 2015</span>' % pc(c['monthStore']))
-setk('t20', '<b>%s%%</b><small>Of real demand served from stock, on average, when 20 real store-years of Walmart sales were replayed against the app\'s orders</small>' % pc(ALL['fill']),
-     '<b>%s%%</b><small>من الطلب الحقيقي اتلبى من المخزون في المتوسط، في محاكاة على 20 سنة مبيعات حقيقية من فروع وول مارت بطلبيات الأداة</small>' % pc(ALL['fill']))
+setk('t20', '<b>%s%%</b><small>Of what customers wanted was on the shelf, on average, when we replayed 2 years of real sales from 10 Walmart stores with the app\'s orders</small>' % pc(ALL['fill']),
+     '<b>%s%%</b><small>من اللي الزباين طلبوه كان على الرف في المتوسط، في محاكاة على مبيعات سنتين حقيقيين من 10 فروع وول مارت بطلبيات الأداة</small>' % pc(ALL['fill']))
 setk('t530', 'We gave the app two real years of a Walmart store\'s sales and it predicted the third: %.0f of 12 months landed inside the range it gave in advance, and month by month it was %s%% accurate for the whole store.' % (w['inside'], pc(w['monthStore'])),
      'إدينا الأداة سنتين مبيعات حقيقية من فرع وول مارت، وهي توقعت التالتة: %.0f من 12 شهر وقعوا جوه المدى اللي حددته من الأول، وشهر بشهر كانت دقتها %s%% للمحل كله.' % (w['inside'], pc(w['monthStore'])))
 for n in key_lines('t640'):   # same words, the two averages refreshed (the food check has its own results file)
