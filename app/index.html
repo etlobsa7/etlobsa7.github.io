@@ -1605,7 +1605,12 @@ en: {
   'err.SERVER': 'Something went wrong on our side. Try again.',
   'err.NET': 'Connection problem. Check your internet and try again.',
   'err.TOO_BIG': 'This workspace is too large to save.',
-  'err.conflict': 'Your data was changed on another device. Loaded the latest version.',
+  'err.CONFLICT': 'Another device is saving at the same time. Try again in a minute.',
+  'err.merged': 'This shop was also changed on another device. Both sets of changes are kept.',
+  'err.mergedMonths': 'The sales months were changed on another device. Check the last sales numbers you typed here.',
+  'err.keptBack': 'Your last changes are back and are being saved.',
+  'out.lose': 'Your last changes are not saved yet because the connection is down. If you sign out now, they are lost.',
+  'login.kept': 'Your last changes are kept in this tab: sign in again with the same email and they will be saved.',
 
   'nav.start': 'Start here',
   'nav.dash': 'Dashboard',
@@ -2647,7 +2652,12 @@ ar: {
   'err.SERVER': 'حصلت مشكلة عندنا. جرب تاني.',
   'err.NET': 'مشكلة في الاتصال. اتأكد من الإنترنت وجرب تاني.',
   'err.TOO_BIG': 'البيانات كبيرة جدا ومش هتتحفظ.',
-  'err.conflict': 'بياناتك اتعدلت من جهاز تاني. حمّلنا آخر نسخة.',
+  'err.CONFLICT': 'في جهاز تاني بيحفظ في نفس الوقت. جرب تاني بعد دقيقة.',
+  'err.merged': 'المحل ده اتعدل كمان من جهاز تاني. احتفظنا بالتعديلات كلها.',
+  'err.mergedMonths': 'شهور المبيعات اتغيرت من جهاز تاني. راجع آخر أرقام مبيعات كتبتها هنا.',
+  'err.keptBack': 'رجعنا آخر تعديلاتك وبتتحفظ دلوقتي.',
+  'out.lose': 'آخر تعديلاتك لسه ماتحفظتش لأن الاتصال مقطوع. لو خرجت دلوقتي هتروح.',
+  'login.kept': 'آخر تعديلاتك محفوظة في الصفحة دي: سجل دخول بنفس الإيميل وهتتحفظ.',
 
   'nav.start': 'ابدأ من هنا',
   'nav.dash': 'لوحة المتابعة',
@@ -3408,11 +3418,12 @@ const store = {
 // The card form (name, mobile) lives only in this tab's session storage: gone when the tab closes.
 const sess = {
   get(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } },
-  set(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
+  set(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} },
+  del(k) { try { sessionStorage.removeItem(k); } catch (e) {} }
 };
 const legalLink = (page, key) => '<a href="' + CFG.siteUrl + '/#' + page + '" target="_blank" rel="noopener">' + esc(t(key)) + '</a>';
 const S = { selectMode: false, selected: new Set(), sid: store.get('es7.sid'), me: null, ws: null, res: null, rev: 0, tab: store.get('es7.tab') || 'dash',
-            dirty: false, saving: false, timer: null, retry: null, filter: 'ALL', healthOnly: true, loginEmail: '', undo: null,
+            dirty: false, saving: null, unsaved: null, extra: null, base: null, clean: null, tried: null, timer: null, retry: null, filter: 'ALL', healthOnly: true, loginEmail: '',
             loginMode: 'signin', trialPick: 'pro', billInt: null, openBill: false, guest: null, pend: null, paid: null, bill: null, billPick: null, billForm: null, billOpen: false, payReturn: null, payConfirmed: false };
 let LANG = store.get('es7.lang') || store.get('etlob-site-lang') || ((navigator.language || '').toLowerCase().indexOf('ar') === 0 ? 'ar' : 'en');
 
@@ -3459,12 +3470,14 @@ const digits = v => String(v == null ? '' : v)
 const API_URL = 'https://wqbcxyswrqxvqrehelnw.supabase.co/functions/v1/app';
 const TERMS_VERSION = '2026-10-03'; // the date on the website's terms, refund and privacy pages
 async function gs(fn, ...args) {
+  const stop = new AbortController(), late = setTimeout(() => stop.abort(), 60000); // a request that hangs counts as no connection
   try {
     const payload = { fn, args };
-    const r = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+    const r = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload), signal: stop.signal });
     const j = await r.json().catch(() => null);
-    return j || { error: 'SERVER' };
+    return j || { error: stop.signal.aborted ? 'NET' : 'SERVER' };
   } catch (e) { console.error(e); return { error: 'NET' }; }
+  finally { clearTimeout(late); }
 }
 const call = (action, payload) => gs('api', S.sid, action, payload == null ? null : payload);
 
@@ -3527,12 +3540,14 @@ function loginMsg(text, kind, html) {
   el.hidden = false;
 }
 function toLogin(reason) {
-  S.sid = null; store.del('es7.sid');
+  const kept = keepUnsaved() || !!(S.unsaved || sess.get('es7.unsaved'));
+  if (store.get('es7.sid') === S.sid) store.del('es7.sid'); // another tab may have signed in again already
+  S.sid = S.saving = S.extra = null;
   clearTimeout(S.timer); clearTimeout(S.retry); S.dirty = false;
   show('login');
   $('#f-email').hidden = false; $('#f-code').hidden = true;
   renderLoginMode();
-  if (reason === 'EXPIRED') loginMsg(t('login.expired'), 'info');
+  if (reason === 'EXPIRED') loginMsg(t('login.expired') + (kept ? ' ' + t('login.kept') : ''), 'info');
   else loginMsg('');
   setTimeout(() => $('#email').focus(), 50);
 }
@@ -3626,6 +3641,7 @@ async function verify(e) {
 async function boot() {
   if (!S.sid && S.pend) { guestReturn(); return; }
   if (!S.sid) { toLogin(); return; }
+  keepUnsaved(); clearTimeout(S.timer); clearTimeout(S.retry); S.dirty = false;
   show('boot');
   $('#boot').innerHTML = '<div><div class="spinner"></div><span>' + esc(t('boot.loading')) + '</span></div>';
   if (S.payReturn === 'ok') await confirmReturn();
@@ -3637,7 +3653,9 @@ async function boot() {
     $('#b-retry').onclick = boot;
     return;
   }
-  S.me = r.me; S.ws = r.ws; S.res = r.res; S.rev = r.ws.rev || 0; S.bill = r.me.billing || null;
+  let left = takeUnsaved(r.me.email);
+  takeShop(r);
+  if (left) { putBack(left); left = JSON.stringify(S.ws) !== S.base; }
   if (S.pend) { store.del('es7.pending'); S.pend = null; S.paid = null; }
   show('app');
   renderShell();
@@ -3645,6 +3663,7 @@ async function boot() {
   enterView();
   setStatus('saved');
   showNotices(r.notices);
+  if (left) { toast(t('err.keptBack')); markDirty(); }
   payNotice();
   if (S.openBill) { S.openBill = false; openBilling(); }
 }
@@ -3663,33 +3682,132 @@ function markDirty() {
   S.timer = setTimeout(save, 900);
 }
 
-async function save(extra) {
+/* Saving. One request at a time; whoever calls save() gets a promise of '' (everything is saved) or the error's name.
+   S.base: the shop as the server last confirmed it (text); compared with S.ws it shows what was typed here since.
+   S.clean: the server's own copy of the same. S.tried: a save whose answer never came, so it may or may not have arrived.
+   extra: a save that replaces the whole shop (a backup, a sample shop) instead of sending S.ws. */
+function save(extra) {
   clearTimeout(S.timer);
-  if (S.saving) { S.again = true; return; }
-  if (!S.dirty && !extra) return;
-  S.saving = true; S.dirty = false; S.again = false;
+  if (extra) S.extra = extra;
+  if (!S.saving && (S.dirty || S.extra)) S.saving = saveAll();
+  return S.saving || Promise.resolve('');
+}
+async function saveAll() {
+  const sid = S.sid;
+  let err = '', clashes = 0;
+  try {
+    while (!err && S.sid === sid && (S.dirty || S.extra)) {
+      err = await saveOnce();
+      if (err === 'CONFLICT') { if (++clashes < 4) err = ''; else { S.extra = null; setStatus('error'); S.retry = setTimeout(save, 6000); } }
+    }
+  } finally { if (S.sid === sid) S.saving = null; }
+  return err;
+}
+async function saveOnce() {
+  const sid = S.sid, extra = S.extra, typed = S.dirty, sent = JSON.stringify(S.ws);
+  clearTimeout(S.retry);
+  S.dirty = false; S.extra = null;
   setStatus('saving');
-  const payload = Object.assign({ ws: S.ws, rev: S.rev }, extra || {});
-  const r = await call('save', payload);
-  S.saving = false;
-  if (r.error === 'AUTH') { toLogin('EXPIRED'); return; }
-  if (r.error === 'INACTIVE') { toBilling(r.billing); return; }
-  if (r.error === 'CONFLICT') { toast(t('err.conflict')); boot(); return; }
+  let r = await call('save', Object.assign({ ws: S.ws, rev: S.rev }, extra || {}));
+  const clash = r.error === 'CONFLICT';
+  if (clash) r = await call('load');
+  if (sid !== S.sid) return 'AUTH'; // signed out meanwhile: this answer is not for the shop on the screen
   if (r.error) {
-    S.dirty = true; setStatus('error');
-    if (r.error === 'TOO_BIG') { toast(t('err.TOO_BIG')); return; }
-    clearTimeout(S.retry);
-    S.retry = setTimeout(() => save(), 6000);
-    return;
+    S.dirty = S.dirty || typed;
+    if (r.error === 'AUTH') toLogin('EXPIRED');
+    else if (r.error === 'INACTIVE') toBilling(r.billing);
+    else {
+      if (!extra && !clash) S.tried = sent;
+      setStatus(S.dirty ? 'error' : 'saved');
+      if (r.error === 'TOO_BIG' && !extra) toast(t('err.TOO_BIG'));
+      else if (S.dirty) S.retry = setTimeout(save, 6000);
+    }
+    return r.error;
   }
-  S.rev = r.rev;
-  S.res = r.res;
-  if (r.replaced && !S.dirty) { S.ws = r.ws; renderTab(); }
+  if (clash) {
+    if (extra) { S.rev = r.ws.rev || 0; S.extra = S.extra || extra; S.dirty = S.dirty || typed; } // asked to replace everything: so be it, on top of the newest copy
+    else {
+      const mine = { ws: S.ws, base: S.base, clean: S.clean, tried: S.tried }, before = JSON.stringify(S.ws);
+      takeShop(r);
+      const word = putBack(mine);
+      if (word) toast(t(word));
+      if (JSON.stringify(S.ws) === before) refreshResults(); else redraw();
+      renderShell();
+      S.dirty = true;
+    }
+    return 'CONFLICT';
+  }
+  S.rev = r.rev; S.res = r.res; S.tried = null; S.clean = JSON.stringify(r.ws); S.base = sent;
+  if (extra || (r.replaced && !S.dirty)) { S.ws = r.ws; S.base = S.clean; S.dirty = false; redraw(); }
   else refreshResults();
   renderShell();
   showNotices(r.notices);
-  if (S.dirty || S.again) { S.again = false; save(); }
-  else setStatus('saved');
+  if (!S.dirty) { setStatus('saved'); if (S.unsaved) dropUnsaved(); }
+  return '';
+}
+// The shop exactly as the server just sent it.
+function takeShop(r) {
+  S.me = r.me; S.ws = r.ws; S.res = r.res; S.rev = r.ws.rev || 0; S.bill = r.me.billing || null;
+  S.base = S.clean = JSON.stringify(r.ws); S.tried = null;
+}
+// Work the server has not confirmed is kept in this tab when the session ends, the page reloads or the phone drops the tab.
+function keepUnsaved() {
+  if (!S.ws || !S.me || !S.base || !(S.dirty || (S.saving && !S.extra))) return false;
+  S.unsaved = JSON.stringify({ email: S.me.email, at: Date.now(), ws: S.ws, base: S.base, clean: S.clean, tried: S.tried });
+  sess.set('es7.unsaved', S.unsaved);
+  return true;
+}
+function dropUnsaved() { S.unsaved = null; sess.del('es7.unsaved'); }
+function takeUnsaved(email) {
+  let u = null;
+  try { u = JSON.parse(S.unsaved || sess.get('es7.unsaved') || 'null'); } catch (e) {}
+  if (!u || u.email !== email) return null; // another shop's work waits for that shop
+  dropUnsaved();
+  return Date.now() - u.at < 86400000 && JSON.stringify(u.ws) !== u.base ? u : null;
+}
+// Puts what was changed here on top of the shop that takeShop just opened. Says which message fits, or '' when nothing came from elsewhere.
+function putBack(u) {
+  const copy = x => JSON.parse(x), mine = JSON.stringify(u.ws), now = JSON.stringify(S.ws);
+  const other = mergeShop(copy(u.base), copy(mine), copy(u.clean), copy(u.tried || u.base)).ws;
+  const got = mergeShop(copy(u.base), copy(mine), copy(now), copy(u.tried || u.base));
+  const plain = w => JSON.stringify(w, (k, v) => (k === 'rev' || k === 'savedAt' || (v && v.auto) ? 0 : v));
+  S.ws = got.ws;
+  return got.lost ? 'err.mergedMonths' : plain(got.ws) === plain(other) ? '' : 'err.merged';
+}
+/* Two copies of one shop, changed apart. base: what both started from; mine: this page; theirs: the newest saved copy;
+   tried: what this page last sent without hearing back. What was changed here stays, everything else comes from theirs. */
+function mergeShop(base, mine, theirs, tried) {
+  const at = w => Number(w.period) || 0, MONTHLY = ['sales', 'older', 'fcHist'], list = w => w.products || [];
+  let lost = false;
+  if (at(theirs) >= at(base) && at(mine) >= at(base)) { // a month was started on one side: line the columns up first
+    const end = Math.max(at(theirs), at(mine));
+    [base, mine, theirs, tried].forEach(w => { for (let n = Math.min(36, end - at(w)); n > 0; n--) nextMonth(w); w.period = end; });
+  } else if (at(mine) < at(base)) { // months were taken back here: this page's columns win whole
+    [base, tried].forEach(w => list(w).forEach(p => MONTHLY.forEach(k => { p[k] = null; })));
+  } else { // months were taken back elsewhere: those columns win whole
+    list(mine).forEach(p => { const q = list(base).find(x => x.id === p.id); if (q) MONTHLY.forEach(k => { if (!same(p[k], q[k])) lost = true; p[k] = q[k]; }); });
+    mine.period = tried.period = base.period; mine.settings.lastMonth = base.settings.lastMonth;
+  }
+  return { ws: mergeIn(base, mine, theirs, tried), lost: lost };
+}
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+function mergeIn(b, m, x, tried) {
+  if (same(m, x) || (same(m, b) && same(tried, b))) return x;
+  if (Array.isArray(m) && Array.isArray(x)) {
+    const of = l => (Array.isArray(l) ? l : []);
+    if (m.concat(x).some(v => v && typeof v === 'object')) { // products, suppliers, orders...: matched by their id, never by place
+      const key = v => v && (v.id || v.productId || v.supplierId || v.k), find = (l, v) => of(l).find(y => key(y) === key(v));
+      return x.filter(v => find(m, v) || !(find(b, v) || find(tried, v))).map(v => (find(m, v) ? mergeIn(find(b, v), find(m, v), v, find(tried, v)) : v))
+        .concat(m.filter(v => !find(x, v) && !(same(v, find(b, v)) && same(v, find(tried, v)))));
+    }
+    return m.length === x.length ? m.map((v, i) => mergeIn(of(b)[i], v, x[i], of(tried)[i])) : m;
+  }
+  if (m && x && typeof m === 'object' && typeof x === 'object') {
+    const out = Object.assign({}, x);
+    Object.keys(m).forEach(k => { out[k] = mergeIn(b ? b[k] : undefined, m[k], x[k], tried ? tried[k] : undefined); });
+    return out;
+  }
+  return m;
 }
 
 function showNotices(list) {
@@ -3834,7 +3952,7 @@ async function guestReturn() {
 // No live trial or plan: the shop signs in to this screen, picks a plan and pays. Their data waits.
 function toBilling(b) {
   if (!b) { toLogin(); return; }
-  clearTimeout(S.timer); clearTimeout(S.retry); S.dirty = false;
+  keepUnsaved(); clearTimeout(S.timer); clearTimeout(S.retry); S.dirty = false;
   S.bill = b;
   if (!S.billPick || !b.prices[S.billPick]) S.billPick = b.plan;
   if (b.trialOffer && S.loginMode === 'trial' && b.prices[S.trialPick]) S.billPick = S.trialPick;
@@ -3984,7 +4102,7 @@ async function openBilling(plan) {
   scrollToBilling();
   const r = await call('billing');
   if (!r.ok || !r.billing) return;
-  if (!r.billing.access || (S.me && r.billing.plan !== S.me.plan)) { boot(); return; }
+  if (!r.billing.access || (S.me && r.billing.plan !== S.me.plan)) { await save(); if (S.sid) boot(); return; }
   S.bill = r.billing;
   renderPlanBar();
   if (S.tab === 'settings' && !$('#app').hidden) { saveForm(); renderTab(); }
@@ -4013,6 +4131,8 @@ function payNotice() {
   else if (ret === 'ok') toast(S.payConfirmed && S.bill && S.bill.access ? t(S.bill.state === 'trial' ? 'bill.trialOn' : 'bill.paid', { plan: t('plan.' + S.bill.plan) }) : t('bill.slow'));
 }
 
+// Phones close a page in the background without asking, so save at once when it is put away.
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && keepUnsaved()) save(); });
 window.addEventListener('beforeunload', e => {
   if (S.dirty || S.saving) { e.preventDefault(); e.returnValue = t('status.leave'); return t('status.leave'); }
 });
@@ -4153,13 +4273,26 @@ function renderTab() {
   return keep;
 }
 
+// Draws the page again in place: same scroll, and the cursor stays in the box being typed in, with what was typed.
+function redraw() {
+  const view = $('#view'), el = document.activeElement, inside = el && el !== view && view.contains(el);
+  const name = x => { const d = x.dataset, tr = x.closest('tr'); return [x.id, d.act, d.scope, d.f, d.i, d.id || (tr && tr.dataset.id), d.draft, d.k, d.sup].join('|'); };
+  const was = inside ? { name: name(el), raw: el.value, bad: el.classList.contains('bad'), a: el.type === 'text' ? el.selectionStart : null, z: el.type === 'text' ? el.selectionEnd : null } : null;
+  const keep = renderTab();
+  const now = was && $$('input,select,textarea,button', view).find(x => name(x) === was.name);
+  if (now) {
+    if (now.type === 'text' && (was.bad || parseNum(was.raw).v === parseNum(now.value).v)) { now.value = was.raw; now.classList.toggle('bad', was.bad); }
+    now.focus({ preventScroll: true });
+    if (was.a != null && now.type === 'text') now.setSelectionRange(was.a, was.z);
+  }
+  window.scrollTo(0, keep.y);
+  const wrap = $('#view .tbl-wrap');
+  if (wrap) { wrap.scrollLeft = keep.x; wrap.scrollTop = keep.ty; }
+}
+
 function refreshResults() {
-  if (RESULT_TABS.indexOf(S.tab) >= 0) {
-    const keep = renderTab();
-    window.scrollTo(0, keep.y);
-    const wrap = $('#view .tbl-wrap');
-    if (wrap) { wrap.scrollLeft = keep.x; wrap.scrollTop = keep.ty; }
-  } else if (S.tab === 'products') {
+  if (RESULT_TABS.indexOf(S.tab) >= 0) redraw();
+  else if (S.tab === 'products') {
     updateVerdicts();
   } else if (S.tab === 'seasons') {
     $$('[data-used]').forEach(el => { el.textContent = t('sea.used', { n: S.ws.products.filter(p => p.profileId === el.dataset.used).length }); });
@@ -4812,14 +4945,21 @@ function tableRender() {
 }
 // Moves the app on by one month: remembers what it expected to sell, so Forecast accuracy can compare it with real sales.
 function rollOn(j) {
-  S.ws.period = (Number(S.ws.period) || 0) + 1;
+  const k = (Number(S.ws.period) || 0) + 1;
   S.ws.products.forEach(p => {
     const r = S.res.rows.find(x => x.id === p.id);
-    if (r && r.n > 0 && r.fc && r.fc[j] != null) p.fcHist = (p.fcHist || []).concat([{ k: S.ws.period, f: Math.round(r.fc[j] * 10) / 10 }]).slice(-24);
-    const older = Array.isArray(p.older) && p.older.length === 24 ? p.older : Array(24).fill(null);
-    p.older = older.slice(1).concat([p.sales[0]]); p.sales = p.sales.slice(1).concat([null]);
+    if (r && r.n > 0 && r.fc && r.fc[j] != null) p.fcHist = (p.fcHist || []).concat([{ k: k, f: Math.round(r.fc[j] * 10) / 10 }]).slice(-24);
   });
-  S.ws.settings.lastMonth = S.ws.settings.lastMonth % 12 + 1;
+  nextMonth(S.ws);
+}
+// Every product's sales move one column into the past, and an empty month opens.
+function nextMonth(ws) {
+  ws.period = (Number(ws.period) || 0) + 1;
+  (ws.products || []).forEach(p => {
+    const older = Array.isArray(p.older) && p.older.length === 24 ? p.older : Array(24).fill(null), sales = Array.isArray(p.sales) ? p.sales : Array(12).fill(null);
+    p.older = older.slice(1).concat([sales[0]]); p.sales = sales.slice(1).concat([null]);
+  });
+  ws.settings.lastMonth = ws.settings.lastMonth % 12 + 1;
 }
 function impApply() {
   const b = IMP.built, ws = S.ws; let room = b.room == null ? Infinity : b.room, n = 0;
@@ -5841,6 +5981,15 @@ async function withSaveThen(fn) {
   renderCompare();
 }
 
+// Swaps the whole shop for another one (a backup or a sample), after the person said yes. True only when the server has it.
+async function replaceShop(extra) {
+  $('#toast').hidden = true;
+  const sid = S.sid, err = await save(extra);
+  if (S.sid !== sid) return false;
+  if (err && !$('#app').hidden) toast(t('err.' + err));
+  return !err;
+}
+
 const ACTIONS = {
   theme: () => {
     const light = document.documentElement.getAttribute('data-theme') !== 'light', root = document.documentElement;
@@ -5884,15 +6033,12 @@ const ACTIONS = {
     inp.type = 'file'; inp.accept = '.json,application/json';
     inp.onchange = async () => {
       const f = inp.files[0]; if (!f) return;
-      let ws = null;
-      try { const j = JSON.parse(await f.text()); ws = j && j.app === 'etlob-sa7' && j.ws && Array.isArray(j.ws.products) ? j.ws : null; } catch (e) { ws = null; }
+      let ws = null, day = '';
+      try { const j = JSON.parse(await f.text()); ws = j && j.app === 'etlob-sa7' && j.ws && Array.isArray(j.ws.products) ? j.ws : null; day = j && String(j.savedAt || (j.ws && j.ws.savedAt) || '').slice(0, 10); } catch (e) { ws = null; }
       if (!ws) { toast(t('data.badFile')); return; }
-      if (!(await dialog({ title: t('data.restore'), body: t('data.restoreConfirm', { n: ws.products.length, d: String(ws.savedAt || '').slice(0, 10) || '?' }), ok: t('confirm'), danger: true }))) return;
-      clearTimeout(S.timer);
-      S.ws = Object.assign({}, ws, { rev: S.rev }); S.dirty = true;
-      await save();
-      await boot();
-      toast(t('data.restored'));
+      if (!(await dialog({ title: t('data.restore'), body: t('data.restoreConfirm', { n: ws.products.length, d: /^\d{4}-\d\d-\d\d$/.test(day) ? fmtDate(day) : '?' }), ok: t('confirm'), danger: true }))) return;
+      // The server cleans the file first; the page only ever shows its copy.
+      if (await replaceShop({ ws: ws }) && $('#toast').hidden) toast(t('data.restored'));
     };
     inp.click();
   },
@@ -5961,8 +6107,15 @@ const ACTIONS = {
     afterBillingChange(t('bill.resumed'));
   },
   logout: async () => {
-    if (S.dirty) await save();
-    await call('logout');
+    const sid = S.sid;
+    await Promise.race([save(), new Promise(res => setTimeout(res, 8000))]);
+    if (S.sid !== sid) return; // the save found the session already over
+    if (S.dirty || S.saving) {
+      if (!(await dialog({ title: t('nav.signout'), body: t('out.lose'), ok: t('nav.signout'), danger: true }))) return;
+      if (S.sid !== sid) return;
+    }
+    S.dirty = false; S.base = null; dropUnsaved(); // asked: what is not saved by now may go
+    call('logout');
     toLogin();
   },
   addProduct: () => {
@@ -6135,17 +6288,11 @@ const ACTIONS = {
   },
   loadWalk: async () => {
     if (!(await dialog({ title: t('wt.load'), body: t('wt.confirm'), ok: t('confirm'), danger: true }))) return;
-    clearTimeout(S.timer);
-    S.dirty = false;
-    await save({ sample: 'walkthrough' });
-    goTab('walk');
+    if (await replaceShop({ sample: 'walkthrough' })) goTab('walk');
   },
   sample: async () => {
     if (!(await dialog({ title: t('start.loadSample'), body: t('set.sampleConfirm'), ok: t('confirm'), danger: true }))) return;
-    clearTimeout(S.timer);
-    S.dirty = false;
-    await save({ sample: true });
-    goTab('dash');
+    if (await replaceShop({ sample: true })) goTab('dash');
   },
   filter: el => { S.filter = el.dataset.filter; renderTab(); },
   healthOnly: el => { S.healthOnly = el.checked; renderTab(); },
