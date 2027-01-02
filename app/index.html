@@ -1709,6 +1709,9 @@ en: {
   'viewAll': 'View all',
 
   'notice.LIMIT_PRODUCTS': 'Your plan covers {max} products. Extra rows were not saved. Upgrade for more room.',
+  'aside.before': 'The {plan} covers {max} of your {n} products. The rest are kept safe, not deleted, and come back on a bigger plan.',
+  'aside.products': 'Your plan covers {max} products. The rest of your list ({n}) is kept safe and comes back on its own when all of it fits, or when you move to a bigger plan.',
+  'aside.suppliers': 'Your plan covers {max} suppliers. The rest of your list ({n}) is kept safe and comes back on its own when all of it fits, or when you move to a bigger plan.',
   'notice.LIMIT_SUPPLIERS': 'Your plan covers {max} suppliers. Extra rows were not saved.',
   'notice.PROFILES_LOCKED': 'Custom season shapes are part of Pro.',
   'notice.LIMIT_PROFILES': 'You can keep up to 24 season shapes.',
@@ -2751,6 +2754,9 @@ ar: {
   'viewAll': 'عرض الكل',
 
   'notice.LIMIT_PRODUCTS': 'باقتك بتغطي {max} منتج. الصفوف الزيادة ماتحفظتش. رقّي باقتك علشان تاخد مساحة أكبر.',
+  'aside.before': '{plan} بتغطي {max} من الـ {n} منتج اللي عندك. الباقي هيفضل محفوظ ومش هيتمسح، وهيرجع في باقة أكبر.',
+  'aside.products': 'باقتك بتغطي {max} منتج. باقي القايمة ({n}) محفوظ زي ما هو، وهيرجع لوحده لما القايمة كلها تكفي، أو لما تنقل لباقة أكبر.',
+  'aside.suppliers': 'باقتك بتغطي {max} مورد. باقي القايمة ({n}) محفوظ زي ما هو، وهيرجع لوحده لما القايمة كلها تكفي، أو لما تنقل لباقة أكبر.',
   'notice.LIMIT_SUPPLIERS': 'باقتك بتغطي {max} مورد. الصفوف الزيادة ماتحفظتش.',
   'notice.PROFILES_LOCKED': 'أشكال المواسم الخاصة متاحة في باقة Pro.',
   'notice.LIMIT_PROFILES': 'تقدر تحتفظ بـ 24 شكل موسم بحد أقصى.',
@@ -3466,7 +3472,15 @@ async function gs(fn, ...args) {
     return j || { error: 'SERVER' };
   } catch (e) { console.error(e); return { error: 'NET' }; }
 }
-const call = (action, payload) => gs('api', S.sid, action, payload == null ? null : payload);
+// A save says which plan this page was opened with, and carries this tab's number for it, so the server can tell a second try
+// from another device and never takes a row this plan could not show for a deleted one.
+const TAB = (Math.random().toString(36) + '000000').slice(2, 10); let turn = 0;
+async function call(action, payload) {
+  if (action === 'save') payload = Object.assign({ plan: S.me && S.me.plan, tab: TAB, turn: ++turn }, payload);
+  const r = await gs('api', S.sid, action, payload == null ? null : payload);
+  if (r.aside) S.aside = r.aside; // how many rows are kept aside because they do not fit the plan
+  return r;
+}
 
 /* ================= language ================= */
 function applyStatic() {
@@ -3695,11 +3709,15 @@ async function save(extra) {
 function showNotices(list) {
   (list || []).forEach(n => {
     const max = n === 'LIMIT_SUPPLIERS' ? S.me.limits.suppliers : S.me.limits.products;
-    const extra = (n === 'LIMIT_PRODUCTS' && upsellText()) ? ' ' + upsellText() : '';
-    toast(t('notice.' + n, { max: max }) + extra,
+    const extra = (n === 'LIMIT_PRODUCTS' && upsellText()) ? ' ' + upsellText() : '', kept = n === 'LIMIT_PRODUCTS' ? asideText('products') : n === 'LIMIT_SUPPLIERS' ? asideText('suppliers') : '';
+    toast(kept || t('notice.' + n, { max: max }) + extra,
       n !== 'LIMIT_PROFILES' && S.me.plan !== 'store' ? { label: t('upgradePlan'), fn: () => openBilling() } : null);
   });
 }
+
+// Rows above the plan's limit are never deleted: one calm line says how many are kept aside.
+const asideText = kind => (S.aside && S.aside[kind] > 0 ? t('aside.' + kind, { max: S.me.limits[kind], n: n0(S.aside[kind]) }) : '');
+const asideLine = kind => (asideText(kind) ? '<p class="muted aside-line" style="margin:0 0 12px">' + esc(asideText(kind)) + '</p>' : '');
 
 /* ================= plan and billing ================= */
 const fmtDate = v => {
@@ -3728,14 +3746,19 @@ const billInt = b => S.billInt === 'year' || S.billInt === 'month' ? S.billInt :
 const priceFor = (b, p, int) => int === 'year' ? (b.yearPrices ? b.yearPrices[p] : b.prices[p] * CFG.yearMonths) : b.prices[p];
 const startsFor = (b, p, int) => (int === 'year' && b.startsOnYear ? b.startsOnYear : b.startsOn)[p];
 const samePlan = (b, pick) => pick === b.plan && billInt(b) === (b.interval === 'year' ? 'year' : 'month');
+// Before moving to a plan that covers fewer products than the shop has: what happens to the rest.
+function fitNote(pick) {
+  const n = (S.ws ? S.ws.products.length : 0) + ((S.aside && S.aside.products) || 0), max = PLAN_PRODUCTS[pick];
+  return S.me && n > max ? ' ' + t('aside.before', { plan: t('plan.' + pick), max: max, n: n0(n) }) : '';
+}
 function billSummary(b, pick) {
   const int = billInt(b), per = t('bill.per.' + int);
   if (samePlan(b, pick) && /_canceling$/.test(b.state)) return esc(t('bill.sumKeep', { date: fmtDate(b.paidUntil) }));
   if (samePlan(b, pick) && (b.state === 'active' || b.state === 'trial')) return esc(t('bill.sumSame'));
-  if (b.trialOffer) return esc(t(/^trial/.test(b.state) ? 'bill.sumTrialSwitch' : 'bill.sumTrialStart', { price: money(priceFor(b, pick, int)), per: per, date: fmtDate(startsFor(b, pick, int)), check: money(b.checkEGP) }));
+  if (b.trialOffer) return esc(t(/^trial/.test(b.state) ? 'bill.sumTrialSwitch' : 'bill.sumTrialStart', { price: money(priceFor(b, pick, int)), per: per, date: fmtDate(startsFor(b, pick, int)), check: money(b.checkEGP) }) + fitNote(pick));
   let s = t('bill.sumNew', { price: money(priceFor(b, pick, int)), date: fmtDate(startsFor(b, pick, int)) });
   if (/^active/.test(b.state) && !samePlan(b, pick)) s += ' ' + t('bill.sumCredit');
-  return esc(s);
+  return esc(s + fitNote(pick));
 }
 const payLabel = (b, pick) => samePlan(b, pick) && /_canceling$/.test(b.state) ? t('bill.keep')
   : b.trialOffer ? t(/^trial/.test(b.state) ? 'bill.switchPlan' : 'bill.startTrial') : t('bill.pay', { price: money(priceFor(b, pick, billInt(b))) });
@@ -5041,7 +5064,7 @@ VIEWS.suppliers = () => {
     cell(s, 'terms', 'w-t') + (showCash ? cell(s, 'depositPct', 'w-n', 'numeric') + cell(s, 'balanceDays', 'w-n', 'numeric') : '') +
     '<td><button class="iconbtn" data-act="delSupplier" data-id="' + s.id + '" aria-label="' + esc(t('delete')) + '">&times;</button></td></tr>').join('');
   const th = (k, sub, cls) => '<th class="' + (cls || '') + '">' + esc(t(k)) + (sub ? '<span class="sub">' + esc(t(sub)) + '</span>' : '') + '</th>';
-  return head(t('sup.title'), t('sup.lede'), add) +
+  return head(t('sup.title'), t('sup.lede'), add) + asideLine('suppliers') +
     '<div class="tbl-wrap"><table class="t grid"><thead><tr>' + th('sup.name', '', 'stick') + th('sup.lt', 'sup.ltS', 'num') + th('sup.ltv', 'sup.ltvS', 'num') +
     th('sup.moq', 'sup.moqS', 'num') + th('sup.pack', 'sup.packS', 'num') + th('sup.terms') +
     (showCash ? th('sup.deposit', 'sup.depositS', 'num') + th('sup.balance', 'sup.balanceS', 'num') : '') +
@@ -5102,7 +5125,7 @@ VIEWS.products = () => {
       btn(t('bulk.cancel'), 'selOff', '', 'small') + '</span></div>'
     : '';
   const toolbar = btn(S.selectMode ? t('bulk.cancel') : t('bulk.select'), S.selectMode ? 'selOff' : 'selOn', '', 'small');
-  return head(t('pro.title'), t('pro.lede'), btn(t('imp.btn'), 'importOpen', '', 'small') + toolbar + add) + pre + bar + yearBar +
+  return head(t('pro.title'), t('pro.lede'), btn(t('imp.btn'), 'importOpen', '', 'small') + toolbar + add) + asideLine('products') + pre + bar + yearBar +
     '<div class="tbl-wrap"><table class="t grid" id="pgrid"><thead><tr>' +
     (S.selectMode ? '<th style="width:38px"></th>' : '') +
     '<th class="stick">' + esc(t('pro.name')) + sub('pro.nameS') + '</th><th>' + esc(t('pro.verdict')) + sub('pro.verdictS') +
@@ -5875,8 +5898,9 @@ const ACTIONS = {
     const r = document.querySelector('input[name="billInt"][value="' + S.billInt + '"]'); if (r) r.focus();
   },
   dataCsv: () => { downloadFile('etlob-sa7-products-' + isoToday() + '.csv', productsCsv(), 'text/csv;charset=utf-8'); toast(t('data.done')); },
-  dataBackup: () => {
-    downloadFile('etlob-sa7-backup-' + isoToday() + '.json', JSON.stringify({ app: 'etlob-sa7', savedAt: new Date().toISOString(), ws: S.ws }), 'application/json');
+  dataBackup: async () => {
+    const whole = S.aside && Object.values(S.aside).some(n => n > 0) ? await call('backup') : null; // rows kept aside belong in the file too
+    downloadFile('etlob-sa7-backup-' + isoToday() + '.json', JSON.stringify({ app: 'etlob-sa7', savedAt: new Date().toISOString(), ws: (whole && whole.ws) || S.ws }), 'application/json');
     toast(t('data.done'));
   },
   dataRestore: () => {
