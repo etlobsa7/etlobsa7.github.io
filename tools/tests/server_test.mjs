@@ -11,8 +11,8 @@ globalThis.Date = class extends RealDate { constructor(...a) { if (a.length) sup
 const skip = d => { shift += d * DAY; };
 
 /* ---- database: the few supabase-js calls the server makes, with the live table rules ---- */
-const T = { subscribers: [], checkouts: [], billing_events: [], paymob_plans: [], event_log: [], sessions: [], sign_in_codes: [], workspaces: [], app_config: [] };
-const PK = { subscribers: 'id', checkouts: 'order_id', billing_events: 'transaction_id', paymob_plans: 'key', event_log: 'id', sessions: 'token_hash', sign_in_codes: 'email', workspaces: 'subscriber_id', app_config: 'key' };
+const T = { subscribers: [], checkouts: [], billing_events: [], paymob_plans: [], event_log: [], sessions: [], sign_in_codes: [], workspaces: [], app_config: [], visit_counts: [] };
+const PK = { subscribers: 'id', checkouts: 'order_id', billing_events: 'transaction_id', paymob_plans: 'key', event_log: 'id', sessions: 'token_hash', sign_in_codes: 'email', workspaces: 'subscriber_id', app_config: 'key', visit_counts: 'id' };
 const now = () => new Date().toISOString(); let ids = 0;
 const DEF = { subscribers: () => ({ id: crypto.randomUUID(), status: 'active', sign_in_count: 0, created_at: now(), cancel_at_period_end: false, billing_interval: 'month', trial_ends_at: null, paid_until: null, paymob_subscription_id: null, founding_no: null, locked_prices: null, lang: null, digest_off: false, reminded_for: null, is_test: false }),
   checkouts: () => ({ created_at: now(), state: 'open', last_result: null, transaction_id: null, paid_at: null, replaces_subscription_id: null, is_test: false }), billing_events: () => ({ created_at: now() }), event_log: () => ({ id: ++ids, at: now() }), sessions: () => ({ created_at: now() }), paymob_plans: () => ({ created_at: now() }) };
@@ -24,7 +24,7 @@ class Q {
   select(c, o) { this.want = true; this.o = o || {}; return this; } insert(v) { this.op = 'insert'; this.v = v; return this; } update(v) { this.op = 'update'; this.v = v; return this; } upsert(v) { this.op = 'upsert'; this.v = v; return this; } delete() { this.op = 'delete'; return this; }
   eq(k, v) { this.f.push(r => same(r[k], v)); return this; } neq(k, v) { this.f.push(r => !same(r[k], v)); return this; } gt(k, v) { this.f.push(r => r[k] != null && cmp(r[k], v) > 0); return this; } gte(k, v) { this.f.push(r => r[k] != null && (same(r[k], v) || cmp(r[k], v) > 0)); return this; } lt(k, v) { this.f.push(r => r[k] != null && cmp(r[k], v) < 0); return this; } in(k, v) { this.f.push(r => v.some(x => same(x, r[k]))); return this; }
   not() { return this; } or() { return this; } is(k, v) { this.f.push(r => (r[k] ?? null) === v); return this; }
-  order(k, o) { this.ord = [k, o && o.ascending === false ? -1 : 1]; return this; } limit(n) { this.n = n; return this; } maybeSingle() { this.one = true; return this; } single() { this.one = true; return this; }
+  order(k, o) { this.ord = [k, o && o.ascending === false ? -1 : 1]; return this; } limit(n) { this.n = n; return this; } range(a, b) { this.cut = [a, b + 1]; return this; } maybeSingle() { this.one = true; return this; } single() { this.one = true; return this; }
   then(a, b) { return Promise.resolve(this.run()).then(a, b); }
   run() {
     const tab = T[this.t]; if (!tab) throw new Error('no table ' + this.t);
@@ -36,11 +36,16 @@ class Q {
     if (this.op === 'delete') { T[this.t] = tab.filter(r => !rows.includes(r)); return { data: null, error: null }; }
     if (this.ord) rows = rows.slice().sort((x, y) => cmp(x[this.ord[0]], y[this.ord[0]]) * this.ord[1]);
     if (this.o && this.o.count) return { data: null, count: rows.length, error: null };
-    if (this.n) rows = rows.slice(0, this.n);
+    if (this.cut) rows = rows.slice(...this.cut); if (this.n) rows = rows.slice(0, this.n);
     rows = rows.map(r => ({ ...r })); return this.one ? { data: rows[0] || null, error: null } : { data: rows, error: null };
   }
 }
-globalThis.__client = () => ({ from: t => new Q(t), rpc: async (n, a) => { const s = T.subscribers.find(x => x.id === a.p_sub); if (s.founding_no) return { data: s.founding_no }; const c = T.subscribers.filter(x => x.founding_no).length; if (c >= a.p_max) return { data: null }; s.founding_no = c + 1; s.locked_prices = a.p_prices; return { data: c + 1 }; } });
+// the same rules as the database file (sql/2027-01-02_up.sql), which has its own proof on a real database
+const RPC = {
+  count_visit: a => { const V = T.visit_counts, day = V.filter(x => x.day === a.p_day); if (!/^[a-z0-9_]{1,24}$/.test(a.p_label)) return { error: { message: 'check constraint' } }; const l = !day.some(x => x.label === a.p_label) && new Set(day.map(x => x.label)).size >= a.p_labels ? 'other' : a.p_label; let r = day.find(x => x.step === a.p_step && x.label === l); if (!r) V.push(r = { id: ++ids, day: a.p_day, step: a.p_step, label: l, n: 0 }); if (r.n < a.p_max) r.n++; return { data: null }; },
+  visit_totals: a => { const o = {}; for (const v of T.visit_counts) if (v.day >= a.p_from) { const k = v.label + '|' + v.step; (o[k] = o[k] || { label: v.label, step: v.step, n: 0 }).n += v.n; } return { data: Object.values(o) }; },
+};
+globalThis.__client = () => ({ from: t => new Q(t), rpc: async (n, a) => { if (RPC[n]) return RPC[n](a); const s = T.subscribers.find(x => x.id === a.p_sub); if (s.founding_no) return { data: s.founding_no }; const c = T.subscribers.filter(x => x.founding_no).length; if (c >= a.p_max) return { data: null }; s.founding_no = c + 1; s.locked_prices = a.p_prices; return { data: c + 1 }; } });
 
 /* ---- Paymob and the mailbox ---- */
 const P = { n: 1000, plans: {}, orders: {}, tx: {}, subs: {}, calls: [], down: false, lists: 'ok', refuse: {} }, mails = [];
@@ -207,6 +212,16 @@ c = await checkNow({ ...LIVE, PAYMOB_PUBLIC_KEY: '', PAYMOB_CARD_INTEGRATION_ID:
 P.lists = 404; c = await checkNow(LIVE); ok(gist(c) === 'live ok unknown unknown ok ok', 'a list Paymob does not give is "could not be checked", not a fault', gist(c)); P.lists = 'ok'; T.paymob_plans = T.paymob_plans.filter(x => !x.key.startsWith('basic:129500:22')); P.refuse.plan = { detail: 'Subscriptions are not enabled egy_sk_live_x ' + 'Z'.repeat(40) }; c = await checkNow(LIVE); ok(c.plan.state === 'refused' && c.plan.code === 403 && /not enabled/.test(c.plan.said) && !/ZZZ/.test(c.plan.said) && c.page.state === 'ok', 'subscriptions not switched on at Paymob: said in its own words', c.plan); P.refuse = {};
 P.down = true; c = await checkNow(LIVE); ok(c.api === 'no_answer', 'Paymob down: no answer, not "wrong key"', c.api); P.down = false; ok(T.subscribers.length === accounts && T.checkouts.length === orders && mails.length === mailsWere, 'the check opens no account, no checkout and sends no email');
 handlers = await start(TEST); await call('startTrial', form('helper+5@etlob.eg', 'pro', 'month'), 'en'); const cl = await call('api', ownerSid, 'ownerClearTests', null, 'en'); ok(cl.cleared === 1 && !T.subscribers.some(x => x.is_test) && T.subscribers.length === accounts, 'the owner can clear the test accounts by hand', cl); handlers = await start(LIVE);
+
+/* 11. counting without spying: totals only, labels from our own links, and no way to fill the table */
+handlers = await start(LIVE); skip(200); const visits = (l, s) => T.visit_counts.filter(x => x.label === l && x.step === s).reduce((t, x) => t + x.n, 0), hitRaw = async (step, label, headers) => (await handlers[0](new Request('https://x/app', { method: 'POST', headers, body: JSON.stringify({ fn: 'hit', args: [step, label] }) }))).json();
+await hitRaw('site', 'fb_ramadan_ar', { 'x-forwarded-for': '41.33.7.9', 'user-agent': 'Secret Phone 9' }); await call('hit', 'site', 'fb_ramadan_ar'); await call('hit', 'demo', 'fb_ramadan_ar'); await call('hit', 'site'); ok(visits('fb_ramadan_ar', 'site') === 2 && visits('fb_ramadan_ar', 'demo') === 1 && visits('direct', 'site') === 1, 'each visit adds 1 to its own total');
+ok(!/41\.33|Secret Phone/.test(JSON.stringify(T)) && Object.keys(T.visit_counts[0]).join() === 'id,day,step,label,n', 'nothing about the visitor is written anywhere'); for (const [raw, clean] of [['FB Ramadan-AR!', 'fb_ramadan_ar'], ['mona@shop.eg', 'other'], ['201012345678', 'other'], ['<script>x</script>', 'script_x_script'], ['a'.repeat(99), 'a'.repeat(24)], ['رمضان', 'direct']]) { const n = visits(clean, 'site'); await call('hit', 'site', raw); ok(visits(clean, 'site') === n + 1, 'label cleaned: ' + raw.slice(0, 20)); }
+const size = T.visit_counts.length; await call('hit', 'admin', 'x'); await call('hit', { a: 1 }, { b: 1 }); ok(T.visit_counts.length === size, 'an unknown page is not counted'); for (let i = 0; i < 200; i++) await call('hit', 'site', 'junk' + i); ok(new Set(T.visit_counts.map(x => x.label)).size <= 41 && visits('other', 'site') > 100, 'junk labels end up together under "other"', new Set(T.visit_counts.map(x => x.label)).size); skip(1 / 1440 * 1.1); for (let i = 0; i < 700; i++) await call('hit', 'demo', 'flood'); ok(visits('flood', 'demo') + visits('other', 'demo') <= 600, 'a flood stops being counted after 600 a minute', visits('other', 'demo'));
+skip(1); const numbers = async d => call('api', (await openApp(B)).sid, 'ownerNumbers', { days: d }, 'en'), of = (r, l) => r.sources.find(x => x.label === l) || {}, n0 = await numbers(7); const from = async (email, label, int) => { const r = await call('startTrial', { ...form(email, 'pro', int), from: label }, 'en'); return { r, order: T.checkouts.find(c => c.reference === r.ref).order_id }; };
+const s1 = await from('one@ads.eg', 'FB_overstock_ar', 'month'), s3 = await from('two@ads.eg', 'fb_overstock_ar', 'year'); await from('three@ads.eg', 'fb_overstock_ar', 'month'); ok(who('one@ads.eg').came_from === 'fb_overstock_ar', 'a new account remembers the link it came from');
+const s1p = pay(s1.order), s3p = pay(s3.order); await paid(s1p.tx); await paid(s3p.tx); let nb = await numbers(7); ok(of(nb, 'fb_overstock_ar').accounts === 3 && of(nb, 'fb_overstock_ar').trials === 2 && of(nb, 'fb_overstock_ar').paying === 0, 'accounts and trials per link', nb.sources);
+skip(14.1); await paid(charge(s1p.sub)); await paid(charge(s3p.sub)); nb = await numbers(30); ok(of(nb, 'fb_overstock_ar').paying === 2 && of(nb, 'fb_overstock_ar').egp === Math.round(2850 + 28500 / 12), 'paying shops and money a month per link', of(nb, 'fb_overstock_ar')); ok(nb.now.paying === n0.now.paying + 2, 'and in all', [n0.now, nb.now]); ok(!of(await numbers(7), 'fb_overstock_ar').accounts && (await numbers(5)).days === 30, 'only the days asked for'); ok(!/@/.test(JSON.stringify(nb)), 'no email address in the numbers'); a = await openApp('one@ads.eg'); ok((await call('api', a.sid, 'ownerNumbers', { days: 7 }, 'en')).error === 'BAD_ACTION', 'and nobody else can read them');
 
 console.error = quiet; fs.rmSync(tmp, { recursive: true, force: true });
 console.log(`server test: ${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
