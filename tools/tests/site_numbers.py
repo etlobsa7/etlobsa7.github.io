@@ -84,12 +84,12 @@ setk('t524', '<b>%s%%</b><span>How close the app\'s forecast came to what the st
 setk('t525', '<b>%.0f of 12</b><span>Months where real sales landed inside the low-to-high range the app gave a year in advance</span>' % w['inside'],
      '<b>%.0f من 12</b><span>شهر المبيعات الحقيقية فيهم وقعت جوه المدى (من أقل لأعلى رقم) اللي الأداة حددته قبلها بسنة</span>' % w['inside'])
 SERVED = ('<b>%s%%</b><span>Of real demand served from stock, when a real Walmart store\'s sales were replayed against the app\'s orders</span>',
-          '<b>%s%%</b><span>من الطلب الحقيقي اتلبى من المخزون، في محاكاة على مبيعات حقيقية لفرع وول مارت بطلبات الأداة</span>')
+          '<b>%s%%</b><span>من الطلب الحقيقي اتلبى من المخزون، في محاكاة على مبيعات حقيقية لفرع وول مارت بطلبيات الأداة</span>')
 setk('t526', SERVED[0] % pc(w['fill']), SERVED[1] % pc(w['fill'])); setk('t555', SERVED[0] % pc(c['fill']), SERVED[1] % pc(c['fill']))
 setk('t554', '<b>%s%%</b><span>How close the app\'s forecast came to what the store really sold, each month of 2015</span>' % pc(c['monthStore']),
      '<b>%s%%</b><span>قد إيه توقع الأداة قرب من اللي المحل باعه فعلا، كل شهر في 2015</span>' % pc(c['monthStore']))
 setk('t20', '<b>%s%%</b><small>Of real demand served from stock, on average, when 20 real store-years of Walmart sales were replayed against the app\'s orders</small>' % pc(ALL['fill']),
-     '<b>%s%%</b><small>من الطلب الحقيقي اتلبى من المخزون في المتوسط، في محاكاة على 20 سنة مبيعات حقيقية من فروع وول مارت بطلبات الأداة</small>' % pc(ALL['fill']))
+     '<b>%s%%</b><small>من الطلب الحقيقي اتلبى من المخزون في المتوسط، في محاكاة على 20 سنة مبيعات حقيقية من فروع وول مارت بطلبيات الأداة</small>' % pc(ALL['fill']))
 setk('t530', 'We gave the app two real years of a Walmart store\'s sales and it predicted the third: %.0f of 12 months landed inside the range it gave in advance, and month by month it was %s%% accurate for the whole store.' % (w['inside'], pc(w['monthStore'])),
      'إدينا الأداة سنتين مبيعات حقيقية من فرع وول مارت، وهي توقعت التالتة: %.0f من 12 شهر وقعوا جوه المدى اللي حددته من الأول، وشهر بشهر كانت دقتها %s%% للمحل كله.' % (w['inside'], pc(w['monthStore'])))
 for n in key_lines('t640'):   # same words, the two averages refreshed (the food check has its own results file)
@@ -129,13 +129,13 @@ def cut(st, other): return less(C8['site'][st]['plan']['lost'], C8['site'][st][o
 u = sorted([int(cut('WI_2', 'urgent')), int(cut('CA_3', 'urgent'))]); q = sorted([WI['cash']['q'], CA['cash']['q']])
 A8 = C8['all']; f8 = lambda st, k: pc(C8['site'][st][k]['fill'])
 setk('t689', '<b>%d%% to %d%%</b><span>Less profit lost to empty shelves when cash covered only 80%% of the orders, compared with buying the most urgent orders first</span>' % tuple(u),
-     '<b><bdi>%d%%</bdi> لـ <bdi>%d%%</bdi></b><span>ربح ضايع أقل بسبب نقص البضاعة لما الكاش غطى 80%% بس من الطلبات، مقارنة بشراء الطلبات الأكثر استعجالا الأول</span>' % tuple(u))
+     '<b><bdi>%d%%</bdi> لـ <bdi>%d%%</bdi></b><span>ربح ضايع أقل بسبب نقص البضاعة لما الكاش غطى 80%% بس من الطلبيات، مقارنة بشراء الطلبيات المستعجلة الأول</span>' % tuple(u))
 setk('t691', "<b>%s%% to %s%%</b><span>How close the app's estimate of the next 3 months of stock spending came to what was really spent</span>" % (pc(q[0], 0), pc(q[1], 0)),
      '<b><bdi>%s%%</bdi> لـ <bdi>%s%%</bdi></b><span>قد إيه تقدير الأداة لفلوس البضاعة في الـ 3 شهور الجاية قرب من اللي اتصرف فعلا</span>' % (pc(q[0], 0), pc(q[1], 0)))
 V = (cut('CA_3', 'even'), cut('WI_2', 'even'), less(A8['plan']['lost'], A8['urgent']['lost']), less(A8['plan']['lost'], A8['even']['lost']), f8('CA_3', 'plan'), f8('WI_2', 'plan'), pc(c['fill']), pc(w['fill']),
      pc(WI['cash']['m1'], 0), pc(CA['cash']['m1'], 0), pc(WI['cash']['m2'], 0), pc(WI['cash']['m3'], 0), pc(CA['cash']['m2'], 0), pc(CA['cash']['m3'], 0))
 setk('t693', "<strong>Plainly:</strong> with cash short, cutting every order by the same share also does better than buying the most urgent first. Against that, the budget plan lost %s%% less profit in California and %s%% less in Wisconsin. Across all 20 store-years it lost %s%% less profit than most urgent first and %s%% less than cutting evenly. It is not magic: with 80%% of the cash, %s%% of demand was served in California and %s%% in Wisconsin, against %s%% and %s%% with full cash. The cash plan is strongest for the 3-month total and next month (%s%% right in Wisconsin, %s%% in California); months 2 and 3 on their own were %s%% and %s%% right in Wisconsin, %s%% and %s%% in California." % V,
-     '<strong>بصراحة:</strong> لما الكاش يقل، تقليل كل طلب بنفس النسبة كمان أحسن من شراء الأكثر استعجالا الأول. وقصاد التقليل بالتساوي، خطة الميزانية ضيعت ربح أقل بـ %s%% في كاليفورنيا و%s%% في ويسكونسن. وعلى الـ 20 سنة فرع كلها، ضيعت ربح أقل بـ %s%% من الأكثر استعجالا الأول، وأقل بـ %s%% من التقليل بالتساوي. ده مش سحر: بـ 80%% من الكاش اتلبى %s%% من الطلب في كاليفورنيا و%s%% في ويسكونسن، قصاد %s%% و%s%% بالكاش كامل. خطة الكاش أقوى في إجمالي الـ 3 شهور والشهر الجاي (صح بنسبة %s%% في ويسكونسن و%s%% في كاليفورنيا)؛ الشهر التاني والتالت لوحدهم طلعوا صح بنسبة %s%% و%s%% في ويسكونسن، و%s%% و%s%% في كاليفورنيا.' % V)
+     '<strong>بصراحة:</strong> لما الكاش يقل، تقليل كل طلبية بنفس النسبة كمان أحسن من شراء المستعجل الأول. وقصاد التقليل بالتساوي، خطة الميزانية ضيعت ربح أقل بـ %s%% في كاليفورنيا و%s%% في ويسكونسن. وعلى الـ 20 سنة فرع كلها، ضيعت ربح أقل بـ %s%% من شراء المستعجل الأول، وأقل بـ %s%% من التقليل بالتساوي. ده مش سحر: بـ 80%% من الكاش اتلبى %s%% من الطلب في كاليفورنيا و%s%% في ويسكونسن، قصاد %s%% و%s%% بالكاش كامل. خطة الكاش أقوى في إجمالي الـ 3 شهور والشهر الجاي (صح بنسبة %s%% في ويسكونسن و%s%% في كاليفورنيا)؛ الشهر التاني والتالت لوحدهم طلعوا صح بنسبة %s%% و%s%% في ويسكونسن، و%s%% و%s%% في كاليفورنيا.' % V)
 for n in key_lines('t696'):
     lines[n], k = re.subn(r'\d+% and \d+% less profit', '%s%% and %s%% less profit' % (cut('CA_3', 'urgent'), cut('WI_2', 'urgent')), lines[n])
     if not k: lines[n], k = re.subn(r'أقل بـ \d+% و\d+%', 'أقل بـ %s%% و%s%%' % (cut('CA_3', 'urgent'), cut('WI_2', 'urgent')), lines[n])

@@ -7,7 +7,7 @@
 <script>try{var t=localStorage.getItem("es7.theme");t=(t==="light"||t==="dark")?t:"light";document.documentElement.setAttribute("data-theme",t);document.querySelector('meta[name="theme-color"]').content=t==="light"?"#EEF6FF":"#071326";}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>Etlob Sa7 preview</title>
+<title>Etlob Sa7 demo</title>
 <link href="/assets/fonts/fonts.css" rel="stylesheet">
 <style>
 :root{
@@ -1406,7 +1406,7 @@ html[lang="ar"] .why-eyebrow,html[lang="ar"] .why-k{letter-spacing:0}
     document.querySelectorAll('nav.nav [data-v]').forEach(function (b) {
       if (b.getAttribute('data-v') === view) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
     });
-    document.title = 'Etlob Sa7 ' + (lang === 'ar' ? 'معاينة' : 'preview');
+    document.title = 'Etlob Sa7 ' + (lang === 'ar' ? 'العرض التجريبي' : 'demo');
   }
   document.addEventListener('click', function (e) {
     var b = e.target.closest('nav.nav [data-v]');
