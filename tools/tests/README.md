@@ -46,6 +46,7 @@ Other scripts:
 | `signin.mjs` | What the sign-in screen says and offers for an unknown email, a typo, a closed account and a normal one |
 | `import_test.mjs` | Writes real Walmart daily sales as Shopify, WooCommerce, till and Excel files (with cancelled orders, refunds, blank cells and mixed date styles), imports them on the real screen and compares every month of every product with totals added up separately. Also checks that customer details never leave the browser. |
 | `language.mjs` | The language chosen on the website is the one the demo and the app open in |
+| `words.mjs` | Every word on the website and in the app, English and Arabic: fails when a text exists in one language only, when a number or a `{placeholder}` differs, or on a long dash. `node words.mjs <repo> <folder>` also writes both languages side by side to read |
 | `demo_shop.mjs` | The demo shop: 11 products and 4 suppliers chosen so every feature on every plan has something to show; its forecast history is what the engine really forecast over the last 6 months |
 | `demo_copy.mjs` | The demo's own words: the page of every feature by plan, and the explainer under the trial box on every page (English and Egyptian Arabic; every claim must stay true) |
 | `site_numbers.py` | Writes every test number and chart of the website from the results file, in English and Arabic: `python3 site_numbers.py <repo> results/walmart_v37.json` |
