@@ -14,9 +14,10 @@ const skip = d => { shift += d * DAY; };
 const T = { subscribers: [], checkouts: [], billing_events: [], paymob_plans: [], event_log: [], sessions: [], sign_in_codes: [], workspaces: [], app_config: [] };
 const PK = { subscribers: 'id', checkouts: 'order_id', billing_events: 'transaction_id', paymob_plans: 'key', event_log: 'id', sessions: 'token_hash', sign_in_codes: 'email', workspaces: 'subscriber_id', app_config: 'key' };
 const now = () => new Date().toISOString(); let ids = 0;
-const DEF = { subscribers: () => ({ id: crypto.randomUUID(), status: 'active', sign_in_count: 0, created_at: now(), cancel_at_period_end: false, billing_interval: 'month', trial_ends_at: null, paid_until: null, paymob_subscription_id: null, founding_no: null, locked_prices: null, lang: null, digest_off: false, reminded_for: null }),
-  checkouts: () => ({ created_at: now(), state: 'open', last_result: null, transaction_id: null, paid_at: null, replaces_subscription_id: null }), billing_events: () => ({ created_at: now() }), event_log: () => ({ id: ++ids, at: now() }), sessions: () => ({ created_at: now() }), paymob_plans: () => ({ created_at: now() }) };
+const DEF = { subscribers: () => ({ id: crypto.randomUUID(), status: 'active', sign_in_count: 0, created_at: now(), cancel_at_period_end: false, billing_interval: 'month', trial_ends_at: null, paid_until: null, paymob_subscription_id: null, founding_no: null, locked_prices: null, lang: null, digest_off: false, reminded_for: null, is_test: false }),
+  checkouts: () => ({ created_at: now(), state: 'open', last_result: null, transaction_id: null, paid_at: null, replaces_subscription_id: null, is_test: false }), billing_events: () => ({ created_at: now() }), event_log: () => ({ id: ++ids, at: now() }), sessions: () => ({ created_at: now() }), paymob_plans: () => ({ created_at: now() }) };
 const RULES = { subscribers: r => r.email === r.email.toLowerCase() && ['basic', 'pro', 'store'].includes(r.plan) && ['manual', 'paddle', 'trial', 'paymob'].includes(r.source), checkouts: r => ['trial', 'paid'].includes(r.kind) && ['open', 'paid'].includes(r.state) && ['month', 'year'].includes(r.billing_interval) };
+const FOUNDING_RULE = r => !(r.is_test && r.founding_no); { const was = RULES.subscribers; RULES.subscribers = r => was(r) && FOUNDING_RULE(r); }
 const same = (a, b) => a === b || (a != null && b != null && String(a) === String(b)), cmp = (a, b) => (typeof a === 'number' && typeof b === 'number' ? a - b : String(a) < String(b) ? -1 : 1);
 class Q {
   constructor(t) { this.t = t; this.f = []; this.op = 'select'; }
@@ -51,7 +52,7 @@ globalThis.fetch = async (url, o = {}) => {
   if (P.down) return R({ detail: 'down' }, 503);
   const p = url.slice(25); P.calls.push(m + ' ' + p);
   if (p === '/api/auth/tokens') return b.api_key === 'key' ? R({ token: 'tok' }) : R({}, 403);
-  if (p === '/v1/intention/') { if (h.Authorization !== 'Token egy_sk_test_x') return R({}, 401); const id = ++P.n; P.orders[id] = b; return R({ client_secret: 'cs' + id, intention_order_id: id }); }
+  if (p === '/v1/intention/') { if (!['Token egy_sk_live_x', 'Token egy_sk_test_x'].includes(h.Authorization)) return R({}, 401); const id = ++P.n; P.orders[id] = b; return R({ client_secret: 'cs' + id, intention_order_id: id }); }
   if (h.Authorization !== 'Bearer tok') return R({}, 401);
   if (p === '/api/acceptance/subscription-plans') { const id = ++P.n; P.plans[id] = b; return R({ id }); }
   let q = p.match(/^\/api\/acceptance\/transactions\/(\d+)$/); if (q) return P.tx[q[1]] ? R(P.tx[q[1]]) : R({}, 404);
@@ -73,14 +74,19 @@ function charge(sub, { good = true } = {}) { // Paymob charges a renewal
 }
 
 /* ---- start the two real functions ---- */
-const ENV = { SUPABASE_URL: 'https://db.test', SUPABASE_SERVICE_ROLE_KEY: 'svc', RESEND_API_KEY: 'r', PAYMOB_API_KEY: 'key', PAYMOB_SECRET_KEY: 'egy_sk_test_x', PAYMOB_PUBLIC_KEY: 'egy_pk_test_x', PAYMOB_CARD_INTEGRATION_ID: '11', PAYMOB_MOTO_INTEGRATION_ID: '22' };
-const handlers = []; globalThis.Deno = { env: { get: k => ENV[k] }, serve: h => { handlers.push(h); } }; const quiet = console.error; console.error = () => {};
-const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'es7srv')); fs.writeFileSync(tmp + '/package.json', '{"type":"module"}');
+const ENV = { SUPABASE_URL: 'https://db.test', SUPABASE_SERVICE_ROLE_KEY: 'svc', RESEND_API_KEY: 'r', PAYMOB_API_KEY: 'key', PAYMOB_SECRET_KEY: 'egy_sk_live_x', PAYMOB_PUBLIC_KEY: 'egy_pk_live_x', PAYMOB_CARD_INTEGRATION_ID: '11', PAYMOB_MOTO_INTEGRATION_ID: '22' };
+const quiet = console.error; console.error = () => {}; const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'es7srv')); fs.writeFileSync(tmp + '/package.json', '{"type":"module"}'); let copies = 0;
+// starts a fresh copy of both functions, the way Supabase does after a change of keys
+async function start(keys = {}) {
+Object.assign(ENV, keys); const handlers = [], at = tmp + '/v' + ++copies; fs.mkdirSync(at); globalThis.Deno = { env: { get: k => ENV[k] }, serve: h => { handlers.push(h); } };
 for (const [name, file, from] of [['app', process.env.SERVER, dir], ['hook', hookFile, path.dirname(hookFile)]]) {
-  fs.mkdirSync(tmp + '/' + name); for (const f of ['engine.js', 'billing.ts']) if (fs.existsSync(from + '/' + f)) fs.copyFileSync(from + '/' + f, tmp + '/' + name + '/' + f);
+  fs.mkdirSync(at + '/' + name); for (const f of ['engine.js', 'billing.ts']) if (fs.existsSync(from + '/' + f)) fs.copyFileSync(from + '/' + f, at + '/' + name + '/' + f);
   const src = fs.readFileSync(file, 'utf8'); const line = /import \{ createClient \} from "npm:@supabase\/supabase-js@2";/; if (!line.test(src)) throw new Error('import line changed in ' + file);
-  fs.writeFileSync(tmp + '/' + name + '/index.ts', src.replace(line, 'const createClient = () => globalThis.__client();')); await import(pathToFileURL(tmp + '/' + name + '/index.ts').href);
+  fs.writeFileSync(at + '/' + name + '/index.ts', src.replace(line, 'const createClient = () => globalThis.__client();')); await import(pathToFileURL(at + '/' + name + '/index.ts').href);
 }
+return handlers;
+}
+let handlers = await start();
 const call = async (fn, ...args) => (await handlers[0](new Request('https://x/app', { method: 'POST', body: JSON.stringify({ fn, args }) }))).json();
 const hook = async body => { const r = await handlers[1](new Request('https://x/hook', { method: 'POST', body: JSON.stringify(body) })); return (await r.text()); };
 const paid = tx => hook({ type: 'TRANSACTION', obj: { id: tx, success: true } }), who = e => T.subscribers.find(s => s.email === e), last = to => mails.filter(m => m.to === to).pop(), logs = e => T.event_log.filter(x => x.event === e);
@@ -97,7 +103,7 @@ ok((await call('requestCode', 'guess999@shop.eg', 'en', '')).ok === true, 'neutr
 
 /* 2. the six prices: plan by plan, month and year */
 for (const [plan, m] of [['basic', 1295], ['pro', 2850], ['store', 5440]]) for (const [int, price, freq] of [['month', m, 30], ['year', m * 10, 360]]) {
-  const e = plan + int + '@shop.eg', r = await call('startTrial', form(e, plan, int), 'en'); ok(r.ok && r.url.startsWith('https://accept.paymob.com/unifiedcheckout/?publicKey=egy_pk_test_x&clientSecret=cs'), 'card page opens for ' + plan + ' ' + int, r);
+  const e = plan + int + '@shop.eg', r = await call('startTrial', form(e, plan, int), 'en'); ok(r.ok && r.url.startsWith('https://accept.paymob.com/unifiedcheckout/?publicKey=egy_pk_live_x&clientSecret=cs'), 'card page opens for ' + plan + ' ' + int, r);
   const ck = T.checkouts.find(c => c.reference === r.ref), pl = P.plans[ck.paymob_plan_id], o = P.orders[ck.order_id], days = plan === 'store' ? 5 : 14;
   ok(pl.amount_cents === price * 100 && pl.frequency === freq, `Paymob is told ${price} EGP every ${freq} days for ${plan} ${int}`, pl); ok(o.amount === 100, 'only a 1 EGP card check is taken today', o.amount);
   ok(o.subscription_start_date === new Date(Date.now() + days * DAY).toISOString().slice(0, 10), `first charge of ${plan} after ${days} days`, o.subscription_start_date); ok(!accessGranted(e), 'no access before the card is confirmed');
@@ -162,6 +168,28 @@ for (const plan of ['basic', 'pro', 'store']) {
 }
 ok(got.store.dash.deadCount === 1 && got.store.rows.find(x => x.id === 'old1').isDead, 'Store finds the product that stopped selling', got.store.dash.deadCount);
 const shared = x => x.rows.map(({ risk, compare, altSuppliers, ...o }) => { for (const k of Object.values(only).flat()) delete o[k]; return o; }); for (const p of ['basic', 'pro']) ok(JSON.stringify(shared(got[p])) === JSON.stringify(shared(got.store)), 'the forecasts, reorder points and orders on ' + p + ' are the same as on Store');
+
+/* 9. test keys: a private rehearsal for our own addresses only */
+const LIVE = { PAYMOB_SECRET_KEY: 'egy_sk_live_x', PAYMOB_PUBLIC_KEY: 'egy_pk_live_x' }, TEST = { PAYMOB_SECRET_KEY: 'egy_sk_test_x', PAYMOB_PUBLIC_KEY: 'egy_pk_test_x' };
+const isOpen = async e => { const i = await call('trialInfo', ...(e ? [e] : [])); return [i.ready, i.testMode]; }, shut = JSON.stringify([false, false]);
+handlers = await start(TEST); skip(1); const mine = 'boss+try1@etlob.eg', rowsBefore = [T.subscribers.length, T.checkouts.length, P.calls.length];
+ok(JSON.stringify(await isOpen('boss@etlob.eg')) === shut, 'test keys and no list of addresses: closed for everyone'); T.app_config.push({ key: 'test_emails', value: 'Boss@etlob.eg,\n helper@etlob.eg' });
+for (const e of ['stranger@shop.eg', 'boss@etlob.eg.evil.eg', 'xboss@etlob.eg', '', undefined]) ok(JSON.stringify(await isOpen(e)) === shut, 'test keys: a visitor sees payments as not open yet (' + e + ')');
+for (const e of [mine, 'BOSS@etlob.eg', 'helper+2@etlob.eg']) ok(JSON.stringify(await isOpen(e)) === '[true,true]', 'test keys: open for ' + e);
+ok((await call('startTrial', form('stranger@shop.eg', 'pro', 'month'), 'en')).error === 'BILLING_OFF' && JSON.stringify(rowsBefore) === JSON.stringify([T.subscribers.length, T.checkouts.length, P.calls.length]), 'a stranger cannot open a card page with test keys, and nothing is written or sent');
+const places = T.subscribers.filter(x => x.founding_no).length; let m = await call('startTrial', form(mine, 'pro', 'month'), 'en'); ok(m.ok && /publicKey=egy_pk_test_x/.test(m.url), 'our own address can pay with a test card', m); let mo = T.checkouts.find(c => c.reference === m.ref); ok(mo.is_test && who(mine).is_test, 'the account and the payment are marked as tests');
+const mp = pay(mo.order_id); await paid(mp.tx); a = await openApp(mine); ok(a.r && a.r.ok && a.r.me.billing.state === 'trial' && a.r.me.billing.testMode, 'the test shop opens like a real one', a.r && a.r.error); await call('api', a.sid, 'save', { ws: {}, rev: a.r.ws.rev, sample: true }, 'en');
+ok((await call('fixTrialEmail', m.ref, 'stranger@shop.eg')).error !== undefined && !who('stranger@shop.eg'), 'a test account cannot be handed to a stranger by correcting the email'); { const m2 = await call('startTrial', form('helper+9@etlob.eg', 'basic', 'month'), 'en'), c2 = T.checkouts.find(c => c.reference === m2.ref); await paid(pay(c2.order_id).tx); ok((await call('fixTrialEmail', m2.ref, 'stranger@shop.eg')).error === 'BAD_EMAIL' && !who('stranger@shop.eg'), 'not even before its first sign-in'); }
+skip(14.2); ok(await paid(charge(mp.sub)) === 'renewal' && who(mine).founding_no === null && T.subscribers.filter(x => x.founding_no).length === places, 'a test charge is rehearsed, and takes none of the 30 founding places');
+ok(T.paymob_plans.filter(x => x.key.startsWith('test:')).length === 2 && T.paymob_plans.filter(x => !x.key.startsWith('test:')).length === 6, 'test plans are kept apart from live plans', T.paymob_plans.map(x => x.key));
+const real = { ...DEF.subscribers(), email: 'helper@etlob.eg', plan: 'pro', source: 'paymob', paid_until: new Date(Date.now() + 9 * DAY).toISOString(), paymob_subscription_id: 77, trial_ends_at: '2026-01-01T00:00:00Z' }; T.subscribers.push(real); P.subs[77] = { id: 77, state: 'active', plan_id: Object.keys(P.plans)[0], next_billing: null };
+a = await openApp(real.email); ok(a.r.ok && !real.is_test, 'a real paying shop keeps working while test keys are in'); ok((await call('api', a.sid, 'checkout', form(real.email, 'store', 'month'), 'en')).error === 'TEST_NEW_EMAIL' && !real.is_test, 'and is never turned into a test account'); ok(await paid(charge(77)) === 'renewal' && RealDate.parse(real.paid_until) > Date.now() + 29 * DAY, 'and its real renewals are still counted');
+for (const [why, keys] of [['test secret with live public key', { ...LIVE, ...{ PAYMOB_SECRET_KEY: 'egy_sk_test_x' } }], ['live secret with test public key', { ...TEST, PAYMOB_SECRET_KEY: 'egy_sk_live_x' }], ['the two keys swapped', { PAYMOB_SECRET_KEY: 'egy_pk_live_x', PAYMOB_PUBLIC_KEY: 'egy_sk_live_x' }], ['something that is not a key', { ...LIVE, PAYMOB_PUBLIC_KEY: 'hello' }], ['one key missing', { ...LIVE, PAYMOB_PUBLIC_KEY: '' }]]) {
+  handlers = await start(keys); const s2 = await call('startTrial', form('new@shop.eg', 'pro', 'month'), 'en'); ok(JSON.stringify(await isOpen('boss@etlob.eg')) === shut && s2.error === 'BILLING_OFF' && !JSON.stringify(s2).includes('sk_'), why + ': closed for everyone', s2); skip(1 / 24); const z = await openApp(mine); ok(z.r && z.r.error === 'AUTH', why + ': the test shop is closed too', z); }
+handlers = await start(LIVE); ok((await call('trialStatus', m.ref)).error === 'NOT_FOUND', 'live keys: a test payment is worth nothing'); ok((await call('api', a.sid, 'load', null, 'en')).ok, 'live keys: the real shop never noticed'); const realRows = () => T.subscribers.filter(x => !x.is_test).length, were = realRows(), events = T.billing_events.filter(x => x.subscriber_id === real.id).length, late = charge(mp.sub);
+ok(await paid(late) === 'test_over', 'live keys: a late test charge changes nothing'); await call('cron', token); ok(!T.subscribers.some(x => x.is_test) && !T.checkouts.some(x => x.is_test) && T.workspaces.every(w => T.subscribers.some(x => x.id === w.subscriber_id)) && !T.paymob_plans.some(x => x.key.startsWith('test:')), 'live keys: the next hourly job removes every test account, payment, shop and plan');
+ok(realRows() === were && T.billing_events.filter(x => x.subscriber_id === real.id).length === events && T.paymob_plans.length === 6, 'and touches nothing real'); ok(['canceled', 'suspended'].includes(P.subs[mp.sub].state), 'the test subscription is stopped at Paymob');
+m = await call('startTrial', form(mine, 'pro', 'month'), 'en'); ok(m.ok && !who(mine).is_test && /pk_live/.test(m.url), 'the same address can then start for real', m);
 
 console.error = quiet; fs.rmSync(tmp, { recursive: true, force: true });
 console.log(`server test: ${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
